@@ -148,6 +148,7 @@
     state.running = true;
     lastTickTs = Date.now();
     $("btnTimerToggle").textContent = "⏸ Pause";
+    $("btnMiniToggle").textContent = "⏸ Pause";
     timerInterval = setInterval(() => {
       const now = Date.now();
       const dt = (now - lastTickTs) / 1000;
@@ -170,6 +171,7 @@
     clearInterval(timerInterval);
     timerInterval = null;
     $("btnTimerToggle").textContent = "▶ Start";
+    $("btnMiniToggle").textContent = "▶ Start";
   }
 
   function renderRoundPills() {
@@ -196,12 +198,17 @@
 
     $("currentRoundBadge").textContent = r.name;
     $("timerDisplay").textContent = formatTime(state.remainingSec);
+    $("miniRoundName").textContent = r.shortName;
+    $("miniTimerDisplay").textContent = formatTime(state.remainingSec);
     $("timerProgress").style.width = `${pct}%`;
     $("elapsedLabel").textContent = `${formatTime(elapsed)} elapsed`;
 
-    const digits = $("timerDisplay");
-    digits.classList.toggle("warning", state.remainingSec <= 30 && state.remainingSec > 10);
-    digits.classList.toggle("critical", state.remainingSec <= 10);
+    const isWarn = state.remainingSec <= 30 && state.remainingSec > 10;
+    const isCrit = state.remainingSec <= 10;
+    $("timerDisplay").classList.toggle("warning", isWarn);
+    $("timerDisplay").classList.toggle("critical", isCrit);
+    $("miniTimerDisplay").classList.toggle("warning", isWarn);
+    $("miniTimerDisplay").classList.toggle("critical", isCrit);
 
     const xexBadge = $("crossExBadge");
     xexBadge.textContent = r.allowCrossEx ? "Cross-Ex: Allowed" : "Cross-Ex: Locked";
@@ -704,6 +711,7 @@
     $("btnSideNeg").addEventListener("click", () => setSide("neg"));
 
     $("btnTimerToggle").addEventListener("click", () => (state.running ? pauseTimer() : startTimer()));
+    $("btnMiniToggle").addEventListener("click", () => (state.running ? pauseTimer() : startTimer()));
     $("btnTimerReset").addEventListener("click", () => {
       pauseTimer();
       state.remainingSec = DATA.rounds[state.roundIndex].duration;
@@ -714,19 +722,20 @@
       renderTimerUI();
     });
     $("btnNextRound").addEventListener("click", () => selectRound((state.roundIndex + 1) % DATA.rounds.length));
+    $("btnMiniNext").addEventListener("click", () => selectRound((state.roundIndex + 1) % DATA.rounds.length));
 
     $("btnSoundToggle").addEventListener("click", () => {
       state.soundOn = !state.soundOn;
       $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕";
     });
 
-    // Main Navigation Tabs
-    document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+    // Menu Navigation
+    document.querySelectorAll(".menu-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".menu-btn").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        tab.classList.add("active");
-        $(tab.dataset.view).classList.add("active");
+        btn.classList.add("active");
+        $(btn.dataset.view).classList.add("active");
       });
     });
 

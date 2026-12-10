@@ -8,88 +8,103 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 </head>
 <body class="side-aff">
-  <!-- TOP HEADER -->
+  <!-- COMPACT TOP BAR WITH MINI-TIMER -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">COM312</div>
-      <h1>AI Regulation Debate</h1>
-    </div>
-
-    <div class="topbar-controls">
-      <div class="side-switcher" role="group" aria-label="Select your debate side">
-        <button id="btnSideAff" class="side-btn active" data-side="aff">
-          <span class="dot dot-aff"></span> FOR (Affirmative)
-        </button>
-        <button id="btnSideNeg" class="side-btn" data-side="neg">
-          <span class="dot dot-neg"></span> AGAINST (Negative)
-        </button>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">COM312</div>
+        <h1>AI Regulation</h1>
       </div>
 
-      <button id="btnSyncModal" class="pill-btn" title="Connect with your partner">
-        <span id="syncDot" class="status-dot offline"></span>
-        <span id="syncLabel">Solo</span>
-      </button>
+      <!-- Mini-Timer always accessible in 1 line -->
+      <div class="mini-timer" aria-label="Quick round timer">
+        <span id="miniRoundName" class="mini-round">1AC</span>
+        <span id="miniTimerDisplay" class="mini-digits">05:00</span>
+        <button id="btnMiniToggle" class="primary-btn small">▶ Start</button>
+        <button id="btnMiniNext" class="ghost-btn small" title="Next round">⏭</button>
+      </div>
 
-      <button id="btnSoundToggle" class="icon-btn" title="Toggle timer chimes">🔔</button>
-      <button id="btnRulesModal" class="icon-btn" title="Debate Rules Quick Reference">📜 Rules</button>
+      <div class="topbar-controls">
+        <div class="side-switcher" role="group" aria-label="Select your debate side">
+          <button id="btnSideAff" class="side-btn active" data-side="aff">
+            <span class="dot dot-aff"></span> FOR
+          </button>
+          <button id="btnSideNeg" class="side-btn" data-side="neg">
+            <span class="dot dot-neg"></span> AGAINST
+          </button>
+        </div>
+
+        <button id="btnSyncModal" class="pill-btn" title="Connect with your partner">
+          <span id="syncDot" class="status-dot offline"></span>
+          <span id="syncLabel">Solo</span>
+        </button>
+
+        <button id="btnSoundToggle" class="icon-btn" title="Toggle timer chimes">🔔</button>
+        <button id="btnRulesModal" class="icon-btn" title="Debate Rules Quick Reference">📜 Rules</button>
+      </div>
     </div>
+
+    <!-- SECTION MENU -->
+    <nav class="menu-bar" aria-label="App sections">
+      <button class="menu-btn active" data-view="view-timer">⏱️ Round &amp; Timer</button>
+      <button class="menu-btn" data-view="view-counter">🎯 Counter-Prep</button>
+      <button class="menu-btn" data-view="view-partner">📌 Top 2 &amp; Notes</button>
+      <button class="menu-btn" data-view="view-cards">🗂️ 3×5 Cards <span class="count-badge">17</span></button>
+      <button class="menu-btn" data-view="view-plan">⚡ Plan &amp; Cross-Ex</button>
+    </nav>
   </header>
 
-  <!-- SLIM TIMER & LIVE GUIDELINE BAR -->
-  <section class="timer-bar" aria-label="Round Timer and Guidelines">
-    <div class="timer-top-row">
-      <div class="round-pills" id="roundPills"></div>
-    </div>
-
-    <div class="timer-grid">
-      <div class="clock-card">
-        <div class="clock-left">
-          <div id="currentRoundBadge" class="round-title">1st Affirmative Constructive</div>
-          <div id="timerDisplay" class="timer-digits">05:00</div>
-        </div>
-        <div class="clock-controls">
-          <button id="btnTimerToggle" class="primary-btn">▶ Start</button>
-          <button id="btnTimerReset" class="ghost-btn" title="Reset timer">↺</button>
-          <button id="btnTimerPlus30" class="ghost-btn" title="Add 30 seconds">+30s</button>
-          <button id="btnNextRound" class="ghost-btn" title="Next round">Next ⏭</button>
-        </div>
-        <div class="progress-track">
-          <div id="timerProgress" class="progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="guide-card">
-        <div class="guide-badges">
-          <span id="crossExBadge" class="rule-pill ok">Cross-Ex: Allowed</span>
-          <span id="newArgsBadge" class="rule-pill ok">New Args: Allowed</span>
-          <span id="elapsedLabel" class="elapsed-tag">0:00 elapsed</span>
-        </div>
-        <div id="specialAlertBanner" class="special-alert hidden"></div>
-        <div class="cue-now">
-          <span id="activeCueLabel" class="cue-title">0:00–1:00 | Hook &amp; Problem</span>
-          <p id="activeCueText" class="cue-desc"></p>
-        </div>
-        <p id="ruleAlertText" class="rule-tip"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN NAVIGATION TABS -->
-  <nav class="main-nav" aria-label="Main sections">
-    <button class="nav-tab active" data-view="view-live">🎯 Live Counter-Prep &amp; Notes</button>
-    <button class="nav-tab" data-view="view-cards">🗂️ 3×5 Evidence Cards <span class="count-badge">17</span></button>
-    <button class="nav-tab" data-view="view-plan">⚡ Plan, Cross-Ex &amp; Closers</button>
-  </nav>
-
-  <!-- VIEW 1: LIVE ROUND & COUNTER-PREP (2 CLEAN COLUMNS) -->
   <main class="container">
-    <section id="view-live" class="view active">
-      <div class="live-grid">
-        <!-- LEFT: WHAT DID OPPONENTS SAY? -->
+    <!-- SECTION 1: ROUND & TIMER -->
+    <section id="view-timer" class="view active">
+      <div class="focused-stack">
+        <div class="card-surface">
+          <div class="section-head">
+            <h2>Select Debate Round</h2>
+            <span id="elapsedLabel" class="muted">0:00 elapsed</span>
+          </div>
+          <div class="round-pills" id="roundPills"></div>
+
+          <div class="big-clock-row">
+            <div>
+              <div id="currentRoundBadge" class="round-title">1st Affirmative Constructive</div>
+              <div id="timerDisplay" class="timer-digits">05:00</div>
+            </div>
+            <div class="clock-controls">
+              <button id="btnTimerToggle" class="primary-btn">▶ Start</button>
+              <button id="btnTimerReset" class="ghost-btn">↺ Reset</button>
+              <button id="btnTimerPlus30" class="ghost-btn">+30s</button>
+              <button id="btnNextRound" class="ghost-btn">Next ⏭</button>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="timerProgress" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card-surface">
+          <div class="guide-badges">
+            <span id="crossExBadge" class="rule-pill ok">Cross-Ex: Allowed</span>
+            <span id="newArgsBadge" class="rule-pill ok">New Args: Allowed</span>
+          </div>
+          <div id="specialAlertBanner" class="special-alert hidden"></div>
+          <div class="cue-now">
+            <div id="activeCueLabel" class="cue-title">0:00–1:00 | Hook &amp; Problem</div>
+            <p id="activeCueText" class="cue-desc"></p>
+          </div>
+          <p id="ruleAlertText" class="rule-tip"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COUNTER-PREP -->
+    <section id="view-counter" class="view">
+      <div class="focused-stack">
         <div class="card-surface">
           <div class="section-head">
             <h2>What did the opponents just say?</h2>
-            <span class="muted">Type or pick a claim to get your counter</span>
+            <span class="muted">Matches your PDF playbooks &amp; 3×5 cards</span>
           </div>
 
           <div class="input-box">
@@ -130,41 +145,43 @@
             <div id="loggedClaimsList" class="stack-list"></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- RIGHT: TOP 2 POINTS & SILENT PARTNER NOTES -->
-        <div class="side-column">
-          <div class="card-surface">
-            <div class="section-head compact">
-              <h2>📌 Top 2 Points (Speech Queue)</h2>
-              <button id="btnClearQueue" class="text-btn">Clear</button>
-            </div>
-            <p class="micro-label">Pin your strongest counters or cards here during the 30s huddle.</p>
-            <div id="queueList" class="stack-list">
-              <div class="empty-state small">Nothing pinned yet. Click <strong>+ Pin</strong> on any counter or 3×5 card.</div>
-            </div>
+    <!-- SECTION 3: TOP 2 & SILENT PARTNER NOTES -->
+    <section id="view-partner" class="view">
+      <div class="two-col-clean">
+        <div class="card-surface">
+          <div class="section-head compact">
+            <h2>📌 Top 2 Points (Speech Queue)</h2>
+            <button id="btnClearQueue" class="text-btn">Clear</button>
           </div>
+          <p class="micro-label">Pin your strongest counters or cards here during the 30-second huddle.</p>
+          <div id="queueList" class="stack-list">
+            <div class="empty-state small">Nothing pinned yet. Click <strong>+ Pin</strong> on any counter or 3×5 card.</div>
+          </div>
+        </div>
 
-          <div class="card-surface">
-            <div class="section-head compact">
-              <h2>🤫 Silent Partner Notes</h2>
-              <span class="pill-tag">Don't talk over speeches</span>
-            </div>
-            <div id="notesFeed" class="notes-feed"></div>
-            <form id="noteForm" class="note-form">
-              <input
-                type="text"
-                id="noteInput"
-                placeholder="Note to partner (e.g. 'Read Card A4 next')..."
-                autocomplete="off"
-              />
-              <button type="submit" class="primary-btn small">Send</button>
-            </form>
+        <div class="card-surface">
+          <div class="section-head compact">
+            <h2>🤫 Silent Partner Notes</h2>
+            <span class="pill-tag">Don't talk over speeches</span>
           </div>
+          <div id="notesFeed" class="notes-feed"></div>
+          <form id="noteForm" class="note-form">
+            <input
+              type="text"
+              id="noteInput"
+              placeholder="Note to partner (e.g. 'Read Card A4 next')..."
+              autocomplete="off"
+            />
+            <button type="submit" class="primary-btn small">Send</button>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: 3x5 EVIDENCE CARDS -->
+    <!-- SECTION 4: 3x5 EVIDENCE CARDS -->
     <section id="view-cards" class="view">
       <div class="cards-toolbar">
         <input type="search" id="cardSearch" placeholder="Search 3×5 cards by topic, source, or ID (e.g. A4, China, startups)..." />
@@ -177,9 +194,9 @@
       <div id="cardsGrid" class="cards-grid"></div>
     </section>
 
-    <!-- VIEW 3: PLAN, CROSS-EX & CLOSERS -->
+    <!-- SECTION 5: PLAN & CROSS-EX -->
     <section id="view-plan" class="view">
-      <div class="plan-layout">
+      <div class="two-col-clean">
         <div class="card-surface">
           <h2>📜 Official One-Sentence Affirmative Plan</h2>
           <blockquote class="plan-quote" id="officialPlanQuote"></blockquote>
