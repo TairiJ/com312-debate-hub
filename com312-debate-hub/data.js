@@ -1,16 +1,17 @@
 // COM312 Argumentation & Debate Portfolio — Artificial Intelligence Regulation
-// Rebuilt around user's Affirmative Plan, Adaptive Aff/Neg Strategy, $500M Revenue Math, and Web-Scraped + Scholarly Evidence Base.
+// Premise: TEST · TELL · PROTECT | Adaptive Aff/Neg Strategy | $500M Real Revenue Math | Web-Scraped & Scholarly KB
 
 window.DEBATE_DATA = {
   topic: "Artificial Intelligence Regulation",
   course: "COM312 Argumentation & Debate Portfolio",
+  premise: "TEST · TELL · PROTECT",
 
   officialPlan: {
     statement:
-      "The United States federal government should require U.S. artificial intelligence companies making $500 million or more annually to watermark all AI-generated content, complete a 30-day overseen pre-release safety test for cyberattack and biological/chemical weapon risks, report serious AI incidents within 3 days, and protect safety whistleblowers from retaliation—with standards set by NIST, enforced by the FTC, and funded by a startup loan repaid on a percentage scale by company size (exempting startups, universities, and small businesses).",
-    what: "Four targeted mandates for $500M+ U.S. AI companies: (1) digital watermarks on all AI-generated media, (2) a 30-day overseen pre-release test for cyberattack & bio/chem weapon risks, (3) 3-day federal reporting of serious AI incidents, and (4) FTC-enforced whistleblower retaliation protections.",
-    who: "NIST (National Institute of Standards and Technology) sets the safety & watermarking standards; the FTC (Federal Trade Commission) enforces compliance, protects whistleblowers, and levies fines.",
-    money: "Federal startup loan ($500M) repaid percentage-based by company size—the bigger the company, the more it pays (~0.027% of annual revenue across just the top 5 U.S. AI giants). Startups, universities, and smaller companies (<$500M/yr) are completely exempt and pay $0."
+      "The United States federal government should require U.S. artificial intelligence companies making $500 million or more annually to TEST their models for 30 days against cyberattack and biological/chemical weapon risks before release, TELL consumers via mandatory AI watermarks and tell the government within 3 days of serious incidents, and PROTECT safety whistleblowers from retaliation—with standards set by NIST, enforced by the FTC, and funded by a $500 million startup loan repaid percentage-based by company size (exempting startups, universities, and small businesses).",
+    what: "TEST (30-day overseen pre-release safety test for cyber & bio/chem risks), TELL (mandatory AI watermarks + 3-day incident reporting), PROTECT (FTC-enforced whistleblower protections + 100% exemption for startups, universities & small businesses under $500M/yr).",
+    who: "NIST (National Institute of Standards and Technology) writes the technical safety & watermarking standards; the FTC (Federal Trade Commission) enforces compliance, protects whistleblowers, and levies fines.",
+    money: "Federal $500M startup loan repaid percentage-based by company size (~0.027% of annual revenue across just the top 5 U.S. AI giants, or ~$268k for a $1B firm). Startups, universities, and small companies (<$500M/yr) pay $0."
   },
 
   rules: [
@@ -51,41 +52,41 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Present your full canned speech. Read the Official Plan clearly so judges can write it down. Pass silent notes only.",
+      ruleAlert: "Present your full canned speech around TEST · TELL · PROTECT. Read the Official Plan clearly so judges can write it down.",
       cues: [
         {
           start: 0,
           end: 60,
           label: "0:00–1:00 | Hook & The Problem",
-          text: "Open strong on the reality right now: AI is moving faster than everyday people can keep up with. Scammers are cloning voices, hackers are automating attacks, and hyper-realistic deepfakes are flooding social media where many people genuinely don't have an eye for what's AI and what's real yet. Average consumers shouldn't have to guess whether a video, voice call, or news clip is real—the status quo is actively failing.",
+          text: "Open on reality: AI is moving faster than everyday people can keep up with. Scammers clone voices, hackers automate attacks, and hyper-realistic deepfakes flood social media where people genuinely don't have an eye for what's AI and what's real yet. Average consumers shouldn't have to guess what's real.",
           cards: ["A1"]
         },
         {
           start: 60,
           end: 135,
-          label: "1:00–2:15 | Present Your 4-Part Plan & Self-Funding",
-          text: "Read the Official One-Sentence Plan slowly so the class judges can write it down. Emphasize three pillars: (1) Who it covers: ONLY U.S. companies making $500M+ annually—startups, universities, and small businesses are 100% exempt. (2) Who enforces: NIST writes the technical benchmarks and the FTC enforces compliance and fines. (3) How it's funded: a $500M startup loan repaid percentage-based by company size—which is roughly 0.027% of combined revenue across just the top 5 U.S. AI giants, costing taxpayers $0.",
+          label: "1:00–2:15 | The Plan: TEST · TELL · PROTECT ($500M+ Only)",
+          text: "Read your Official Plan slowly. Frame it around three words—TEST, TELL, PROTECT: (1) TEST models for 30 days for cyberattacks and bio/chem weapons before release; (2) TELL consumers with mandatory watermarks and tell the government within 3 days of serious incidents; (3) PROTECT whistleblowers via the FTC and protect startups/universities (<$500M/yr) with a 100% exemption. Enforced by NIST + FTC, funded by a $500M loan repaid at just 0.027% of the top 5 giants' revenue.",
           cards: ["A13", "A8"]
         },
         {
           start: 135,
           end: 210,
           label: "2:15–3:30 | Contention 1: Pre-Emptive Safety & Whistleblowers",
-          text: "Explain why we must act BEFORE harm happens: you cannot undo a hospital ransomware attack that diverts ambulances, and you cannot undo a ruined life. That is why we require a regulated 30-day pre-release safety test for cyberattack and biological/chemical weapon risks, 3-day incident reporting (matching existing federal CIRCIA rules), and FTC protection for whistleblowers—because OpenAI forced staff into gag NDAs and whistleblower Suchir Balaji's tragic case shows the stakes.",
+          text: "You cannot undo a hospital hack that diverts ambulances, and you cannot undo a ruined life. That is why we TEST before release (Card A3), require 3-day reporting like CIRCIA (Card A4), and PROTECT whistleblowers—because OpenAI forced staff into gag NDAs ('Right to Warn', Card A5) and whistleblower Suchir Balaji's tragic death and wrongful death suit (Card A6) prove workers need federal protection.",
           cards: ["A2", "A3", "A4", "A5", "A6"]
         },
         {
           start: 210,
           end: 270,
-          label: "3:30–4:30 | Contention 2: Protects Innovation & Consumers",
-          text: "Pre-empt the Negative's 'regulation stops innovation' attack before they even stand up: our rules only apply to giant companies making at least $500M a year. Those massive corporations have billions in profit and huge engineering teams, so they will continue to innovate—while smaller companies and universities face zero red tape. Meanwhile, mandatory watermarks give consumers clarity, just like in the EU and China.",
-          cards: ["A7", "A8", "A13"]
+          label: "3:30–4:30 | Contention 2: Protects Innovation & Beats China's 2030 Push",
+          text: "Pre-empt 'regulation stops innovation': only companies making $500M+ annually are covered. Giants making $404B+ in profit will keep innovating while startups pay $0. Even China's 2030 AI Plan and the EU already enforce AI watermarks and safety rules—putting common-sense seatbelts on giant U.S. models keeps our infrastructure safe.",
+          cards: ["A7", "A8", "A13", "A14"]
         },
         {
           start: 270,
           end: 300,
           label: "4:30–5:00 | Wrap-Up",
-          text: "Bring it home cleanly for the judges: our plan is targeted strictly at $500M+ giants, self-funding at a microscopic 0.027% of big-tech revenue, protects small businesses and whistleblowers, and puts common-sense seatbelts on giant AI models before release.",
+          text: "Summarize: TEST, TELL, PROTECT. Targeted at $500M+ giants, self-funding at 0.027% of big-tech revenue, protects small businesses, and puts common-sense seatbelts on AI before release.",
           cards: ["A2", "A13"]
         }
       ]
@@ -106,28 +107,28 @@ window.DEBATE_DATA = {
           start: 0,
           end: 60,
           label: "0:00–1:00 | Poke Holes in Their 1AC Immediately",
-          text: "Attack feasibility right out of the gate: even if you pass their plan tomorrow, scammers won't obey it. Technical research proves AI watermarks are 'symbolic compliance' that bad actors strip in seconds with cropping or open-source models—while a 30-day government wait only slows down law-abiding U.S. developers as foreign rivals race ahead.",
-          cards: ["N1", "N3"]
+          text: "Attack feasibility: even if you pass their plan tomorrow, scammers won't obey it. Watermarks are 'symbolic compliance' stripped in seconds (Card N1), while a 30-day U.S. testing queue hands China's 2030 AI Plan a free head start (Card N3 / N12).",
+          cards: ["N1", "N3", "N12"]
         },
         {
           start: 60,
           end: 150,
           label: "1:00–2:30 | Contention 1: The $500M Innovation Cliff & Bureaucracy",
-          text: "Expose the unintended consequences of their $500M threshold: a rigid revenue cutoff creates an 'innovation cliff effect' where growing scaleups at $499M cap their growth or sell to Big Tech monopolies to avoid 30-day freezes and FTC liability. Meanwhile, NIST was designed to be voluntary, FTC rules create a compliance Catch-22, and rigid 3-day reporting pulls engineers away from fixing active crises.",
+          text: "A rigid $500M revenue cutoff creates an 'innovation cliff effect' where growing firms cap growth or sell to Big Tech (Card N2). Meanwhile, NIST was built to be voluntary, FTC rules create a compliance Catch-22 (Card N5), and rigid 3-day reporting pulls engineers away from active crisis remediation (Card N4).",
           cards: ["N2", "N4", "N5"]
         },
         {
           start: 150,
           end: 210,
           label: "2:30–3:30 | Contention 2: Existing Law & Scholarly Flaws",
-          text: "Address whistleblowers and pre-market testing directly: whistleblowers are already protected by federal SEC Rule 21F-17 and Sarbanes-Oxley, so we don't need a 30-day model release freeze to protect workers. And unlike static drugs reviewed by the FDA, AI updates continuously—making pre-market federal stamps obsolete overnight.",
+          text: "Whistleblowers are already protected by SEC Rule 21F-17 and Sarbanes-Oxley (Card N6). And unlike static drugs reviewed by the FDA, AI updates continuously—making pre-market federal stamps obsolete overnight (Card N9).",
           cards: ["N6", "N9"]
         },
         {
           start: 210,
           end: 300,
           label: "3:30–5:00 | Counter-Proposal (Say 'We counter-propose')",
-          text: "Say the exact words 'We counter-propose': instead of 30-day pre-release bottlenecks and a $500M cliff, we counter-propose regulating conduct, not code—imposing strict ex-post liability and massive criminal penalties for AI fraud, deepfake impersonation, and cyberattacks, paired with agile regulatory sandboxes.",
+          text: "Say the exact words 'We counter-propose': Regulate conduct, not code (Card N7)—impose strict ex-post liability, massive criminal penalties for AI fraud and hospital cyberattacks, and agile regulatory sandboxes (Card N11) without 30-day freezes or $500M cliffs.",
           cards: ["N7", "N11"]
         }
       ]
@@ -153,10 +154,10 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Answer cross-ex, rebuild your 4-part plan ($500M+ threshold, NIST+FTC, 30-day cyber/bio test, 3-day reporting, watermarks, whistleblowers), and refute Negative's attacks.",
+      ruleAlert: "Reinforce TEST · TELL · PROTECT, answer cross-ex, and use Live Typed Matches for anything new Negative just brought up.",
       cues: [
-        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Clarify $500M+ threshold, percentage-based loan payback (Card A13), and why voluntary rules fail (Card A7).", cards: ["A13", "A7"] },
-        { start: 90, end: 240, label: "1:30–4:00 | Attack Negative Claims", text: "Use Counter-Prep to answer their attacks on watermarks, 30-day testing, and innovation.", cards: ["A3", "A5", "A8"] },
+        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Clarify $500M+ threshold, show the 0.027% revenue math (Card A13), and prove voluntary rules fail (Card A7).", cards: ["A13", "A7"] },
+        { start: 90, end: 240, label: "1:30–4:00 | Attack Negative Claims", text: "Defend watermarks, 30-day cyber/bio testing, and whistleblower protections.", cards: ["A3", "A5", "A8"] },
         { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "You can't undo hospital hacks or lost whistleblower lives—prevention beats cleanup.", cards: ["A2", "A6"] }
       ]
     },
@@ -169,10 +170,10 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Answer cross-ex, defend your conduct-not-code / ex-post liability approach, and poke holes in Affirmative's 1AC.",
+      ruleAlert: "Reinforce conduct-not-code, press your China 2030 & $500M cliff attacks, and answer new Affirmative points.",
       cues: [
         { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Press why punishing criminals & strict liability works better than 30-day freezes.", cards: ["N7", "N11"] },
-        { start: 90, end: 240, label: "1:30–4:00 | Poke Holes in Affirmative 1AC", text: "Hit your matched Negative cards against their 1AC contentions.", cards: ["N1", "N2", "N3", "N6"] },
+        { start: 90, end: 240, label: "1:30–4:00 | Poke Holes in Affirmative 1AC", text: "Hit watermarks stripped (N1), $500M cliff (N2), China 2030 race (N3/N12), SEC/SOX (N6).", cards: ["N1", "N2", "N3", "N12"] },
         { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "Contrast fast U.S. innovation + targeted accountability vs. rigid federal bottlenecks.", cards: ["N8", "N9"] }
       ]
     },
@@ -203,14 +204,14 @@ window.DEBATE_DATA = {
           start: 0,
           end: 45,
           label: "0:00–0:45 | Frame the Choice for Class Judges",
-          text: "Remind the judges what the vote comes down to: common-sense seatbelts on $500M+ AI giants—costing just 0.027% of their revenue—versus leaving hospitals, consumers, and whistleblowers unprotected until after disaster strikes.",
+          text: "TEST · TELL · PROTECT on $500M+ AI giants—costing just 0.027% of their revenue—versus leaving hospitals, consumers, and whistleblowers unprotected until after disaster strikes.",
           cards: ["A2", "A13"]
         },
         {
           start: 45,
           end: 135,
           label: "0:45–2:15 | Summarize Top Two Clashes",
-          text: "Pick the two biggest arguments from earlier in the round, remind judges what Negative claimed, and repeat the exact evidence cards that beat them (e.g., A1/A2 on pre-emptive safety, A5/A6 on whistleblowers, or A13 on the $500M fund). Introduce zero new arguments unless they opened the door.",
+          text: "Repeat your two biggest clashes + exact evidence cards. Zero new arguments unless they opened the door.",
           cards: ["A1", "A5", "A6"]
         },
         {
@@ -237,14 +238,14 @@ window.DEBATE_DATA = {
           start: 0,
           end: 45,
           label: "0:00–0:45 | Frame the Choice for Class Judges",
-          text: "Remind the judges what the vote comes down to: punishing criminal conduct and enforcing strict ex-post liability without handicapping U.S. innovation versus 30-day federal bottlenecks, easily stripped watermarks, and a $500M revenue cliff.",
-          cards: ["N7", "N11"]
+          text: "Punishing criminal conduct & strict ex-post liability without handicapping U.S. AI vs. 30-day bottlenecks, broken watermarks, and handing China's 2030 AI Plan the lead.",
+          cards: ["N7", "N11", "N12"]
         },
         {
           start: 45,
           end: 135,
           label: "0:45–2:15 | Summarize Top Two Clashes",
-          text: "Pick the two biggest clashes from earlier in the round, remind judges what Affirmative claimed, and repeat the exact Negative cards that beat them (e.g., N1 on watermarks, N2 on the $500M cliff, N3 on China). Introduce zero new arguments unless they opened the door.",
+          text: "Repeat your two biggest clashes + exact Negative cards. Zero new arguments unless they opened the door.",
           cards: ["N1", "N2", "N3"]
         },
         {
@@ -258,8 +259,46 @@ window.DEBATE_DATA = {
     }
   ],
 
+  // PREPARED REINFORCEMENTS FOR 2ND SECTION (ALWAYS VISIBLE BEFORE TYPING ANYTHING)
+  preparedReinforcements: {
+    aff: [
+      {
+        title: "Reinforce TEST (30-Day Cyber & Bio/Chem Check)",
+        text: "You cannot undo a hospital hack or a bio/chem weapon leak. A 30-day overseen NIST/FTC test for $500M+ models is a basic seatbelt before release.",
+        cards: ["A2", "A3"]
+      },
+      {
+        title: "Reinforce TELL (Watermarks + 3-Day Incident Reporting)",
+        text: "Consumers shouldn't guess what's real when FBI IC3 logged $893M in AI losses, and 72-hour (3-day) reporting already works under federal CIRCIA law.",
+        cards: ["A1", "A4", "A8"]
+      },
+      {
+        title: "Reinforce PROTECT (Whistleblowers + $0 for Small Firms)",
+        text: "OpenAI's gag NDAs ('Right to Warn') and Suchir Balaji's case prove whistleblowers need FTC protection—and the $500M loan is just 0.027% of the top 5 giants' revenue.",
+        cards: ["A5", "A6", "A13"]
+      }
+    ],
+    neg: [
+      {
+        title: "Hole #1: Watermarks Are Stripped in 5 Seconds",
+        text: "Technical research proves AI watermarks are 'symbolic compliance'—cropped or bypassed via open-source models by scammers while only honest firms comply.",
+        cards: ["N1", "N7"]
+      },
+      {
+        title: "Hole #2: 30-Day Delays Help China's 2030 Plan & Hurt Scaleups",
+        text: "Freezing U.S. $500M+ firms for 30 days hands Beijing's 2030 AI Plan a head start while creating a $500M 'innovation cliff' that pushes scaleups to sell to Big Tech.",
+        cards: ["N2", "N3", "N12"]
+      },
+      {
+        title: "Hole #3: Conduct Over Code + Existing Whistleblower Law",
+        text: "SEC Rule 21F-17 & SOX already void restrictive NDAs. Punish criminal conduct and use ex-post strict liability instead of NIST/FTC release bottlenecks.",
+        cards: ["N5", "N6", "N11"]
+      }
+    ]
+  },
+
   cards: [
-    // AFFIRMATIVE CARDS (A1-A13)
+    // AFFIRMATIVE CARDS (A1-A16)
     {
       id: "A1",
       side: "aff",
@@ -267,7 +306,7 @@ window.DEBATE_DATA = {
       source: "FBI Internet Crime Complaint Center (IC3) & Federal Trade Commission (FTC)",
       quote: "The FBI’s IC3 logged 22,364 AI-related complaints with verified losses hitting ~$893 million in its first AI tracking baseline, while overall FTC-tracked fraud climbed past $15.9 billion—with nearly 30% originating on social media via deepfake ads and real-time voice cloning.",
       usage: "Use in 1AC hook to prove scammers and deepfakes are overwhelming everyday consumers who shouldn't have to guess what's real.",
-      tags: ["scams", "deepfakes", "fraud", "fbi", "ftc", "voice cloning", "consumers", "social media", "hook"]
+      tags: ["scams", "deepfakes", "fraud", "fbi", "ftc", "voice cloning", "consumers", "social media", "hook", "elections"]
     },
     {
       id: "A2",
@@ -276,7 +315,7 @@ window.DEBATE_DATA = {
       source: "American Hospital Association (AHA) & Federal Register",
       quote: "Hospitals and health systems remain prime targets for ransomware gangs using AI to automate spear-phishing and exploit networks faster than defenders—paralyzing care, forcing ambulance diversions, and canceling surgeries.",
       usage: "Use to prove you cannot undo a hospital hack or ruined life—pre-emptive 30-day safety testing is essential.",
-      tags: ["hospital", "cyberattack", "ransomware", "healthcare", "pre-emptive", "undo", "prevention"]
+      tags: ["hospital", "cyberattack", "ransomware", "healthcare", "pre-emptive", "undo", "prevention", "test"]
     },
     {
       id: "A3",
@@ -285,7 +324,7 @@ window.DEBATE_DATA = {
       source: "RAND Corporation & U.S. Federal AI Policy (SB 1047 / June 2026 Framework)",
       quote: "Frontier AI evaluations highlight growing dual-use uplift for Chemical, Biological, Radiological, and Nuclear (CBRN) threats and automated cyberattacks. Even federal policy has turned toward a 30-day pre-deployment safety review—proving 30-day testing is realistic and necessary.",
       usage: "Use to justify the 30-day overseen safety testing period for cyberattacks and biological/chemical weapons before public release.",
-      tags: ["30-day", "testing", "bio", "biological", "chemical", "cbrn", "weapons", "cyberattack", "pre-release", "nist"]
+      tags: ["30-day", "testing", "test", "bio", "biological", "chemical", "cbrn", "weapons", "cyberattack", "pre-release", "nist"]
     },
     {
       id: "A4",
@@ -294,7 +333,7 @@ window.DEBATE_DATA = {
       source: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) / Federal Register",
       quote: "Under CIRCIA, critical infrastructure is already legally required to report serious cyber incidents to the federal government within 72 hours (3 days) and ransom payments within 24 hours, giving defenders rapid national threat intelligence.",
       usage: "Use to prove a 3-day AI incident reporting requirement is standard federal practice, not extreme.",
-      tags: ["3-day", "72-hour", "incident", "reporting", "circia", "federal", "cisa"]
+      tags: ["3-day", "72-hour", "incident", "reporting", "tell", "circia", "federal", "cisa"]
     },
     {
       id: "A5",
@@ -303,7 +342,7 @@ window.DEBATE_DATA = {
       source: "‘A Right to Warn’ Open Letter (June 2024) & SEC Whistleblower Complaint / Sen. Chuck Grassley (July 2024)",
       quote: "Current and former OpenAI and Google DeepMind staff warned that labs hide safety risks behind restrictive NDAs—forcing employees to get company permission before speaking to federal regulators and waiving whistleblower rights.",
       usage: "Use to prove why FTC-enforced whistleblower retaliation protections are urgently needed.",
-      tags: ["whistleblower", "nda", "retaliation", "openai", "right to warn", "sec", "ftc", "misconduct", "gag"]
+      tags: ["whistleblower", "nda", "retaliation", "protect", "openai", "right to warn", "sec", "ftc", "misconduct", "gag"]
     },
     {
       id: "A6",
@@ -312,7 +351,7 @@ window.DEBATE_DATA = {
       source: "New York Times (Oct 2024), The Guardian, & San Francisco Superior Court Wrongful Death Suit (Sept 2025)",
       quote: "26-year-old OpenAI researcher Suchir Balaji blew the whistle in October 2024, warning OpenAI's practices caused more societal harm than benefit. On November 26, 2024, he was found dead; though ruled a suicide, his parents filed a September 2025 wrongful death lawsuit alleging obstruction and concealed evidence.",
       usage: "Use to underscore the extreme stakes whistleblowers face and why federal FTC protection against retaliation is non-negotiable.",
-      tags: ["suchir", "balaji", "whistleblower", "openai", "dead", "disappeared", "retaliation", "lawsuit"]
+      tags: ["suchir", "balaji", "whistleblower", "protect", "openai", "dead", "disappeared", "retaliation", "lawsuit"]
     },
     {
       id: "A7",
@@ -330,7 +369,7 @@ window.DEBATE_DATA = {
       source: "EU AI Act & Cyberspace Administration of China (CAC) Labeling Rules",
       quote: "Both the European Union and China already mandate machine-readable metadata and visible watermarks on AI-generated media so consumers do not have to guess whether an image, audio clip, or video is real.",
       usage: "Use to prove mandatory watermarking is feasible and already standard among major global powers.",
-      tags: ["watermark", "watermarks", "eu", "china", "deepfake", "consumers", "real", "synthetic"]
+      tags: ["watermark", "watermarks", "tell", "eu", "china", "deepfake", "consumers", "real", "synthetic"]
     },
     {
       id: "A9",
@@ -377,8 +416,35 @@ window.DEBATE_DATA = {
       usage: "Use anytime anyone asks where the $500M comes from or claims it hurts companies/taxpayers: show the exact real-world revenue & profit math.",
       tags: ["500", "500m", "million", "fund", "funding", "money", "where", "revenue", "profit", "gross", "percentage", "taxpayer", "microsoft", "google", "alphabet", "amazon", "meta", "nvidia", "openai", "anthropic"]
     },
+    {
+      id: "A14",
+      side: "aff",
+      title: "China's 2030 Plan & RUI / Global AI Governance Already Include Rules",
+      source: "Brookings Institution, China Briefing, CMS Law & AI 2030 Initiative",
+      quote: "Even as Beijing pursues its 2030 Next Generation AI Development Plan and 'AI Plus' industrial push, China already enforces behavioral/agent governance, export controls on model weights, and watermarking—while global initiatives like AI 2030 emphasize safe adoption. The U.S. maintains compute dominance while putting basic seatbelts on $500M+ firms.",
+      usage: "Counter Negative's 'China 2030 / RUI' argument: China itself regulates AI agents and watermarks; U.S. safety checks protect our infrastructure without losing our compute lead.",
+      tags: ["rui", "2030", "2030 plan", "china", "ai plus", "beijing", "global", "competition"]
+    },
+    {
+      id: "A15",
+      side: "aff",
+      title: "State Patchwork vs. One Clear Federal Standard",
+      source: "Lawfare & Higher Ground Institute (2025–2026)",
+      quote: "A chaotic patchwork of 50 different state AI laws forces developers and startups to navigate conflicting rules—one clear NIST/FTC federal baseline for $500M+ giants gives everyone certainty while exempting small businesses.",
+      usage: "Use if opponents mention state laws or regulatory chaos.",
+      tags: ["state", "states", "patchwork", "federal", "preemption", "50"]
+    },
+    {
+      id: "A16",
+      side: "aff",
+      title: "Autonomous Weapons & Election Deepfakes Need Human Guardrails",
+      source: "Crowell & Moring / AI Fear Report (2025–2026)",
+      quote: "Lawmakers and defense analysts warn that unverified deepfakes threaten electoral integrity and autonomous systems require strict human-in-the-loop accountability before deployment.",
+      usage: "Use if opponents or judges ask about election deepfakes or military/autonomous AI.",
+      tags: ["election", "elections", "autonomous", "weapons", "military", "human", "deepfake"]
+    },
 
-    // NEGATIVE / AGAINST CARDS (N1-N11)
+    // NEGATIVE / AGAINST CARDS (N1-N14)
     {
       id: "N1",
       side: "neg",
@@ -400,7 +466,7 @@ window.DEBATE_DATA = {
     {
       id: "N3",
       side: "neg",
-      title: "30-Day Pre-Release Delays Hand the Lead to China & Open Source",
+      title: "30-Day Pre-Release Delays Hand the Lead to Foreign Rivals",
       source: "Atlantic Council & Just Security",
       quote: "Subjecting major U.S. models to a 30-day government-overseen testing queue slows American releases while foreign rivals and open-source models overseas ship updates weekly with zero 30-day wait—weakening U.S. competitiveness.",
       usage: "Poke holes in 30-day pre-release testing periods or deployment pauses.",
@@ -477,6 +543,33 @@ window.DEBATE_DATA = {
       quote: "Economists advocate ex-post strict liability and time-bound regulatory sandboxes over ex-ante gatekeeping: holding firms liable for verifiable harms forces internalization of externalities without freezing software velocity.",
       usage: "Scholarly rebuttal to Market Failure / Externalities arguments and strong backing for Negative's Counter-Proposal.",
       tags: ["liability", "sandbox", "sandboxes", "externalities", "market failure", "ex-post", "counter-proposal", "scholarly"]
+    },
+    {
+      id: "N12",
+      side: "neg",
+      title: "China's 2030 AI Plan & 'AI Plus' Acceleration",
+      source: "George Washington Univ., Brookings Institution & Forbes (2025–2026)",
+      quote: "China's Next Generation AI Development Plan targets world AI leadership by 2030 via its 'AI Plus' industrial push and efficiency breakthroughs like DeepSeek, while America's AI Action Plan relies on minimally burdensome rules so U.S. hyperscalers stay ahead.",
+      usage: "Use against any 30-day U.S. release freeze: slowing American labs gives China's 2030 plan a free edge.",
+      tags: ["rui", "2030", "2030 plan", "china", "deepseek", "ai plus", "action plan", "hyperscalers"]
+    },
+    {
+      id: "N13",
+      side: "neg",
+      title: "Copyright & Training Data Restrictions Hurt Small Labs",
+      source: "UC Berkeley Law & AI Policy Literature",
+      quote: "Forcing restrictive training-data licensing or copyright blocks favors giant incumbents who can buy exclusive datasets while pricing out universities and open-source researchers.",
+      usage: "Use if Affirmative brings up copyright or training data rules.",
+      tags: ["copyright", "training data", "fair use", "lawsuits", "scraping"]
+    },
+    {
+      id: "N14",
+      side: "neg",
+      title: "Energy & Data Center Red Tape Slows Grid Modernization",
+      source: "Lawfare & Crowell (2025–2026)",
+      quote: "Adding federal moratoriums or heavy compliance layers onto AI data centers stalls clean-energy grid upgrades and pushes compute infrastructure overseas.",
+      usage: "Use if Affirmative brings up AI energy, water, or data center consumption.",
+      tags: ["energy", "data center", "data centers", "water", "power", "grid", "climate", "emissions"]
     }
   ],
 
@@ -485,11 +578,20 @@ window.DEBATE_DATA = {
     {
       id: "aff-pb-500m-funding",
       forSide: "aff",
-      opponentClaim: "Where does $500 million come from? / It wastes taxpayer money or hurts company profits",
+      opponentClaim: "Where does $500 million come from? / It wastes taxpayer money or hurts profits",
       keywords: ["500", "500m", "million", "where", "money", "fund", "funding", "taxpayer", "profit", "revenue", "gross", "percentage", "pay"],
-      counterArgument: "Taxpayers pay $0—the $500M startup loan is repaid proportionally by $500M+ AI giants. Just 5 U.S. giants (Amazon $716.9B, Alphabet $402.8B, Microsoft $331.8B, NVIDIA $215.9B, Meta $201.0B) pull in $1.87 TRILLION in annual revenue and $404B+ in net profit. $500M is just 0.027% of their combined revenue (or 0.12% of 4 firms' profit): Amazon pays ~$192M (0.25% of profit), Alphabet ~$108M (0.08%), Microsoft ~$89M (0.07%), NVIDIA ~$58M, Meta ~$54M (0.09%)—and a $1B firm would pay just ~$268,000. It is a microscopic rounding error.",
+      counterArgument: "Taxpayers pay $0—the $500M startup loan is repaid proportionally by $500M+ AI giants. Just 5 U.S. giants (Amazon $716.9B, Alphabet $402.8B, Microsoft $331.8B, NVIDIA $215.9B, Meta $201.0B) pull in $1.87 TRILLION in annual revenue and $404B+ in net profit. $500M is just 0.027% of their combined revenue (or 0.12% of 4 firms' profit): Amazon pays ~$192M (0.25% of profit), Alphabet ~$108M (0.08%), Microsoft ~$89M (0.07%), NVIDIA ~$58M, Meta ~$54M (0.09%)—and a $1B firm pays just ~$268,000.",
       recommendedCards: ["A13"],
-      crossExQuestion: "Since $500M is just 0.027% of the top 5 AI companies' $1.87 trillion annual revenue—less than a tenth of 1% of Microsoft's or Google's profit—how is that a burden?"
+      crossExQuestion: "Since $500M is just 0.027% of the top 5 AI companies' $1.87 trillion annual revenue—less than a tenth of 1% of Google's or Microsoft's profit—how is that a burden?"
+    },
+    {
+      id: "aff-pb-rui-2030",
+      forSide: "aff",
+      opponentClaim: "RUI / China's 2030 Plan means U.S. regulation will make us lose the AI race",
+      keywords: ["rui", "2030", "china", "ai plus", "beijing", "race", "lose", "action plan"],
+      counterArgument: "Even China's 2030 AI Plan and 'AI Plus' framework already enforce AI agent rules, watermarks, and model export controls (Card A14). Meanwhile, U.S. safety testing only costs $500M+ giants 0.027% of revenue (Card A13)—we don't win a race toward 2030 by letting cyberattacks crash our own hospitals and power grids (Card A2).",
+      recommendedCards: ["A14", "A2", "A13"],
+      crossExQuestion: "If China itself already enforces watermarking and AI agent rules under its 2030 push, why should the U.S. have zero safety seatbelts?"
     },
     {
       id: "aff-pb-innovation",
@@ -512,8 +614,8 @@ window.DEBATE_DATA = {
     {
       id: "aff-pb-30day",
       forSide: "aff",
-      opponentClaim: "30-day pre-release testing slows us down / China will beat us",
-      keywords: ["30-day", "30 day", "delay", "slow", "china", "foreign", "race", "test", "testing"],
+      opponentClaim: "30-day pre-release testing slows us down",
+      keywords: ["30-day", "30 day", "delay", "slow", "test", "testing"],
       counterArgument: "A 30-day overseen check for cyberattack and bio/chem weapon risks is a basic seatbelt—even federal policy moved toward a 30-day pre-deployment review (Card A3). You cannot undo a hospital hack (Card A2).",
       recommendedCards: ["A3", "A2", "A7"],
       crossExQuestion: "Once an AI-accelerated ransomware attack shuts down a hospital, can you undo that harm in 30 days?"
@@ -527,13 +629,31 @@ window.DEBATE_DATA = {
       recommendedCards: ["A5", "A6"],
       crossExQuestion: "If existing laws were enough, why did OpenAI and DeepMind employees have to publish a 'Right to Warn' letter over restrictive NDAs?"
     },
+    {
+      id: "aff-pb-states",
+      forSide: "aff",
+      opponentClaim: "Let states handle AI laws instead of federal rules",
+      keywords: ["state", "states", "patchwork", "50", "local"],
+      counterArgument: "A chaotic patchwork of 50 different state AI laws hurts small businesses—one clear NIST/FTC federal baseline for $500M+ giants is cleaner and exempts small firms (Card A15).",
+      recommendedCards: ["A15"],
+      crossExQuestion: "Would a small startup rather follow zero federal fees or 50 conflicting state AI rulebooks?"
+    },
 
-    // NEGATIVE PLAYBOOKS (Plan Holes + Scholarly Affirmative Frameworks)
+    // NEGATIVE PLAYBOOKS (Plan Holes + Scholarly Frameworks + New Topics)
+    {
+      id: "neg-pb-rui-2030",
+      forSide: "neg",
+      opponentClaim: "RUI / 2030 Plan / Global AI Governance",
+      keywords: ["rui", "2030", "2030 plan", "china", "ai plus", "deepseek", "global"],
+      counterArgument: "China's 2030 Next Generation AI Plan and 'AI Plus' industrial push are sprinting toward global leadership with DeepSeek-style efficiency (Card N12). Freezing U.S. $500M+ companies in a 30-day queue (Card N3) hands Beijing the 2030 finish line.",
+      recommendedCards: ["N12", "N3"],
+      crossExQuestion: "With China targeting global AI leadership by 2030, how does a 30-day U.S. release freeze help America stay ahead?"
+    },
     {
       id: "neg-pb-watermarks",
       forSide: "neg",
-      opponentClaim: "Watermarks / deepfakes / epistemic trust — consumers shouldn't guess what's real",
-      keywords: ["watermark", "watermarks", "guess", "real", "deepfake", "deepfakes", "scammer", "scammers", "epistemic", "trust", "synthetic"],
+      opponentClaim: "Watermarks / deepfakes / epistemic trust",
+      keywords: ["watermark", "watermarks", "guess", "real", "deepfake", "deepfakes", "scammer", "scammers", "epistemic", "trust", "synthetic", "election"],
       counterArgument: "Watermarks are 'symbolic compliance'—technical research proves they are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers strip them in seconds while only honest companies comply. Punish fraud conduct directly (Card N7).",
       recommendedCards: ["N1", "N7"],
       crossExQuestion: "What stops a scammer from cropping an image or using an open-source model to strip a watermark in 5 seconds?"
@@ -541,7 +661,7 @@ window.DEBATE_DATA = {
     {
       id: "neg-pb-500m",
       forSide: "neg",
-      opponentClaim: "$500M+ threshold / percentage loan / startup exemption protects innovation",
+      opponentClaim: "$500M+ threshold / percentage loan / startup exemption",
       keywords: ["500", "million", "threshold", "startup", "exempt", "percentage", "loan", "innovation", "seatbelt"],
       counterArgument: "A rigid $500M revenue cutoff creates an 'innovation cliff effect' (Card N2)—firms at $499M pay $0, while crossing $501M triggers 30-day freezes, loan repayments, and FTC liability, incentivizing growth caps, accounting games, and Big Tech buyouts.",
       recommendedCards: ["N2", "N3"],
@@ -552,7 +672,7 @@ window.DEBATE_DATA = {
       forSide: "neg",
       opponentClaim: "30-day pre-release safety testing / bio-chem / cyber / hospital hacks",
       keywords: ["30-day", "30 day", "testing", "hospital", "cyber", "cyberattack", "bio", "biological", "chemical", "undo", "pre-release", "pause"],
-      counterArgument: "A 30-day federal waiting period only delays U.S. companies while foreign rivals in China and open-source developers ship weekly with zero delay (Card N3). Plus, NIST's framework was built to be voluntary because static tests can't keep up (Card N5).",
+      counterArgument: "A 30-day federal waiting period only delays U.S. companies while foreign rivals and open-source developers ship weekly with zero delay (Card N3). Plus, NIST's framework was built to be voluntary because static tests can't keep up (Card N5).",
       recommendedCards: ["N3", "N5", "N7"],
       crossExQuestion: "While American companies wait 30 days for government sign-off, what stops foreign rivals from releasing models tomorrow?"
     },
@@ -586,7 +706,7 @@ window.DEBATE_DATA = {
     {
       id: "neg-pb-fda",
       forSide: "neg",
-      opponentClaim: "Scholarly: 'FDA for AI' analogy / pre-market approval like drugs, planes, or cars",
+      opponentClaim: "Scholarly: 'FDA for AI' analogy / pre-market approval like drugs or cars",
       keywords: ["fda", "faa", "car", "cars", "crash test", "drug", "drugs", "medicine", "premarket", "pre-market", "analogy", "tutt"],
       counterArgument: "Legal scholars show the 'FDA for AI' analogy fails technically (Card N9): drugs are static molecules reviewed in small batches, whereas AI models update continuously and undergo post-market drift—making pre-market stamps obsolete overnight.",
       recommendedCards: ["N9", "N5"],
@@ -595,7 +715,7 @@ window.DEBATE_DATA = {
     {
       id: "neg-pb-market",
       forSide: "neg",
-      opponentClaim: "Scholarly: Market Failure, Information Asymmetry, or Negative Externalities",
+      opponentClaim: "Scholarly: Market Failure, Information Asymmetry, or Externalities",
       keywords: ["market failure", "externalities", "externality", "asymmetry", "black box", "internalize", "social cost", "welfare"],
       counterArgument: "Institutional economists show you internalize externalities better with ex-post strict liability and regulatory sandboxes than with slow ex-ante gatekeeping (Card N11)—holding firms financially liable for verifiable harm without bottlenecking innovation.",
       recommendedCards: ["N11", "N7"],
@@ -609,6 +729,24 @@ window.DEBATE_DATA = {
       counterArgument: "Scholarly research shows mandatory algorithmic audits often devolve into 'ethics washing' (Card N10): private auditors face grade-shopping conflicts of interest, lack GAAP-like fairness standards, and hit IP secrecy walls—plus FTC Section 5 creates a legal Catch-22 when steering outputs (Card N5).",
       recommendedCards: ["N10", "N5"],
       crossExQuestion: "Without standardized GAAP-like fairness metrics, what stops companies from shopping for an auditor who gives them a passing grade?"
+    },
+    {
+      id: "neg-pb-copyright",
+      forSide: "neg",
+      opponentClaim: "Copyright & Training Data Scraping",
+      keywords: ["copyright", "training data", "fair use", "scraping", "authors", "artists"],
+      counterArgument: "Restrictive training-data licensing prices out universities and open-source labs while giant tech platforms lock up exclusive deals (Card N13).",
+      recommendedCards: ["N13", "N7"],
+      crossExQuestion: "If you restrict training data to paid licenses only, don't you hand a permanent monopoly to Big Tech?"
+    },
+    {
+      id: "neg-pb-energy",
+      forSide: "neg",
+      opponentClaim: "Energy, Water & Data Center Infrastructure",
+      keywords: ["energy", "data center", "data centers", "water", "power", "grid", "climate", "emissions"],
+      counterArgument: "Adding federal moratoriums or heavy compliance layers onto data centers stalls clean-energy grid upgrades and pushes compute infrastructure overseas (Card N14).",
+      recommendedCards: ["N14", "N3"],
+      crossExQuestion: "Won't federal red tape on data centers slow down the exact clean-energy grid upgrades AI companies are funding?"
     }
   ],
 
@@ -620,7 +758,7 @@ window.DEBATE_DATA = {
     ],
     neg: [
       { q: "What stops a scammer from cropping an image or using an open-source model to strip your watermark in five seconds?", card: "N1" },
-      { q: "While U.S. companies sit in a 30-day testing queue, what stops foreign rivals in China from shipping models with zero wait?", card: "N3" },
+      { q: "With China targeting global AI leadership by 2030, what stops foreign rivals from shipping models while U.S. firms sit in a 30-day queue?", card: "N12" },
       { q: "If a company hits $499 million in revenue, doesn't your $500M cliff penalize them for growing?", card: "N2" }
     ]
   },
@@ -641,7 +779,7 @@ window.DEBATE_DATA = {
   ],
 
   closers: {
-    aff: "“You can’t undo a hospital hack, a ruined life, or a silenced whistleblower. Our plan is targeted to $500M+ giants, costs just 0.027% of big-tech revenue, protects startups, and puts common-sense seatbelts on AI before release. Vote Affirmative.”",
-    neg: "“You don’t stop scammers with watermarks they can strip in five seconds, and you don’t win the global AI race by freezing U.S. companies for 30 days. Punish criminal conduct and enforce strict liability—vote Negative.”"
+    aff: "“Test, Tell, Protect. You can’t undo a hospital hack, a ruined life, or a silenced whistleblower. Our plan is targeted to $500M+ giants, costs just 0.027% of big-tech revenue, protects startups, and puts common-sense seatbelts on AI before release. Vote Affirmative.”",
+    neg: "“You don’t stop scammers with watermarks they can strip in five seconds, and you don’t beat China’s 2030 AI Plan by freezing U.S. companies for 30 days at a $500M cliff. Punish criminal conduct and enforce strict liability—vote Negative.”"
   }
 };

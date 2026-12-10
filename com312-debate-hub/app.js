@@ -254,15 +254,21 @@
             "Mandatory Watermarks",
             "30-Day Pre-Release Testing",
             "$500M Threshold",
-            "Whistleblower Protections"
+            "Whistleblower Protections",
+            "RUI / China 2030 Plan",
+            "Copyright & Training Data",
+            "Energy & Data Centers",
+            "3-Day Incident Reporting"
           ]
         : [
             "Where does $500M come from?",
+            "RUI / China 2030 Plan",
             "Stops innovation / hurts startups",
             "Watermarks can be stripped",
-            "30-day delay / China will beat us",
+            "30-day delay",
             "Whistleblowers already protected",
-            "Voluntary industry rules are enough"
+            "State laws instead of federal",
+            "Voluntary rules are enough"
           ];
 
     const wrap = $("intakeChips");
@@ -280,7 +286,7 @@
 
   function renderBlueprintTimeline(containerId, roundId, cues) {
     $(containerId).innerHTML = cues
-      .map((c) => {
+      .map((c, idx) => {
         const cardObjs = (c.cards || [])
           .map((cid) => DATA.cards.find((x) => x.id === cid))
           .filter(Boolean);
@@ -299,8 +305,8 @@
                         <strong style="margin-left:6px;">${escapeHtml(card.title)}</strong>
                       </div>
                       <div class="match-actions">
-                        <button class="ghost-btn small" onclick="window._app.focusCard('${card.id}')">👁️ Focus</button>
-                        <button class="primary-btn small" onclick="window._app.pinCard('${card.id}')">+ Pin</button>
+                        <button type="button" class="ghost-btn small" onclick="window._app.focusCard('${card.id}')">👁️ Focus</button>
+                        <button type="button" class="primary-btn small" onclick="window._app.pinCard('${card.id}')">+ Pin</button>
                       </div>
                     </div>
                     <div class="cue-card-mini-source">Source: ${escapeHtml(card.source)}</div>
@@ -312,11 +318,16 @@
             : "";
 
         return `
-        <div class="timeline-item" data-round="${roundId}" data-start="${c.start}" data-end="${c.end}">
-          <div class="timeline-time">${escapeHtml(c.label)}</div>
-          <div class="timeline-text">${escapeHtml(c.text)}</div>
-          ${cardsHtml}
-        </div>`;
+        <details class="timeline-item" data-round="${roundId}" data-start="${c.start}" data-end="${c.end}" ${idx === 0 ? "open" : ""}>
+          <summary class="bubble-summary">
+            <span class="timeline-time" style="margin-bottom:0;">${escapeHtml(c.label)}</span>
+            <span class="summary-chevron">▾</span>
+          </summary>
+          <div class="bubble-body">
+            <div class="timeline-text">${escapeHtml(c.text)}</div>
+            ${cardsHtml}
+          </div>
+        </details>`;
       })
       .join("");
   }
@@ -345,6 +356,7 @@
 
     $("c1PlanCard").classList.toggle("hidden", state.side !== "aff");
     $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
+    $("planWhat").textContent = DATA.officialPlan.what;
     $("planWho").textContent = DATA.officialPlan.who;
     $("planMoney").textContent = DATA.officialPlan.money;
 
@@ -403,12 +415,31 @@
   // --- PAGE 2: 2ND CONSTRUCTIVE & COUNTER-PREP ---
   function renderConstructive2() {
     $("c2Title").textContent = state.side === "aff" ? "2nd Affirmative Constructive" : "2nd Negative Constructive";
-    const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side).slice(0, 6);
+
+    // Section A: Prepared Reinforcements (Always visible)
+    const preps = DATA.preparedReinforcements[state.side] || [];
+    $("preparedReinforcementsList").innerHTML = preps
+      .map(
+        (item) => `
+      <div class="prep-item">
+        <strong>${escapeHtml(item.title)}</strong>
+        <div>${escapeHtml(item.text)}</div>
+        <div class="match-actions">
+          ${item.cards
+            .map((cid) => `<button type="button" class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
+            .join("")}
+        </div>
+      </div>`
+      )
+      .join("");
+
+    // Section B: Live Typed Chips (Expanded & working for both sides)
+    const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side);
     const wrap = $("quickClaimChips");
     wrap.innerHTML = playbooks
       .map(
         (p) =>
-          `<button class="chip" data-claim="${escapeHtml(p.opponentClaim)}">${escapeHtml(
+          `<button type="button" class="chip" data-claim="${escapeHtml(p.opponentClaim)}">${escapeHtml(
             p.opponentClaim.length > 36 ? p.opponentClaim.slice(0, 34) + "…" : p.opponentClaim
           )}</button>`
       )
@@ -497,22 +528,24 @@
     let html = matches
       .map((pb) => {
         const cardBtns = pb.recommendedCards
-          .map((cid) => `<button class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
+          .map((cid) => `<button type="button" class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
           .join("");
         return `
-        <div class="match-card">
-          <div class="match-title">🎯 ${state.side === "neg" ? "Poke Hole in" : "Counter to"}: ${escapeHtml(pb.opponentClaim)}</div>
+        <div class="match-card from-typed">
+          <div class="row-between">
+            <div class="match-title">🎯 ${state.side === "neg" ? "Poke Hole in" : "Counter to"}: ${escapeHtml(pb.opponentClaim)}</div>
+            <span class="live-badge">FROM WHAT YOU TYPED</span>
+          </div>
           <p class="match-body">${escapeHtml(pb.counterArgument)}</p>
           <div class="match-xex"><strong>⚡ Cross-Ex Trap:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
           <div class="match-actions">
             ${cardBtns}
-            <button class="primary-btn small" data-pin-pb="${pb.id}">+ Pin to Top 2</button>
+            <button type="button" class="primary-btn small" data-pin-pb="${pb.id}">+ Pin to Top 2</button>
           </div>
         </div>`;
       })
       .join("");
 
-    // Also surface direct web-scraped evidence cards not already highlighted in top playbook
     const alreadyShown = new Set(matches.flatMap((m) => m.recommendedCards));
     const extraCards = kbCards.filter((c) => !alreadyShown.has(c.id));
 
@@ -521,17 +554,18 @@
       html += extraCards
         .map(
           (c) => `
-        <div class="match-card" style="border-color: var(--border-strong);">
+        <div class="match-card from-typed">
           <div class="row-between">
             <span class="card-id-badge ${c.side}">Card ${c.id}</span>
-            <span class="muted-sm">${escapeHtml(c.source)}</span>
+            <span class="live-badge">FROM WHAT YOU TYPED</span>
           </div>
           <div class="match-title" style="color:var(--text);">${escapeHtml(c.title)}</div>
+          <div class="muted-sm">${escapeHtml(c.source)}</div>
           <p class="match-body">${escapeHtml(c.quote)}</p>
           <div class="ev-usage">💡 ${escapeHtml(c.usage)}</div>
           <div class="match-actions">
-            <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus</button>
-            <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
+            <button type="button" class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus</button>
+            <button type="button" class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
           </div>
         </div>`
         )
@@ -932,38 +966,47 @@
     conn.on("close", () => setSyncStatus("offline", "Partner disconnected (saved locally)."));
   }
 
-  function hostRoom() {
-    if (typeof window.Peer === "undefined") {
-      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot.");
+  function ensurePeerJs(cb) {
+    if (typeof window.Peer !== "undefined") {
+      cb();
       return;
     }
-    const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-    isHost = true;
-    setSyncStatus("connecting", `Creating room ${code}…`);
-    if (peer) peer.destroy();
-    peer = new window.Peer(`COM312-${code}`);
-    peer.on("open", () => {
-      $("hostRoomCode").textContent = code;
-      $("hostRoomStatus").classList.remove("hidden");
-      setSyncStatus("connecting", `Room ${code} ready. Waiting for partner…`);
+    setSyncStatus("connecting", "Loading live sync library…");
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+    s.onload = cb;
+    s.onerror = () => setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot.");
+    document.head.appendChild(s);
+  }
+
+  function hostRoom() {
+    ensurePeerJs(() => {
+      const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+      isHost = true;
+      setSyncStatus("connecting", `Creating room ${code}…`);
+      if (peer) peer.destroy();
+      peer = new window.Peer(`COM312-${code}`);
+      peer.on("open", () => {
+        $("hostRoomCode").textContent = code;
+        $("hostRoomStatus").classList.remove("hidden");
+        setSyncStatus("connecting", `Room ${code} ready. Waiting for partner…`);
+      });
+      peer.on("connection", (c) => wireConnection(c));
+      peer.on("error", (err) => setSyncStatus("offline", `Sync error (${err.type}).`));
     });
-    peer.on("connection", (c) => wireConnection(c));
-    peer.on("error", (err) => setSyncStatus("offline", `Sync error (${err.type}).`));
   }
 
   function joinRoom() {
-    if (typeof window.Peer === "undefined") {
-      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot.");
-      return;
-    }
     const code = $("joinRoomInput").value.trim().toUpperCase();
     if (!code) return;
-    isHost = false;
-    setSyncStatus("connecting", `Joining room ${code}…`);
-    if (peer) peer.destroy();
-    peer = new window.Peer();
-    peer.on("open", () => wireConnection(peer.connect(`COM312-${code}`)));
-    peer.on("error", (err) => setSyncStatus("offline", `Could not join ${code} (${err.type}).`));
+    ensurePeerJs(() => {
+      isHost = false;
+      setSyncStatus("connecting", `Joining room ${code}…`);
+      if (peer) peer.destroy();
+      peer = new window.Peer();
+      peer.on("open", () => wireConnection(peer.connect(`COM312-${code}`)));
+      peer.on("error", (err) => setSyncStatus("offline", `Could not join ${code} (${err.type}).`));
+    });
   }
 
   window._app = {

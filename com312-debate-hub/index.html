@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COM312 Debate Command — AI Regulation</title>
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 </head>
 <body class="side-aff">
   <div class="app-shell">
@@ -79,7 +78,7 @@
         <div class="menu-divider"></div>
         <div class="menu-group-label">Reference</div>
         <button class="menu-item" data-page="page-cards">
-          <span class="menu-num">24</span>
+          <span class="menu-num">30</span>
           <span class="menu-text">All 3×5 Cards</span>
         </button>
       </aside>
@@ -100,35 +99,44 @@
 
           <div id="c1RuleBanner" class="rule-callout"></div>
 
-          <!-- OPPONENT SPEECH INTAKE (WORKS FOR BOTH AFF & NEG) -->
-          <div id="oppIntakeCard" class="surface-card intake-card">
-            <div class="row-between">
-              <div class="card-label" id="intakeTitle">🎙️ What Did Opponents Say? (Structure Your Debate)</div>
-              <button id="btnResetIntake" class="text-btn hidden">Reset Custom Plan</button>
+          <!-- OPPONENT SPEECH INTAKE (COLLAPSIBLE BUBBLE, WORKS FOR BOTH AFF & NEG) -->
+          <details id="oppIntakeDetails" class="surface-card intake-card" open>
+            <summary class="bubble-summary">
+              <span class="card-label" id="intakeTitle">🎙️ What Did Opponents Say? (Structure Your Debate)</span>
+              <span class="summary-chevron">▾</span>
+            </summary>
+            <div class="bubble-body">
+              <p class="muted-sm" id="intakeDesc"></p>
+              <textarea
+                id="oppIntakeInput"
+                rows="3"
+                placeholder="Type what they said..."
+              ></textarea>
+              <div class="chip-wrap" id="intakeChips"></div>
+              <div class="row-between">
+                <span id="intakeMatchSummary" class="muted-sm"></span>
+                <div class="match-actions">
+                  <button id="btnResetIntake" class="text-btn hidden" type="button">Reset</button>
+                  <button id="btnBuildDebatePlan" class="primary-btn small" type="button">⚡ Structure Debate Around This</button>
+                </div>
+              </div>
             </div>
-            <p class="muted-sm" id="intakeDesc">
-              Type or paste what the other team argued—your <strong>2nd Constructive, Cross-Ex, and Final Rebuttal</strong> will automatically structure around it.
-            </p>
-            <textarea
-              id="oppIntakeInput"
-              rows="3"
-              placeholder="Type what they said..."
-            ></textarea>
-            <div class="chip-wrap" id="intakeChips"></div>
-            <div class="row-between">
-              <span id="intakeMatchSummary" class="muted-sm"></span>
-              <button id="btnBuildDebatePlan" class="primary-btn small">⚡ Structure Debate Around This</button>
-            </div>
-          </div>
+          </details>
 
-          <div id="c1PlanCard" class="surface-card">
-            <div class="card-label">Official One-Sentence Plan (Read Slowly for Judges)</div>
-            <blockquote class="hero-quote" id="officialPlanQuote"></blockquote>
-            <div class="meta-row">
-              <div><strong>Enforced by:</strong> <span id="planWho"></span></div>
-              <div><strong>Funding:</strong> <span id="planMoney"></span></div>
+          <details id="c1PlanCard" class="surface-card" open>
+            <summary class="bubble-summary">
+              <span class="card-label">Official Plan — TEST · TELL · PROTECT (Read Slowly for Judges)</span>
+              <span class="summary-chevron">▾</span>
+            </summary>
+            <div class="bubble-body">
+              <blockquote class="hero-quote" id="officialPlanQuote"></blockquote>
+              <div class="meta-row">
+                <div><strong>What (Test · Tell · Protect):</strong> <span id="planWhat"></span></div>
+                <div><strong>Enforced by:</strong> <span id="planWho"></span></div>
+                <div><strong>Funding:</strong> <span id="planMoney"></span></div>
+              </div>
             </div>
-          </div>
+          </details>
 
           <div class="surface-card">
             <div class="card-label">Minute-by-Minute Speech Blueprint</div>
@@ -152,22 +160,35 @@
             Answer cross-examination questions, rebuild your case, and poke holes in the other team's plan or counter-proposal.
           </div>
 
-          <div class="surface-card">
-            <div class="card-label">What are they saying? (Searches Web-Scraped Knowledge Base)</div>
+          <!-- SECTION A: PREPARED REINFORCEMENTS (ALWAYS THERE) -->
+          <details class="surface-card" open>
+            <summary class="bubble-summary">
+              <span class="card-label">🛡️ Prepared Reinforcements (Ready-to-Read Base)</span>
+              <span class="summary-chevron">▾</span>
+            </summary>
+            <div id="preparedReinforcementsList" class="bubble-body stack-gap"></div>
+          </details>
+
+          <!-- SECTION B: LIVE TYPED COUNTER-PREP (CLEARLY SEPARATED) -->
+          <div class="surface-card live-typed-box">
+            <div class="row-between">
+              <div class="card-label">⚡ Type New Things They Just Said</div>
+              <span class="live-badge">LIVE FROM YOUR INPUT</span>
+            </div>
             <textarea
               id="opponentInput"
               rows="2"
-              placeholder="Type what opponents are saying (e.g., 'watermarks stop deepfakes', '30-day testing', '$500M threshold', 'Suchir Balaji', '3-day reporting')..."
+              placeholder="Type anything new they just said (e.g., 'RUI / 2030 plan', 'where does $500M come from', 'copyright', 'energy', 'watermarks')..."
             ></textarea>
             <div class="row-between">
               <div id="quickClaimChips" class="chip-wrap"></div>
-              <button id="btnLogClaim" class="primary-btn small">Save Claim</button>
+              <button id="btnLogClaim" class="primary-btn small" type="button">Save Claim</button>
             </div>
           </div>
 
           <div id="matchedCountersArea" class="stack-gap">
             <div class="empty-hint">
-              Type or click a common opponent claim above to see your exact counter-argument and Cross-Ex trap.
+              Type or tap a topic above—results from what you typed will appear here, clearly separated from your prepared reinforcements.
             </div>
           </div>
         </section>
@@ -280,7 +301,7 @@
             <div class="filter-pills">
               <button class="filter-pill active" data-filter="mine">My Side</button>
               <button class="filter-pill" data-filter="opp">Opponent's</button>
-              <button class="filter-pill" data-filter="all">All (24)</button>
+              <button class="filter-pill" data-filter="all">All (30)</button>
             </div>
           </div>
 
@@ -296,6 +317,9 @@
             <div class="drawer-sub" id="drawerSubtitle">Filtered for this debate section</div>
           </div>
           <button id="btnCloseDrawer" class="icon-btn small" title="Collapse side panel">✕</button>
+        </div>
+        <div style="padding: 10px 14px 0;">
+          <input type="search" id="drawerCardSearch" placeholder="🔍 Keyword search all 30 cards..." />
         </div>
         <div id="drawerBody" class="drawer-body"></div>
       </aside>
