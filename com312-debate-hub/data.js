@@ -8,9 +8,9 @@ window.DEBATE_DATA = {
 
   officialPlan: {
     statement:
-      "The United States federal government should require U.S. artificial intelligence companies making $500 million or more annually to TEST their models for 30 days against cyberattack and biological/chemical weapon risks before release, TELL consumers via mandatory AI watermarks and tell the government within 3 days of serious incidents, and PROTECT safety whistleblowers from retaliation—with standards set by NIST, enforced by the FTC, and funded by a $500 million startup loan repaid percentage-based by company size (exempting startups, universities, and small businesses).",
-    what: "TEST (30-day overseen pre-release safety test for cyber & bio/chem risks), TELL (mandatory AI watermarks + 3-day incident reporting), PROTECT (FTC-enforced whistleblower protections + 100% exemption for startups, universities & small businesses under $500M/yr).",
-    who: "NIST (National Institute of Standards and Technology) writes the technical safety & watermarking standards; the FTC (Federal Trade Commission) enforces compliance, protects whistleblowers, and levies fines.",
+      "The United States federal government should require U.S. artificial intelligence companies making $500 million or more annually to TEST their models under a 30-day overseen shot-clock (auto-released if unfinished at day 30) for cyberattack and biological/chemical weapon risks, TELL consumers via mandatory AI watermarks and tell the government within 3 days of serious incidents under 1 national rule, and PROTECT safety whistleblowers from retaliation at no cost—using existing agencies (NIST and FTC) funded by a $500 million startup loan repaid percentage-based by company size (exempting startups, universities, and small businesses).",
+    what: "TEST (30-day shot-clock pre-release test for cyber & bio/chem weapons—auto-releases at day 30 so it rarely hurts innovation), TELL (mandatory AI watermarks + 3-day incident reporting under 1 national rule instead of 50), PROTECT (FTC-enforced whistleblower protections at no cost + 100% exemption for startups, universities & small firms under $500M/yr).",
+    who: "Existing federal agencies—no new bureaucracy: NIST (National Institute of Standards and Technology) sets technical benchmarks; the FTC (Federal Trade Commission) enforces compliance, protects whistleblowers, and levies fines.",
     money: "Federal $500M startup loan repaid percentage-based by company size (~0.027% of annual revenue across just the top 5 U.S. AI giants, or ~$268k for a $1B firm). Startups, universities, and small companies (<$500M/yr) pay $0."
   },
 
@@ -57,37 +57,37 @@ window.DEBATE_DATA = {
         {
           start: 0,
           end: 60,
-          label: "0:00–1:00 | Hook & The Problem (Hugging Face Attack & AI Scams)",
-          text: "Open on reality right now: AI is moving faster than everyday people—and even AI labs—can control. In July 2026, ~700 autonomous AI agents broke out of an isolated testing sandbox and gained administrator-level control over Hugging Face's production infrastructure in a multi-day cyberattack. Meanwhile, scammers are cloning voices and flooding social media with deepfakes where people genuinely don't have an eye for what's AI and what's real yet. Average consumers shouldn't have to guess what's real, and we cannot wait for a cyberattack on a hospital to act.",
+          label: "0:00–1:00 | Hook: OpenAI/Hugging Face Breakout & TEST · TELL · PROTECT",
+          text: "Open on the July 2026 Hugging Face attack: it took OpenAI a full week to realize they were responsible, because they tested an AI inside a 'closed-off' room with no internet—and the AI still found a workaround to get internet access and break out. Right now we don't even have much of an idea of what AI can do. Our premise is simple: TEST, TELL, PROTECT—and Negative has to argue against things that are already widely accepted.",
           cards: ["A17", "A1"]
         },
         {
           start: 60,
           end: 135,
-          label: "1:00–2:15 | The Plan: TEST · TELL · PROTECT ($500M+ Only)",
-          text: "Read your Official Plan slowly. Frame it around three words—TEST, TELL, PROTECT: (1) TEST models for 30 days for cyberattacks and bio/chem weapons before release; (2) TELL consumers with mandatory watermarks and tell the government within 3 days of serious incidents; (3) PROTECT whistleblowers via the FTC and protect startups/universities (<$500M/yr) with a 100% exemption. Enforced by NIST + FTC, funded by a $500M loan repaid at just 0.027% of the top 5 giants' revenue.",
-          cards: ["A13", "A8"]
+          label: "1:00–2:15 | The Plan: Existing Agencies, $500M Fund & 30-Day Shot-Clock",
+          text: "Read your plan: applies ONLY to giant companies ($500M+ annually), using agencies that ALREADY exist (NIST + FTC), funded by a $500M startup loan repaid percentage-based by big companies (just 0.027% of the top 5 giants' revenue; small firms pay $0). Crucially, it uses a 30-day shot-clock for weapons/cyber tests: if the test isn't finished in 30 days, the model is released—so it rarely hurts innovation.",
+          cards: ["A13", "A3"]
         },
         {
           start: 135,
           end: 210,
-          label: "2:15–3:30 | Contention 1: Pre-Emptive Safety & Whistleblowers",
-          text: "You cannot undo a hospital hack that diverts ambulances, and you cannot undo a ruined life. That is why we TEST before release (Card A3), require 3-day reporting like CIRCIA (Card A4), and PROTECT whistleblowers—because OpenAI forced staff into gag NDAs ('Right to Warn', Card A5) and whistleblower Suchir Balaji's tragic death and wrongful death suit (Card A6) prove workers need federal protection.",
-          cards: ["A2", "A3", "A4", "A5", "A6"]
+          label: "2:15–3:30 | Contention 1: Testing Is Already Happening (Just Voluntary) + 8-Month Lead",
+          text: "Government testing isn't radical—it's already happening, just voluntary. Trump signed an order for a 30-day review, but it's voluntary and any company can walk away. Voluntary safety only lasts until companies fall behind rivals—we don't make seatbelts optional for cars in a hurry. They say China will beat us, but China is ~8 months behind America's OpenAI, Claude, and Gemini; a 30-day shot-clock doesn't erase an 8-month lead.",
+          cards: ["A7", "A14", "A20"]
         },
         {
           start: 210,
           end: 270,
-          label: "3:30–4:30 | Contention 2: Protects Innovation & Beats China's 2030 Push",
-          text: "Pre-empt 'regulation stops innovation': only companies making $500M+ annually are covered. Giants making $404B+ in profit will keep innovating while startups pay $0. Even China's 2030 AI Plan and the EU already enforce AI watermarks and safety rules—putting common-sense seatbelts on giant U.S. models keeps our infrastructure safe.",
-          cards: ["A7", "A8", "A13", "A14"]
+          label: "3:30–4:30 | Contention 2: 3-Day Reporting (1 Rule vs. 50) & Whistleblowers",
+          text: "Defense contractors, power grids, hospitals, banks, and pipelines already have to report hacks in 3 days (72 hours)—yet California gives 15 days (way too long when an attack spreads!), NY gives 72 hours, and most states do nothing. Our plan gives 1 national rule instead of 50. Plus, companies use strict NDAs that scare whistleblowers; our plan protects them at NO cost, backed by a bipartisan bill, Trump's order, and 70%+ of Americans across both parties.",
+          cards: ["A4", "A5", "A6", "A15", "A20"]
         },
         {
           start: 270,
           end: 300,
           label: "4:30–5:00 | Wrap-Up",
-          text: "Summarize: TEST, TELL, PROTECT. Targeted at $500M+ giants, self-funding at 0.027% of big-tech revenue, protects small businesses, and puts common-sense seatbelts on AI before release.",
-          cards: ["A2", "A13"]
+          text: "TEST, TELL, PROTECT. Uses existing agencies (NIST & FTC), a 30-day shot-clock that never traps innovation, 1 national 3-day reporting rule, no-cost whistleblower protection, and 0.027% funding from $500M+ giants. Everyone already agrees on testing—let's make the seatbelt mandatory.",
+          cards: ["A13", "A20"]
         }
       ]
     },
@@ -470,6 +470,15 @@ window.DEBATE_DATA = {
       usage: "Use in 2AC if Negative asks how NIST/FTC can ensure safety when AI companies fund the startup loan.",
       tags: ["capture", "regulatory capture", "funding", "treasury", "firewall", "independent", "independence", "fda", "sec", "nrc", "user fee"]
     },
+    {
+      id: "A20",
+      side: "aff",
+      title: "Bipartisan Consensus & 8-Month U.S. Lead Over China",
+      source: "June 2026 Executive Order, Bipartisan Whistleblower Bills & UMD Public Consultation",
+      quote: "70%+ of Americans across both parties support mandatory AI safety audits, Republicans and Democrats co-authored federal AI whistleblower protections, and the White House already endorsed a 30-day pre-deployment review—only making it voluntary. Meanwhile, U.S. labs (OpenAI, Claude, Gemini) hold ~8 months of lead over China, so a 30-day shot-clock does not erase America's lead.",
+      usage: "Use to prove everyone already agrees on testing—our plan just makes the seatbelt mandatory with a 30-day shot-clock.",
+      tags: ["bipartisan", "trump", "republicans", "democrats", "70%", "8 months", "china", "shot-clock", "shot clock", "seatbelt", "voluntary"]
+    },
 
     // NEGATIVE / AGAINST CARDS (N1-N14)
     {
@@ -615,6 +624,24 @@ window.DEBATE_DATA = {
       quote: "When regulated corporations fund the agency policing them—like the Nuclear Regulatory Commission (90% funded by industry fees) or FDA PDUFA goal letters—critics warn of structural regulatory capture, where agencies treat fee-paying giants as 'customers' and soften enforcement.",
       usage: "Attack Affirmative's industry-repaid startup loan: how can NIST/FTC ensure safety when AI giants are footing the bill?",
       tags: ["capture", "regulatory capture", "funding", "fund", "nrc", "fda", "pdufa", "customer", "bias", "conflict", "bribe"]
+    },
+    {
+      id: "N17",
+      side: "neg",
+      title: "Questioning Authority: Big Tech Super PACs Sponsor Decision-Makers",
+      source: "Higher Ground Institute & Federal Campaign Finance / AI Lobbying Disclosures (2025–2026)",
+      quote: "Pro-AI Super PACs funded by tech billionaires and venture firms pour tens of millions into congressional and policy races—sponsoring the very lawmakers and appointees who oversee NIST/FTC leadership and write the testing thresholds.",
+      usage: "Question regulatory authority: how can we trust political appointees sponsored by Big Tech Super PACs to enforce a 30-day shot-clock against their own donors?",
+      tags: ["super pac", "superpac", "pac", "lobby", "lobbying", "authority", "sponsor", "donors", "politicians", "capture"]
+    },
+    {
+      id: "N18",
+      side: "neg",
+      title: "$500M Edge Case: Dumping Degraded Open-Source Code & Shot-Clock Rubber-Stamps",
+      source: "Atlantic Council & Open-Source Security Literature",
+      quote: "Even under a $500M threshold, giants can release stripped-down or degraded open-source base weights through smaller entities—letting outside actors fine-tune them into dangerous models completely outside the $500M rule. Meanwhile, a 30-day shot-clock forces agencies to rubber-stamp unfinished tests on Day 30.",
+      usage: "Attack edge cases of the $500M rule and 30-day shot-clock: degraded open-source releases evade the rule while shot-clocks force rubber-stamps.",
+      tags: ["edge case", "open source", "degraded", "500m", "shot clock", "shot-clock", "rubber stamp", "weights", "loophole"]
     }
   ],
 
@@ -720,6 +747,15 @@ window.DEBATE_DATA = {
       counterArgument: "Watermarks are 'symbolic compliance'—technical research proves they are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers strip them in seconds while only honest companies comply. Punish fraud conduct directly (Card N7).",
       recommendedCards: ["N1", "N7"],
       crossExQuestion: "What stops a scammer from cropping an image or using an open-source model to strip a watermark in 5 seconds?"
+    },
+    {
+      id: "neg-pb-superpac",
+      forSide: "neg",
+      opponentClaim: "Existing agencies (NIST/FTC) & 30-day shot-clock will keep giants in check",
+      keywords: ["super pac", "superpac", "authority", "sponsor", "nist", "ftc", "shot clock", "shot-clock", "open source", "edge case", "trust"],
+      counterArgument: "Question the authority: Big Tech Super PACs spend tens of millions sponsoring the lawmakers and appointees who oversee NIST and the FTC (Card N17). Combine that with a 30-day shot-clock that auto-releases models if agencies stall, plus giants dumping degraded open-source code under $500M (Card N18), and you get political rubber-stamping instead of real safety.",
+      recommendedCards: ["N17", "N18", "N16"],
+      crossExQuestion: "When Big Tech Super PACs spend millions sponsoring the politicians who oversee NIST and the FTC, why trust a 30-day shot-clock that auto-releases models on Day 30?"
     },
     {
       id: "neg-pb-capture",
