@@ -4,22 +4,23 @@
 
   const state = {
     side: "aff", // "aff" | "neg"
+    activePage: "page-c1",
+    drawerOpen: false,
     roundIndex: 0,
     remainingSec: DATA.rounds[0].duration,
     running: false,
     soundOn: true,
-    cardFilter: "mine", // "mine" | "opp" | "all"
+    cardFilter: "mine",
     cardSearch: "",
     usedCards: [],
-    loggedClaims: [], // { id, text, time, countered, doorOpened }
-    queue: [], // { id, title, detail, cards: [] }
-    notes: [] // { id, text, from, senderId, time }
+    loggedClaims: [],
+    queue: [],
+    notes: []
   };
 
   let timerInterval = null;
   let lastTickTs = null;
   let audioCtx = null;
-
   let peer = null;
   let conn = null;
   let isHost = false;
@@ -48,9 +49,7 @@
   function playChime(freq = 660, duration = 0.25) {
     if (!state.soundOn) return;
     try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = "sine";
@@ -62,7 +61,7 @@
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
     } catch {
-      // Ignore autoplay blocks
+      // Ignore autoplay restriction
     }
   }
 
@@ -99,21 +98,22 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed.side === "aff" || parsed.side === "neg") state.side = parsed.side;
-      if (typeof parsed.roundIndex === "number" && DATA.rounds[parsed.roundIndex]) {
-        state.roundIndex = parsed.roundIndex;
+      const p = JSON.parse(raw);
+      if (p.side === "aff" || p.side === "neg") state.side = p.side;
+      if (typeof p.roundIndex === "number" && DATA.rounds[p.roundIndex]) {
+        state.roundIndex = p.roundIndex;
         state.remainingSec = DATA.rounds[state.roundIndex].duration;
       }
-      if (Array.isArray(parsed.usedCards)) state.usedCards = parsed.usedCards;
-      if (Array.isArray(parsed.loggedClaims)) state.loggedClaims = parsed.loggedClaims;
-      if (Array.isArray(parsed.queue)) state.queue = parsed.queue;
-      if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
+      if (Array.isArray(p.usedCards)) state.usedCards = p.usedCards;
+      if (Array.isArray(p.loggedClaims)) state.loggedClaims = p.loggedClaims;
+      if (Array.isArray(p.queue)) state.queue = p.queue;
+      if (Array.isArray(p.notes)) state.notes = p.notes;
     } catch {
       // Ignore corrupt storage
     }
   }
 
+  // --- SIDE SWITCHING ---
   function setSide(side) {
     state.side = side;
     document.body.classList.toggle("side-aff", side === "aff");
@@ -121,34 +121,41 @@
     $("btnSideAff").classList.toggle("active", side === "aff");
     $("btnSideNeg").classList.toggle("active", side === "neg");
 
-    renderRoundPills();
-    renderQuickClaims();
-    renderPlanCard();
-    renderCards();
+    renderConstructive1();
+    renderConstructive2();
     renderCrossEx();
-    analyzeOpponentInput();
+    renderRebuttalPage();
+    renderCards();
+    renderDrawer();
     saveState(false);
+  }
+
+  // --- PERSISTENT TIMER ---
+  function populateRoundSelect() {
+    $("roundSelect").innerHTML = DATA.rounds
+      .map((r, i) => `<option value="${i}">${escapeHtml(r.shortName)} · ${r.duration >= 60 ? `${r.duration / 60}m` : `${r.duration}s`}</option>`)
+      .join("");
+    $("roundSelect").value = String(state.roundIndex);
   }
 
   function selectRound(idx) {
     pauseTimer();
     state.roundIndex = idx;
     state.remainingSec = DATA.rounds[idx].duration;
-    renderRoundPills();
+    $("roundSelect").value = String(idx);
     renderTimerUI();
-    analyzeOpponentInput();
+    renderConstructive1();
+    renderRebuttalPage();
+    renderCrossEx();
     saveState(false);
   }
 
   function startTimer() {
     if (state.running) return;
-    if (state.remainingSec <= 0) {
-      state.remainingSec = DATA.rounds[state.roundIndex].duration;
-    }
+    if (state.remainingSec <= 0) state.remainingSec = DATA.rounds[state.roundIndex].duration;
     state.running = true;
     lastTickTs = Date.now();
     $("btnTimerToggle").textContent = "⏸ Pause";
-    $("btnMiniToggle").textContent = "⏸ Pause";
     timerInterval = setInterval(() => {
       const now = Date.now();
       const dt = (now - lastTickTs) / 1000;
@@ -171,24 +178,6 @@
     clearInterval(timerInterval);
     timerInterval = null;
     $("btnTimerToggle").textContent = "▶ Start";
-    $("btnMiniToggle").textContent = "▶ Start";
-  }
-
-  function renderRoundPills() {
-    const container = $("roundPills");
-    container.innerHTML = DATA.rounds
-      .map((r, i) => {
-        const isActive = i === state.roundIndex;
-        const isMine = r.side === state.side || r.side === "both";
-        return `<button class="round-pill ${isActive ? "active" : ""} ${isMine ? "my-turn" : ""}" data-round="${i}">
-          ${escapeHtml(r.shortName)} (${r.duration >= 60 ? `${r.duration / 60}m` : `${r.duration}s`})
-        </button>`;
-      })
-      .join("");
-
-    container.querySelectorAll(".round-pill").forEach((btn) => {
-      btn.addEventListener("click", () => selectRound(Number(btn.dataset.round)));
-    });
   }
 
   function renderTimerUI() {
@@ -196,54 +185,81 @@
     const elapsed = Math.max(0, r.duration - state.remainingSec);
     const pct = Math.min(100, (elapsed / r.duration) * 100);
 
-    $("currentRoundBadge").textContent = r.name;
     $("timerDisplay").textContent = formatTime(state.remainingSec);
-    $("miniRoundName").textContent = r.shortName;
-    $("miniTimerDisplay").textContent = formatTime(state.remainingSec);
     $("timerProgress").style.width = `${pct}%`;
-    $("elapsedLabel").textContent = `${formatTime(elapsed)} elapsed`;
 
-    const isWarn = state.remainingSec <= 30 && state.remainingSec > 10;
-    const isCrit = state.remainingSec <= 10;
-    $("timerDisplay").classList.toggle("warning", isWarn);
-    $("timerDisplay").classList.toggle("critical", isCrit);
-    $("miniTimerDisplay").classList.toggle("warning", isWarn);
-    $("miniTimerDisplay").classList.toggle("critical", isCrit);
+    const digits = $("timerDisplay");
+    digits.classList.toggle("warning", state.remainingSec <= 30 && state.remainingSec > 10);
+    digits.classList.toggle("critical", state.remainingSec <= 10);
 
-    const xexBadge = $("crossExBadge");
-    xexBadge.textContent = r.allowCrossEx ? "Cross-Ex: Allowed" : "Cross-Ex: Locked";
-    xexBadge.className = `rule-pill ${r.allowCrossEx ? "ok" : "locked"}`;
+    // Highlight active cue on C1 or Rebuttal if matching round is active
+    highlightLiveCues(r.id, elapsed);
+  }
 
-    const argsBadge = $("newArgsBadge");
-    argsBadge.textContent = r.allowNewArgs ? "New Args: Allowed" : "New Args: NO (Unless Door Opened)";
-    argsBadge.className = `rule-pill ${r.allowNewArgs ? "ok" : "locked"}`;
+  function highlightLiveCues(roundId, elapsed) {
+    document.querySelectorAll(".timeline-item[data-round]").forEach((el) => {
+      const matchRound = el.dataset.round === roundId;
+      const s = Number(el.dataset.start);
+      const e = Number(el.dataset.end);
+      el.classList.toggle("live-cue", matchRound && elapsed >= s && elapsed <= e);
+    });
+  }
 
-    $("ruleAlertText").textContent = r.ruleAlert;
-    $("rebuttalGuardrail").classList.toggle("hidden", r.allowNewArgs);
+  // --- PAGE ROUTING ---
+  function switchPage(pageId) {
+    state.activePage = pageId;
+    document.querySelectorAll(".menu-item").forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
+    document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === pageId));
 
-    const specialBanner = $("specialAlertBanner");
-    if (r.specialWindow && elapsed >= r.specialWindow.start && elapsed <= r.specialWindow.end) {
-      specialBanner.textContent = `⚡ ${r.specialWindow.message}`;
-      specialBanner.classList.remove("hidden");
+    if (pageId === "page-cards" && state.drawerOpen) {
+      setDrawerOpen(false);
     } else {
-      specialBanner.classList.add("hidden");
-    }
-
-    const cue = r.cues.find((c) => elapsed >= c.start && elapsed <= c.end) || r.cues[r.cues.length - 1];
-    if (cue) {
-      $("activeCueLabel").textContent = cue.label;
-      $("activeCueText").textContent = cue.text;
+      renderDrawer();
     }
   }
 
-  function renderQuickClaims() {
+  function setDrawerOpen(open) {
+    state.drawerOpen = open;
+    $("contextDrawer").classList.toggle("collapsed", !open);
+    document.querySelectorAll("[data-toggle-drawer]").forEach((btn) => btn.classList.toggle("open", open));
+    if (open) renderDrawer();
+  }
+
+  // --- PAGE 1: 1ST CONSTRUCTIVE ---
+  function renderConstructive1() {
+    const roundId = state.side === "aff" ? "1ac" : "1nc";
+    const r = DATA.rounds.find((x) => x.id === roundId);
+    $("c1Title").textContent = r.name;
+    $("c1RuleBanner").innerHTML = escapeHtml(r.ruleAlert);
+    $("c1RuleBanner").className = `rule-callout ${state.side === "neg" ? "warn" : ""}`;
+
+    // Show Official Plan on 1AC; hide on 1NC (or keep concise)
+    $("c1PlanCard").classList.toggle("hidden", state.side !== "aff");
+    $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
+    $("planWho").textContent = DATA.officialPlan.who;
+    $("planMoney").textContent = DATA.officialPlan.money;
+
+    $("c1Blueprint").innerHTML = r.cues
+      .map(
+        (c) => `
+      <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
+        <div class="timeline-time">${escapeHtml(c.label)}</div>
+        <div class="timeline-text">${escapeHtml(c.text)}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  // --- PAGE 2: 2ND CONSTRUCTIVE & COUNTER-PREP ---
+  function renderConstructive2() {
+    $("c2Title").textContent = state.side === "aff" ? "2nd Affirmative Constructive" : "2nd Negative Constructive";
     const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side).slice(0, 6);
     const wrap = $("quickClaimChips");
     wrap.innerHTML = playbooks
       .map(
         (p) =>
           `<button class="chip" data-claim="${escapeHtml(p.opponentClaim)}">${escapeHtml(
-            p.opponentClaim.length > 40 ? p.opponentClaim.slice(0, 38) + "…" : p.opponentClaim
+            p.opponentClaim.length > 36 ? p.opponentClaim.slice(0, 34) + "…" : p.opponentClaim
           )}</button>`
       )
       .join("");
@@ -254,15 +270,15 @@
         analyzeOpponentInput();
       });
     });
+    analyzeOpponentInput();
   }
 
   function matchPlaybooks(text) {
     const q = text.toLowerCase().trim();
     if (!q) return [];
     const tokens = q.split(/\W+/).filter((t) => t.length > 2);
-    const sidePlaybooks = DATA.playbooks.filter((p) => p.forSide === state.side);
-
-    return sidePlaybooks
+    return DATA.playbooks
+      .filter((p) => p.forSide === state.side)
       .map((pb) => {
         let score = 0;
         const claimLower = pb.opponentClaim.toLowerCase();
@@ -271,9 +287,7 @@
           if (q.includes(kw.toLowerCase())) score += 4;
         });
         tokens.forEach((tok) => {
-          if (claimLower.includes(tok) || pb.counterArgument.toLowerCase().includes(tok)) {
-            score += 1;
-          }
+          if (claimLower.includes(tok) || pb.counterArgument.toLowerCase().includes(tok)) score += 1;
         });
         return { pb, score };
       })
@@ -283,65 +297,17 @@
       .map((s) => s.pb);
   }
 
-  function matchCardsFallback(text) {
-    const q = text.toLowerCase().trim();
-    if (!q) return [];
-    const tokens = q.split(/\W+/).filter((t) => t.length > 2);
-    return DATA.cards
-      .filter((c) => c.side === state.side || c.id === "N5")
-      .map((c) => {
-        let score = 0;
-        const hay = `${c.title} ${c.quote} ${c.usage} ${c.tags.join(" ")}`.toLowerCase();
-        tokens.forEach((t) => {
-          if (hay.includes(t)) score += 1;
-        });
-        return { c, score };
-      })
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 2)
-      .map((x) => x.c);
-  }
-
   function analyzeOpponentInput() {
     const text = $("opponentInput").value.trim();
     const area = $("matchedCountersArea");
-    const r = DATA.rounds[state.roundIndex];
-    const doorOpened = $("doorOpenedCheck").checked;
-
     if (!text) {
-      area.innerHTML = `<div class="empty-state">Type or click a common claim above to see your best counter-argument, 3×5 card, and Cross-Ex trap question.</div>`;
+      area.innerHTML = `<div class="empty-hint">Type or click a common opponent claim above to see your exact counter-argument and Cross-Ex trap.</div>`;
       return;
     }
 
     const matches = matchPlaybooks(text);
-    const rebuttalNote =
-      !r.allowNewArgs && !doorOpened
-        ? `<div class="pill-tag" style="align-self:flex-start;">⚠️ Rebuttal Check: Only use if responding to an earlier clash</div>`
-        : !r.allowNewArgs && doorOpened
-        ? `<div class="rule-pill ok" style="align-self:flex-start;">✓ Door Opened in Cross-Ex — Allowed in Rebuttal</div>`
-        : "";
-
     if (matches.length === 0) {
-      const cardFallbacks = matchCardsFallback(text);
-      if (cardFallbacks.length === 0) {
-        area.innerHTML = `<div class="empty-state">No direct match for "${escapeHtml(text)}". Check the <strong>3×5 Evidence Cards</strong> tab or save it to your round log.</div>`;
-        return;
-      }
-      area.innerHTML = cardFallbacks
-        .map(
-          (c) => `
-        <div class="match-card">
-          ${rebuttalNote}
-          <div class="match-title">Card ${c.id}: ${escapeHtml(c.title)}</div>
-          <p class="match-body">${escapeHtml(c.usage)}</p>
-          <div class="match-actions">
-            <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Read Card ${c.id}</button>
-            <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
-          </div>
-        </div>`
-        )
-        .join("");
+      area.innerHTML = `<div class="empty-hint">No direct playbook match for "${escapeHtml(text)}". Expand <strong>Relevant Cards</strong> on the right or check <strong>All 3×5 Cards</strong>.</div>`;
       return;
     }
 
@@ -352,10 +318,9 @@
           .join("");
         return `
         <div class="match-card">
-          ${rebuttalNote}
           <div class="match-title">Counter to: ${escapeHtml(pb.opponentClaim)}</div>
           <p class="match-body">${escapeHtml(pb.counterArgument)}</p>
-          <div class="match-xex"><strong>⚡ Ask in Cross-Ex:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
+          <div class="match-xex"><strong>⚡ Cross-Ex Trap:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
           <div class="match-actions">
             ${cardBtns}
             <button class="primary-btn small" data-pin-pb="${pb.id}">+ Pin to Top 2</button>
@@ -367,9 +332,7 @@
     area.querySelectorAll("[data-pin-pb]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const pb = DATA.playbooks.find((p) => p.id === btn.dataset.pinPb);
-        if (pb) {
-          pinItem(`Counter: ${pb.opponentClaim}`, pb.counterArgument, pb.recommendedCards);
-        }
+        if (pb) pinItem(`Counter: ${pb.opponentClaim}`, pb.counterArgument, pb.recommendedCards);
       });
     });
   }
@@ -384,32 +347,45 @@
       countered: false,
       doorOpened: $("doorOpenedCheck").checked
     });
-    renderLoggedClaims();
+    if (state.drawerOpen) renderDrawer();
     saveState(true);
   }
 
-  function renderLoggedClaims() {
-    const wrap = $("loggedClaimsWrap");
-    $("loggedCount").textContent = state.loggedClaims.length;
-    wrap.classList.toggle("hidden", state.loggedClaims.length === 0);
+  // --- PAGE 3: CROSS-EX ---
+  function renderCrossEx() {
+    const r = DATA.rounds[state.roundIndex];
+    const banner = $("xexStatusBanner");
+    if (r.allowCrossEx) {
+      banner.className = "rule-callout";
+      banner.innerHTML = `<strong>Cross-Ex Allowed Now:</strong> Ask short, sharp questions that force a clear <strong>YES</strong> or <strong>NO</strong> answer.`;
+    } else {
+      banner.className = "rule-callout warn";
+      banner.innerHTML = `<strong>Cross-Ex Locked (${escapeHtml(r.shortName)}):</strong> Questions are only allowed up until the final rebuttal.`;
+    }
 
-    $("loggedClaimsList").innerHTML = state.loggedClaims
+    $("crossExSideLabel").textContent = state.side === "aff" ? "Affirmative" : "Negative";
+    $("crossExQuestionsList").innerHTML = DATA.crossEx[state.side]
       .map(
-        (c) => `
-      <div class="logged-item ${c.countered ? "countered" : ""}">
-        <div class="item-top">
-          <span><strong>[${c.time}]</strong> ${escapeHtml(c.text)} ${c.doorOpened ? "<em>(Door Opened)</em>" : ""}</span>
-        </div>
-        <div class="item-actions">
-          <button class="ghost-btn small" onclick="window._app.loadClaimToAnalyzer('${c.id}')">🔍 View Counter</button>
-          <button class="ghost-btn small" onclick="window._app.toggleClaimCountered('${c.id}')">${c.countered ? "↩ Reopen" : "✓ Done"}</button>
-          <button class="text-btn" onclick="window._app.deleteClaim('${c.id}')">Remove</button>
-        </div>
+        (item, i) => `
+      <div class="qa-item">
+        <div><strong>Q${i + 1}:</strong> “${escapeHtml(item.q)}”</div>
+        <div><button class="ghost-btn small" onclick="window._app.focusCard('${item.card}')">📄 Card ${item.card}</button></div>
+      </div>`
+      )
+      .join("");
+
+    $("readyAnswersList").innerHTML = DATA.readyAnswers
+      .map(
+        (item) => `
+      <div class="qa-item">
+        <div><strong>If they ask:</strong> “${escapeHtml(item.q)}”</div>
+        <div style="color:#6ee7b7;"><strong>Answer:</strong> ${escapeHtml(item.a)}</div>
       </div>`
       )
       .join("");
   }
 
+  // --- PAGE 4: HUDDLE & NOTES ---
   function pinItem(title, detail, cards = []) {
     state.queue.push({
       id: "q_" + Date.now() + Math.random().toString(16).slice(2, 6),
@@ -418,27 +394,28 @@
       cards
     });
     renderQueue();
+    if (state.drawerOpen) renderDrawer();
     saveState(true);
   }
 
   function renderQueue() {
     const list = $("queueList");
     if (state.queue.length === 0) {
-      list.innerHTML = `<div class="empty-state small">Nothing pinned yet. Click <strong>+ Pin</strong> on any counter or 3×5 card.</div>`;
+      list.innerHTML = `<div class="empty-hint">Nothing pinned yet. Pin counters or 3×5 cards from any section.</div>`;
       return;
     }
     list.innerHTML = state.queue
       .map(
         (item, idx) => `
       <div class="queue-item">
-        <div class="item-top">
+        <div class="row-between">
           <strong>#${idx + 1} · ${escapeHtml(item.title)}</strong>
           <button class="text-btn" onclick="window._app.removeQueue('${item.id}')">✕</button>
         </div>
         <p>${escapeHtml(item.detail)}</p>
         ${
           item.cards && item.cards.length
-            ? `<div class="item-actions">${item.cards
+            ? `<div class="match-actions">${item.cards
                 .map((cid) => `<button class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
                 .join("")}</div>`
             : ""
@@ -451,7 +428,7 @@
   function renderNotes() {
     const feed = $("notesFeed");
     if (state.notes.length === 0) {
-      feed.innerHTML = `<div class="micro-label" style="text-align:center; padding: 24px 8px;">No silent notes yet. Pass notes here so you don't distract class judges.</div>`;
+      feed.innerHTML = `<div class="empty-hint" style="border:none;">No silent notes yet. Pass notes here so you don't distract class judges.</div>`;
       return;
     }
     feed.innerHTML = state.notes
@@ -466,15 +443,27 @@
     feed.scrollTop = feed.scrollHeight;
   }
 
-  function renderPlanCard() {
-    $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
-    $("planWho").textContent = DATA.officialPlan.who;
-    $("planMoney").textContent = DATA.officialPlan.money;
+  // --- PAGE 5: FINAL REBUTTAL ---
+  function renderRebuttalPage() {
+    const roundId = state.side === "aff" ? "1ar" : "1nr";
+    const r = DATA.rounds.find((x) => x.id === roundId);
+    $("rebTitle").textContent = r.name;
+    $("rebBlueprint").innerHTML = r.cues
+      .map(
+        (c) => `
+      <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
+        <div class="timeline-time">${escapeHtml(c.label)}</div>
+        <div class="timeline-text">${escapeHtml(c.text)}</div>
+      </div>`
+      )
+      .join("");
+
     $("closerLabel").textContent =
-      state.side === "aff" ? "🏁 Affirmative Final Closing Statement" : "🏁 Negative Final Closing Statement";
+      state.side === "aff" ? "Affirmative Final Closing Statement" : "Negative Final Closing Statement";
     $("closerText").textContent = DATA.closers[state.side];
   }
 
+  // --- PAGE 6: ALL 3x5 CARDS ---
   function renderCards() {
     const q = state.cardSearch.toLowerCase().trim();
     const filtered = DATA.cards.filter((c) => {
@@ -487,7 +476,7 @@
 
     const grid = $("cardsGrid");
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state small">No 3×5 cards match "${escapeHtml(q)}".</div>`;
+      grid.innerHTML = `<div class="empty-hint">No 3×5 cards match "${escapeHtml(q)}".</div>`;
       return;
     }
 
@@ -514,31 +503,87 @@
       .join("");
   }
 
-  function renderCrossEx() {
-    $("crossExSideLabel").textContent = state.side === "aff" ? "Affirmative" : "Negative";
-    $("crossExQuestionsList").innerHTML = DATA.crossEx[state.side]
-      .map(
-        (item, i) => `
-      <div class="qa-item">
-        <strong>Q${i + 1}:</strong> “${escapeHtml(item.q)}”
-        <div style="margin-top:6px;">
-          <button class="ghost-btn small" onclick="window._app.focusCard('${item.card}')">📄 Card ${item.card}</button>
+  // --- CONTEXTUAL EXPANDABLE SIDE DRAWER ---
+  function renderDrawerCardHtml(c) {
+    const used = state.usedCards.includes(c.id);
+    return `
+      <div class="drawer-card" style="${used ? "opacity:0.55" : ""}">
+        <div class="row-between">
+          <span class="card-id-badge ${c.side}">Card ${c.id}</span>
+          <span class="muted-sm">${used ? "✓ Used" : ""}</span>
         </div>
-      </div>`
-      )
-      .join("");
-
-    $("readyAnswersList").innerHTML = DATA.readyAnswers
-      .map(
-        (item) => `
-      <div class="qa-item">
-        <div><strong>If they ask:</strong> “${escapeHtml(item.q)}”</div>
-        <div style="margin-top:5px; color:#6ee7b7;"><strong>Answer:</strong> ${escapeHtml(item.a)}</div>
-      </div>`
-      )
-      .join("");
+        <strong>${escapeHtml(c.title)}</strong>
+        <div style="color:var(--muted);">${escapeHtml(c.quote)}</div>
+        <div class="match-actions">
+          <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Read</button>
+          <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin</button>
+        </div>
+      </div>`;
   }
 
+  function renderDrawer() {
+    const body = $("drawerBody");
+    const page = state.activePage;
+    let cardIds = [];
+    let html = "";
+
+    if (page === "page-c1") {
+      $("drawerTitle").textContent = "1st Constructive Cards";
+      $("drawerSubtitle").textContent = state.side === "aff" ? "Cited in 1AC blueprint" : "Cited in 1NC blueprint";
+      cardIds = state.side === "aff" ? ["A1", "A2", "A3", "A5", "A6", "A8"] : ["N1", "N2", "N3"];
+    } else if (page === "page-c2") {
+      $("drawerTitle").textContent = "Rebuttal Cards & Saved Claims";
+      $("drawerSubtitle").textContent = "Your counter cards + round log";
+      cardIds = state.side === "aff" ? ["A4", "A5", "A7", "N5"] : ["N4", "N5", "N6", "N7", "N8", "N9"];
+      if (state.loggedClaims.length > 0) {
+        html += `<div class="card-label">Saved Opponent Claims (${state.loggedClaims.length})</div>`;
+        html += state.loggedClaims
+          .map(
+            (c) => `
+          <div class="drawer-card" style="${c.countered ? "opacity:0.5" : ""}">
+            <div><strong>[${c.time}]</strong> ${escapeHtml(c.text)}</div>
+            <div class="match-actions">
+              <button class="ghost-btn small" onclick="window._app.loadClaimToAnalyzer('${c.id}')">🔍 Match</button>
+              <button class="ghost-btn small" onclick="window._app.toggleClaimCountered('${c.id}')">${c.countered ? "↩" : "✓"}</button>
+              <button class="text-btn" onclick="window._app.deleteClaim('${c.id}')">✕</button>
+            </div>
+          </div>`
+          )
+          .join("");
+        html += `<div class="card-label" style="margin-top:6px;">Counter Cards</div>`;
+      }
+    } else if (page === "page-xex") {
+      $("drawerTitle").textContent = "Cross-Ex Backing Cards";
+      $("drawerSubtitle").textContent = "Evidence behind your sharp questions";
+      cardIds = state.side === "aff" ? ["A3", "A4", "A5"] : ["N1", "N2", "N3"];
+    } else if (page === "page-huddle") {
+      $("drawerTitle").textContent = "Your Evidence Deck";
+      $("drawerSubtitle").textContent = "Quick-pin cards for Top 2";
+      cardIds = DATA.cards.filter((c) => c.side === state.side).map((c) => c.id);
+    } else if (page === "page-reb") {
+      $("drawerTitle").textContent = "Top 2 Queue & Cards";
+      $("drawerSubtitle").textContent = "Pinned clashes for Final Rebuttal";
+      if (state.queue.length > 0) {
+        html += `<div class="card-label">Pinned Top 2 (${state.queue.length})</div>`;
+        html += state.queue
+          .map(
+            (q, i) => `
+          <div class="drawer-card">
+            <strong>#${i + 1} · ${escapeHtml(q.title)}</strong>
+            <div>${escapeHtml(q.detail)}</div>
+          </div>`
+          )
+          .join("");
+      }
+      cardIds = DATA.cards.filter((c) => c.side === state.side).map((c) => c.id);
+    }
+
+    const cards = cardIds.map((id) => DATA.cards.find((c) => c.id === id)).filter(Boolean);
+    html += cards.map(renderDrawerCardHtml).join("");
+    body.innerHTML = html || `<div class="empty-hint">No items for this section.</div>`;
+  }
+
+  // --- MODALS ---
   function focusCard(cardId) {
     const c = DATA.cards.find((x) => x.id === cardId);
     if (!c) return;
@@ -568,6 +613,7 @@
       state.usedCards.push(cardId);
     }
     renderCards();
+    if (state.drawerOpen) renderDrawer();
     saveState(true);
   }
 
@@ -623,10 +669,10 @@
             from: n.senderId === getDeviceId() ? "me" : "partner"
           }));
         }
-        renderLoggedClaims();
         renderQueue();
         renderNotes();
         renderCards();
+        if (state.drawerOpen) renderDrawer();
         saveState(false);
       }
     });
@@ -675,34 +721,34 @@
     loadClaimToAnalyzer: (id) => {
       const c = state.loggedClaims.find((x) => x.id === id);
       if (!c) return;
+      switchPage("page-c2");
       $("opponentInput").value = c.text;
-      $("doorOpenedCheck").checked = !!c.doorOpened;
       analyzeOpponentInput();
     },
     toggleClaimCountered: (id) => {
       const c = state.loggedClaims.find((x) => x.id === id);
       if (c) c.countered = !c.countered;
-      renderLoggedClaims();
+      if (state.drawerOpen) renderDrawer();
       saveState(true);
     },
     deleteClaim: (id) => {
       state.loggedClaims = state.loggedClaims.filter((x) => x.id !== id);
-      renderLoggedClaims();
+      if (state.drawerOpen) renderDrawer();
       saveState(true);
     },
     removeQueue: (id) => {
       state.queue = state.queue.filter((x) => x.id !== id);
       renderQueue();
+      if (state.drawerOpen) renderDrawer();
       saveState(true);
     }
   };
 
   function init() {
     loadState();
+    populateRoundSelect();
     setSide(state.side);
-    renderRoundPills();
     renderTimerUI();
-    renderLoggedClaims();
     renderQueue();
     renderNotes();
     renderRulesModal();
@@ -710,8 +756,8 @@
     $("btnSideAff").addEventListener("click", () => setSide("aff"));
     $("btnSideNeg").addEventListener("click", () => setSide("neg"));
 
+    $("roundSelect").addEventListener("change", (e) => selectRound(Number(e.target.value)));
     $("btnTimerToggle").addEventListener("click", () => (state.running ? pauseTimer() : startTimer()));
-    $("btnMiniToggle").addEventListener("click", () => (state.running ? pauseTimer() : startTimer()));
     $("btnTimerReset").addEventListener("click", () => {
       pauseTimer();
       state.remainingSec = DATA.rounds[state.roundIndex].duration;
@@ -722,7 +768,6 @@
       renderTimerUI();
     });
     $("btnNextRound").addEventListener("click", () => selectRound((state.roundIndex + 1) % DATA.rounds.length));
-    $("btnMiniNext").addEventListener("click", () => selectRound((state.roundIndex + 1) % DATA.rounds.length));
 
     $("btnSoundToggle").addEventListener("click", () => {
       state.soundOn = !state.soundOn;
@@ -730,29 +775,26 @@
     });
 
     // Menu Navigation
-    document.querySelectorAll(".menu-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".menu-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        btn.classList.add("active");
-        $(btn.dataset.view).classList.add("active");
-      });
+    document.querySelectorAll(".menu-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
     });
 
+    // Contextual Side Drawer
+    document.querySelectorAll("[data-toggle-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => setDrawerOpen(!state.drawerOpen));
+    });
+    $("btnCloseDrawer").addEventListener("click", () => setDrawerOpen(false));
+
     $("opponentInput").addEventListener("input", analyzeOpponentInput);
-    $("doorOpenedCheck").addEventListener("change", analyzeOpponentInput);
     $("btnLogClaim").addEventListener("click", () => {
       analyzeOpponentInput();
       logOpponentClaim();
-    });
-    $("btnClearClaims").addEventListener("click", () => {
-      state.loggedClaims = [];
-      renderLoggedClaims();
-      saveState(true);
+      if (!state.drawerOpen) setDrawerOpen(true);
     });
     $("btnClearQueue").addEventListener("click", () => {
       state.queue = [];
       renderQueue();
+      if (state.drawerOpen) renderDrawer();
       saveState(true);
     });
 
@@ -819,10 +861,10 @@
         if (Array.isArray(p.loggedClaims)) state.loggedClaims = p.loggedClaims;
         if (Array.isArray(p.queue)) state.queue = p.queue;
         if (Array.isArray(p.notes)) state.notes = p.notes;
-        renderLoggedClaims();
         renderQueue();
         renderNotes();
         renderCards();
+        if (state.drawerOpen) renderDrawer();
         saveState(false);
         $("syncStatusText").textContent = "Snapshot imported!";
       } catch {
