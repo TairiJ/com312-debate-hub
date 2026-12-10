@@ -627,7 +627,7 @@
         card: pb.recommendedCards[0] || (state.side === "aff" ? "A13" : "N7"),
         custom: true
       }));
-      qs = [...customQs, ...qs].slice(0, 5);
+      qs = [...customQs, ...qs];
     }
 
     $("crossExQuestionsList").innerHTML = qs

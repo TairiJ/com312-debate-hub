@@ -71,22 +71,22 @@ window.DEBATE_DATA = {
         {
           start: 135,
           end: 210,
-          label: "2:15–3:30 | Contention 1: Testing Is Already Happening (Just Voluntary) + 8-Month Lead",
-          text: "Government testing isn't radical—it's already happening, just voluntary. Trump signed an order for a 30-day review, but it's voluntary and any company can walk away. Voluntary safety only lasts until companies fall behind rivals—we don't make seatbelts optional for cars in a hurry. They say China will beat us, but China is ~8 months behind America's OpenAI, Claude, and Gemini; a 30-day shot-clock doesn't erase an 8-month lead.",
-          cards: ["A7", "A14", "A20"]
+          label: "2:15–3:30 | Contention 1: Testing Already Happens (Just Voluntary) + 3-Day Rule",
+          text: "Government testing isn't radical—it's already happening, just voluntary. Trump signed an order for a 30-day review, but any company can walk away when falling behind rivals—we don't make seatbelts optional for cars in a hurry. Meanwhile, defense contractors, power grids, hospitals, banks, and pipelines already report hacks in 3 days (72 hours); California gives 15 days, NY gives 72 hours, and most states do nothing.",
+          cards: ["A7", "A4"]
         },
         {
           start: 210,
           end: 270,
-          label: "3:30–4:30 | Contention 2: 3-Day Reporting (1 Rule vs. 50) & Whistleblowers",
-          text: "Defense contractors, power grids, hospitals, banks, and pipelines already have to report hacks in 3 days (72 hours)—yet California gives 15 days (way too long when an attack spreads!), NY gives 72 hours, and most states do nothing. Our plan gives 1 national rule instead of 50. Plus, companies use strict NDAs that scare whistleblowers; our plan protects them at NO cost, backed by a bipartisan bill, Trump's order, and 70%+ of Americans across both parties.",
-          cards: ["A4", "A5", "A6", "A15", "A20"]
+          label: "3:30–4:30 | Contention 2 (HEAVY HITTERS): Tesla in Texas, 8-Month Lead, Whistleblowers & 70%+ Consensus",
+          text: "Drop the heaviest hitters late so Negative has less time to react: (1) State-by-state fails because Tesla is based in Texas, outside NY & California—we need 1 national rule; (2) China already regulates and is ~8 months behind OpenAI, Claude, and Gemini, so a 30-day shot-clock never loses the race; (3) OpenAI's gag NDAs and whistleblower Suchir Balaji show why we need no-cost whistleblower protection—already backed by Trump's order, a bipartisan bill, and 70%+ of Americans.",
+          cards: ["A15", "A14", "A20", "A5", "A6"]
         },
         {
           start: 270,
           end: 300,
-          label: "4:30–5:00 | Wrap-Up",
-          text: "TEST, TELL, PROTECT. Uses existing agencies (NIST & FTC), a 30-day shot-clock that never traps innovation, 1 national 3-day reporting rule, no-cost whistleblower protection, and 0.027% funding from $500M+ giants. Everyone already agrees on testing—let's make the seatbelt mandatory.",
+          label: "4:30–5:00 | Closing Punch: TEST · TELL · PROTECT (0.027% Cost)",
+          text: "Leave the judges with the math: TEST · TELL · PROTECT uses existing agencies (NIST & FTC), a 30-day shot-clock that auto-releases if unfinished, and costs just 0.027% of the top 5 giants' $1.87T revenue ($0 for startups). Everyone already agrees on testing—make the seatbelt mandatory.",
           cards: ["A13", "A20"]
         }
       ]
@@ -263,54 +263,44 @@ window.DEBATE_DATA = {
   preparedReinforcements: {
     aff: [
       {
-        title: "1. Defeat 'Shell Companies & <$500M Subsidiaries' (Counters N15)",
-        text: "Build off 1AC's $500M+ rule: Negative claims giants will spin off shell companies or <$500M subsidiaries to dodge the threshold. That is already illegal under U.S. controlled-group tax law (IRS IRC § 1563 & § 448) and EU group-turnover rules—the law aggregates the ultimate parent and all 80%-owned/controlled subsidiaries worldwide and pierces passive shells lacking economic substance.",
-        cards: ["A18", "A13"]
+        title: "1. Shell Companies & Corporate Splitting (IRC § 1563 + Substance-Over-Form)",
+        text: "If Negative claims giants will use shell companies or split into <$500M subsidiaries to dodge fees and testing: U.S. controlled-group law (IRS IRC § 1563 & § 448) aggregates the ultimate parent and all 80%-owned/controlled subsidiaries worldwide. Even if a giant tries a 49% contractor shell, 'decisive influence' and substance-over-form doctrines (Card A21) look at shared compute, IP, and cloud contracts—piercing passive shells and pulling them straight back into the $500M+ total.",
+        cards: ["A18", "A21", "A13"]
       },
       {
-        title: "2. Defeat 'Regulatory Capture & Super PACs' (Counters N16, N17)",
-        text: "Negative asks how NIST/FTC can stay independent when AI giants repay the $500M loan or fund Super PACs. Companies never write checks to inspectors: fees go into U.S. Treasury accounts under fixed statutory formulas (0.027%), career scientists are insulated by statutory firewalls, congressional maintenance-of-effort triggers protect baseline funding, and 3-day incident reports + no-cost whistleblowers expose any cover-up.",
-        cards: ["A19", "A4", "A5"]
+        title: "2. Regulatory Capture & Super PACs (Treasury Firewalls + Transparency)",
+        text: "If Negative asks how NIST/FTC stay independent when AI giants repay the $500M loan or fund Super PACs: companies never write checks to inspectors—fees go into U.S. Treasury accounts under fixed statutory formulas (0.027%), career scientists are insulated by statutory firewalls, and maintenance-of-effort triggers protect baseline funding (Card A19). Plus, 3-day incident logs, no-cost whistleblowers, and public NIST benchmarks (Card A22) make backroom cover-ups impossible to hide.",
+        cards: ["A19", "A22", "A4", "A5", "A6"]
       },
       {
-        title: "3. Defeat '30-Day Testing Hurts Innovation & China 2030' (Counters N3, N12)",
-        text: "Expound on the 30-day shot-clock: if the test isn't finished in 30 days, the model is automatically released—so it never traps innovation. Plus, U.S. labs (OpenAI, Claude, Gemini) hold an ~8-month lead over China, AND China already enforces AI watermarks and agent rules—so passing smart U.S. guardrails does not put America behind.",
-        cards: ["A14", "A20", "A3"]
+        title: "3. China, 2030 Race & '30 Days Is Too Short' Trap (Counters N3, N12, N18)",
+        text: "Expound on the 30-day shot-clock: (a) If Negative says '30 days is too short!', trap them—they just conceded AI is dangerous enough to need MORE mandatory government testing, arguing against their own Negative side! Plus, FTC enforcement still fines/halts dangerous releases; (b) U.S. labs (OpenAI, Claude, Gemini) hold an ~8-month lead over China, AND China already enforces watermarks and agent rules (Card A14); (c) letting breakouts like Hugging Face (Card A17) crash U.S. infrastructure is what hands China the win.",
+        cards: ["A14", "A20", "A3", "A17", "A2"]
       },
       {
-        title: "4. Defeat 'Innovation Cliff & Financial Burden' (Counters N2, N18)",
-        text: "Reinforce with hard math: just 5 U.S. AI giants pull in $1.87 TRILLION in annual revenue and $404B+ in net profit. Repaying $500M is just 0.027% of revenue (0.07% of Microsoft's profit, 0.08% of Google's profit, and ~$268k for a $1B firm)—while startups and universities pay $0. And if giants try to dump degraded open-source weights to dodge oversight, 3-day incident reporting and platform watermarking still catch downstream harm.",
-        cards: ["A13", "A17"]
+        title: "4. Texas & State-by-State Laws (Tesla Is in Texas + 15-Day CA vs. 3-Day National)",
+        text: "Negative claims NY and California already handle AI regulation. Point out the glaring gap: Tesla is based in Texas, completely outside NY and California mandates! California gives 15 days to report incidents (way too slow when an attack spreads), NY gives 72 hours, and most states do nothing. Defense contractors, power grids, hospitals, banks, and pipelines already report in 3 days—we need 1 clear national rule instead of 50 conflicting or empty ones.",
+        cards: ["A15", "A4", "A7"]
       },
       {
-        title: "5. Defeat 'NY & California Already Have Rules / State-by-State' (Counters State Patchwork)",
-        text: "Negative says let states handle it because NY and California passed AI laws. Remind judges: Tesla is based in Texas, completely outside NY and California mandates! California gives 15 days to report incidents (way too slow when a hack spreads), NY gives 72 hours, and most states do nothing. Our plan creates 1 clear national rule instead of 50 conflicting or empty ones.",
-        cards: ["A15"]
+        title: "5. Market Failure & Radical Information Asymmetry (Consumers Can't Verify Black Boxes)",
+        text: "Free markets fail when consumers cannot inspect black-box AI models or tell deepfakes from reality—creating a 'speed-over-safety' race where labs underinvest in testing (Card A9). Nearly 30% of consumer scams start on social media via deepfake ads (Card A1), and even OpenAI took a week to realize its closed-room AI broke out into Hugging Face (Card A17). Mandatory watermarks (Card A8) and 30-day testing fix this market failure.",
+        cards: ["A9", "A1", "A17", "A8", "A11"]
       },
       {
-        title: "6. Defeat 'Watermarks Are Easily Stripped' (Counters N1)",
-        text: "Locks on doors don't stop every burglar, yet we still require them. Nearly 30% of consumer scams originate on social media via deepfake ads—forcing $500M+ platforms and model providers to embed and verify watermarks (as the EU and China already mandate) protects everyday people from having to guess what's real.",
-        cards: ["A8", "A1"]
+        title: "6. Negative Externalities & Cost Internalization (0.027% vs. $15.9B+ Harm)",
+        text: "AI labs privatize the profits while pushing massive negative externalities—hospital ransomware, deepfake fraud, and cyber/bio risks—onto society's balance sheet (Card A10). Our plan forces $500M+ giants to internalize a tiny fraction of that risk: $500M is just 0.027% of the top 5 giants' $1.87T revenue (0.07% of Microsoft's profit, ~$268k for a $1B firm), while startups pay $0 and hospital/civil-rights harms are prevented before release (Cards A2, A12, A13).",
+        cards: ["A10", "A13", "A2", "A12"]
       },
       {
-        title: "7. Defeat '3-Day Reporting Distracts Crisis Teams' (Counters N4)",
-        text: "We already require defense contractors, power grids, hospitals, banks, and pipelines to report serious hacks within 3 days (72 hours) under CIRCIA. Why should a $400B AI company have fewer reporting duties than a local hospital? 15 days is way too late when an autonomous agent breakout like Hugging Face happens in hours.",
-        cards: ["A4", "A17"]
+        title: "7. Watermarks, 3-Day Reporting & No-Cost Whistleblowers (Already Accepted Standards)",
+        text: "Reinforce TEST · TELL · PROTECT: locks don't stop every burglar, yet EU/China watermarks (Card A8) cut mass consumer deception; 72-hour CIRCIA reporting (Card A4) already applies to hospitals and defense contractors; and OpenAI's gag NDAs (Card A5) + Suchir Balaji (Card A6) prove why 70%+ of Americans and a bipartisan bill back no-cost whistleblower protection (Card A20).",
+        cards: ["A8", "A4", "A5", "A6", "A20"]
       },
       {
-        title: "8. Defeat 'Whistleblowers Already Protected by SEC/SOX' (Counters N6)",
-        text: "Existing SEC rules did not stop OpenAI from forcing employees into gag NDAs ('Right to Warn' & July 2024 SEC complaint), and whistleblower Suchir Balaji's tragic death and wrongful death suit show the stakes. Our plan gives FTC retaliation protection at NO cost, backed by a bipartisan congressional bill and 70%+ of Americans.",
-        cards: ["A5", "A6", "A20"]
-      },
-      {
-        title: "9. Defeat Scholarly Critiques: 'Type I Error, FDA Analogy, Audits & Ex-Post Liability' (Counters N8–N11)",
-        text: "Answer their academic arguments directly: (a) Unlike FDA drug approvals that take years, our 30-day shot-clock auto-releases models at Day 30; (b) Ex-post lawsuits fail when hospital ransomware and bio/chem risks are irreversible ('you can't undo a hospital hack'); and (c) AI suffers from radical information asymmetry and unpriced negative externalities that only ex-ante seatbelts force companies to internalize.",
-        cards: ["A2", "A9", "A10", "A11"]
-      },
-      {
-        title: "10. Defeat 'Agency Catch-22, Copyright & Energy Red Tape' (Counters N5, N13, N14)",
-        text: "Clarify scope: our plan uses existing agencies (NIST + FTC)—no brand-new bureaucracy—and strictly targets TEST · TELL · PROTECT (30-day cyber/bio tests, watermarks, 3-day reports, whistleblowers). It does NOT impose blanket copyright royalties or data-center energy moratoriums, keeping compliance focused and narrow.",
-        cards: ["A7", "A20"]
+        title: "8. Defeat Scholarly Critiques & Scope Attacks (Shot-Clock + Existing Agencies)",
+        text: "Answer academic & scope critiques cleanly: (a) Unlike multi-year FDA drug approvals, our 30-day shot-clock auto-releases models on Day 30; (b) Ex-post lawsuits fail when hospital hacks and bio/chem risks are irreversible (Cards A2, A3, A11); (c) We use existing agencies (NIST + FTC) strictly for TEST · TELL · PROTECT—not blanket copyright or data-center bans.",
+        cards: ["A11", "A2", "A3", "A7", "A20"]
       }
     ],
     neg: [
@@ -513,6 +503,24 @@ window.DEBATE_DATA = {
       quote: "70%+ of Americans across both parties support mandatory AI safety audits, Republicans and Democrats co-authored federal AI whistleblower protections, and the White House already endorsed a 30-day pre-deployment review—only making it voluntary. Meanwhile, U.S. labs (OpenAI, Claude, Gemini) hold ~8 months of lead over China, so a 30-day shot-clock does not erase America's lead.",
       usage: "Use to prove everyone already agrees on testing—our plan just makes the seatbelt mandatory with a 30-day shot-clock.",
       tags: ["bipartisan", "trump", "republicans", "democrats", "70%", "8 months", "china", "shot-clock", "shot clock", "seatbelt", "voluntary"]
+    },
+    {
+      id: "A21",
+      side: "aff",
+      title: "Decisive Influence & Substance-Over-Form Defeat Corporate Splitting",
+      source: "IRS § 1563(e) Constructive Ownership & EU Anti-Tax Avoidance Directive (ATAD)",
+      quote: "Even if a giant tech firm uses a 49%-owned contractor or separate R&D entity to stay under $500M, constructive ownership (IRC § 1563(e)) and 'decisive influence' tests look at shared compute clusters, IP licensing, and economic control—lumping the shell's models back into the parent company.",
+      usage: "Extra card for 2AC against corporate splitting, contractor shells, or <50% subsidiary loopholes.",
+      tags: ["shell", "corporate splitting", "splitting", "subsidiary", "49%", "constructive ownership", "decisive influence", "atad", "compute"]
+    },
+    {
+      id: "A22",
+      side: "aff",
+      title: "Public Audit Logs & Whistleblowers Prevent Quiet Capture",
+      source: "Administrative Law & Federal Transparency Precedents (CIRCIA / SEC / NIST)",
+      quote: "Regulatory capture thrives in secrecy. Pairing Treasury-pooled fees with mandatory 3-day incident disclosures, public NIST testing benchmarks, and no-cost FTC whistleblower protection ensures Super PAC donors cannot quietly bury safety failures.",
+      usage: "Extra card for 2AC against Super PAC & regulatory capture attacks.",
+      tags: ["capture", "regulatory capture", "super pac", "transparency", "audit", "whistleblower", "nist", "ftc"]
     },
 
     // NEGATIVE / AGAINST CARDS (N1-N14)
@@ -737,6 +745,15 @@ window.DEBATE_DATA = {
       crossExQuestion: "If the EU and China already require AI watermarks, why should American consumers be left guessing what's real?"
     },
     {
+      id: "aff-pb-shotclock-too-short",
+      forSide: "aff",
+      opponentClaim: "One month (30 days) is too short / Shot-clock auto-releases unsafe AI",
+      keywords: ["too short", "one month", "1 month", "rubber stamp", "rubber-stamp", "autonomy", "unfinished", "day 30"],
+      counterArgument: "TRAP! By arguing that 30 days is 'too short' to catch all the risks, Negative just argued AGAINST their own side and FOR MORE regulation! They just admitted AI is dangerous enough to require mandatory government safety testing—which destroys their 'voluntary/no regulation' position. Meanwhile, the 30-day shot-clock prevents indefinite delays while the FTC can still levy massive fines or halt harmful releases.",
+      recommendedCards: ["A20", "A3", "A17"],
+      crossExQuestion: "If you're arguing 30 days is too short to test AI safely, aren't you conceding that AI needs MORE mandatory government testing—not zero testing?"
+    },
+    {
       id: "aff-pb-30day",
       forSide: "aff",
       opponentClaim: "30-day pre-release testing slows us down",
@@ -904,14 +921,32 @@ window.DEBATE_DATA = {
 
   crossEx: {
     aff: [
-      { q: "Since $500M is just 0.027% of the top 5 AI companies' $1.87 trillion revenue—less than 0.1% of Google's or Microsoft's profit—how is that a burden?", card: "A13" },
-      { q: "Once an AI-accelerated ransomware attack shuts down a hospital, how does punishing them afterward undo that harm?", card: "A2" },
-      { q: "If existing laws protected whistleblowers, why did OpenAI and DeepMind staff have to issue a 'Right to Warn' letter over gag NDAs?", card: "A5" }
+      { q: "In July 2026, OpenAI tested an AI in a 'closed-off' room with no internet and it still broke out into Hugging Face—how does doing nothing stop autonomous breakouts?", card: "A17" },
+      { q: "Once an AI-accelerated ransomware attack shuts down a hospital and diverts ambulances, how does punishing them afterward undo that harm?", card: "A2" },
+      { q: "Under our plan, startups and universities under $500M pay $0—why protect $500M+ giants from a 30-day cyber and bio-weapon check?", card: "A3" },
+      { q: "Defense contractors, power grids, hospitals, and banks already report hacks in 3 days—why should a $400B AI giant get 15 days or zero rules?", card: "A4" },
+      { q: "If the EU and China already require AI watermarks, why should everyday Americans be left guessing what's real?", card: "A8" },
+      { q: "Our 30-day shot-clock automatically releases the model on Day 30 if testing isn't finished—how does that trap innovation? (And if you say 30 days is 'too short,' aren't you arguing FOR more regulation?)", card: "A20" },,
+      { q: "If existing SEC/SOX laws protected whistleblowers, why did OpenAI and DeepMind staff have to publish a 'Right to Warn' letter over gag NDAs?", card: "A5" },
+      { q: "Under IRS Section 1563 controlled-group rules, passive shell companies and subsidiaries are aggregated right back into the parent—how could Amazon or Microsoft pretend to be a startup?", card: "A18" },
+      { q: "Since fees go into U.S. Treasury accounts under fixed statutory formulas—never directly to NIST scientists—how does a company 'buy off' an inspector?", card: "A19" },
+      { q: "Since Tesla is based in Texas—and most states have zero AI reporting laws—how do NY or California rules stop an AI company headquartered in Texas?", card: "A15" },
+      { q: "If China already enforces AI watermarks and agent rules—and still trails OpenAI, Claude, and Gemini by ~8 months—how does a 30-day U.S. shot-clock lose the race?", card: "A14" },
+      { q: "HEAVY HITTER: Since $500M is just 0.027% of the top 5 AI companies' $1.87 trillion revenue (0.07% of Microsoft's profit) and 70%+ of Americans + Trump's order + bipartisan bills already back testing, why keep the seatbelt optional?", card: "A13" }
     ],
     neg: [
-      { q: "What stops a $300B tech giant from spinning off a <$500M R&D subsidiary to test and release AI models with $0 fees and zero 30-day wait?", card: "N15" },
       { q: "What stops a scammer from cropping an image or using an open-source model to strip your watermark in five seconds?", card: "N1" },
-      { q: "With China targeting global AI leadership by 2030, what stops foreign rivals from shipping models while U.S. firms sit in a 30-day queue?", card: "N12" }
+      { q: "During an active cyberattack, should engineers be fixing the breach or writing federal paperwork on a rigid 72-hour clock?", card: "N4" },
+      { q: "Since SEC Rule 21F-17 and Sarbanes-Oxley already void restrictive NDAs, why do we need a 30-day model release freeze to protect whistleblowers?", card: "N6" },
+      { q: "Drugs stay chemically identical after FDA approval—how does pre-market testing work when AI software updates every week?", card: "N9" },
+      { q: "Without standardized GAAP-like fairness metrics, what stops companies from shopping for an auditor who gives them a passing grade?", card: "N10" },
+      { q: "Why use slow pre-release bottlenecks to fix externalities when strict ex-post liability forces companies to pay for actual harm?", card: "N11" },
+      { q: "If we freeze AI breakthroughs under the Precautionary Principle, how do you measure the lives lost to delayed medical and scientific discovery?", card: "N8" },
+      { q: "If a growing AI company hits $499 million in revenue, doesn't your $500M cliff penalize them for succeeding?", card: "N2" },
+      { q: "With China targeting global AI leadership by 2030, what stops foreign rivals from shipping models while U.S. firms sit in a 30-day queue?", card: "N12" },
+      { q: "What stops a $300B tech giant from spinning off a <$500M R&D subsidiary to test and release AI models with $0 fees and zero 30-day wait?", card: "N15" },
+      { q: "Even under a $500M rule, what stops giants from releasing degraded open-source base weights through smaller partners—while your 30-day shot-clock forces agencies to rubber-stamp unfinished tests on Day 30?", card: "N18" },
+      { q: "HEAVY HITTER: Look at the NRC (90% fee-funded) and Big Tech Super PACs sponsoring the politicians who oversee NIST and the FTC—how can we trust an agency funded by AI giants and overseen by Super PAC recipients to police them?", card: "N17" }
     ]
   },
 
