@@ -14,6 +14,14 @@ window.DEBATE_DATA = {
     money: "Federal $500M startup loan repaid percentage-based by company size (~0.027% of annual revenue across just the top 5 U.S. AI giants, or ~$268k for a $1B firm). Startups, universities, and small companies (<$500M/yr) pay $0."
   },
 
+  negativePlan: {
+    statement:
+      "We counter-propose a Conduct-Over-Code Accountability Plan: instead of pre-release bottlenecks, fragile watermarks, or arbitrary revenue cliffs, let U.S. AI companies innovate freely while imposing (1) strict ex-post liability and massive automatic criminal/civil penalties when AI tools are used for fraud, deepfake impersonation, or cyberattacks, (2) agile time-bound regulatory sandboxes for high-risk sectors, and (3) federal grants for open-source safety and detection tools.",
+    whyBetter: "No matter what Affirmative proposes, their plan regulates model releases (code) instead of bad actors (conduct). Our plan punishes actual scammers and hackers without slowing U.S. labs against China's 2030 push, without creating $500M innovation cliffs or subsidiary loopholes, and without industry-funded regulatory capture.",
+    enforcedBy: "Department of Justice (DOJ), FTC fraud/impersonation enforcement, and strict civil tort liability—using existing criminal and consumer law without pre-market release freezes.",
+    costAdvantage: "Zero 30-day release bottlenecks, zero $500M revenue-cliff distortions, and zero Big Tech user-fee capture."
+  },
+
   rules: [
     {
       id: "rule-constructive1",

@@ -369,6 +369,12 @@
     $("planWho").textContent = DATA.officialPlan.who;
     $("planMoney").textContent = DATA.officialPlan.money;
 
+    $("c1NegPlanCard").classList.toggle("hidden", state.side !== "neg");
+    $("negPlanQuote").textContent = `“${DATA.negativePlan.statement}”`;
+    $("negPlanWhy").textContent = DATA.negativePlan.whyBetter;
+    $("negPlanWho").textContent = DATA.negativePlan.enforcedBy;
+    $("negPlanCost").textContent = DATA.negativePlan.costAdvantage;
+
     const analysis = getIntakeAnalysis();
     $("btnResetIntake").classList.toggle("hidden", !analysis);
     if (analysis) {
