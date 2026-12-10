@@ -5,17 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COM312 Debate Command — AI Regulation</title>
   <link rel="stylesheet" href="styles.css" />
-  <!-- Optional PeerJS for zero-backend live Partner Sync on GitHub Pages (gracefully degrades if offline) -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 </head>
 <body class="side-aff">
+  <!-- TOP HEADER -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">COM312</div>
-      <div>
-        <h1>AI Regulation Debate Command</h1>
-        <p class="subtitle">Interactive Two-Partner Round Console &amp; 3×5 Evidence Bank</p>
-      </div>
+      <h1>AI Regulation Debate</h1>
     </div>
 
     <div class="topbar-controls">
@@ -30,200 +27,180 @@
 
       <button id="btnSyncModal" class="pill-btn" title="Connect with your partner">
         <span id="syncDot" class="status-dot offline"></span>
-        <span id="syncLabel">Partner Sync: Solo</span>
+        <span id="syncLabel">Solo</span>
       </button>
 
-      <button id="btnSoundToggle" class="icon-btn" title="Toggle timer chimes">🔔 Sound On</button>
+      <button id="btnSoundToggle" class="icon-btn" title="Toggle timer chimes">🔔</button>
       <button id="btnRulesModal" class="icon-btn" title="Debate Rules Quick Reference">📜 Rules</button>
     </div>
   </header>
 
-  <!-- TIMER & CONTEXTUAL GUIDELINE GUARDRAIL -->
-  <section class="timer-deck" aria-label="Round Timer and Guidelines">
-    <div class="round-pills" id="roundPills"></div>
+  <!-- SLIM TIMER & LIVE GUIDELINE BAR -->
+  <section class="timer-bar" aria-label="Round Timer and Guidelines">
+    <div class="timer-top-row">
+      <div class="round-pills" id="roundPills"></div>
+    </div>
 
-    <div class="timer-main">
-      <div class="clock-block">
-        <div class="round-meta">
-          <span id="currentRoundBadge" class="round-badge">1st Affirmative Constructive</span>
-          <span id="crossExBadge" class="rule-pill ok">Cross-Ex: Allowed</span>
-          <span id="newArgsBadge" class="rule-pill ok">New Args: Allowed</span>
-        </div>
-        <div class="clock-row">
+    <div class="timer-grid">
+      <div class="clock-card">
+        <div class="clock-left">
+          <div id="currentRoundBadge" class="round-title">1st Affirmative Constructive</div>
           <div id="timerDisplay" class="timer-digits">05:00</div>
-          <div class="timer-actions">
-            <button id="btnTimerToggle" class="primary-btn">▶ Start</button>
-            <button id="btnTimerReset" class="ghost-btn">↺ Reset</button>
-            <button id="btnTimerPlus30" class="ghost-btn">+30s</button>
-            <button id="btnNextRound" class="ghost-btn">Next ⏭</button>
-          </div>
+        </div>
+        <div class="clock-controls">
+          <button id="btnTimerToggle" class="primary-btn">▶ Start</button>
+          <button id="btnTimerReset" class="ghost-btn" title="Reset timer">↺</button>
+          <button id="btnTimerPlus30" class="ghost-btn" title="Add 30 seconds">+30s</button>
+          <button id="btnNextRound" class="ghost-btn" title="Next round">Next ⏭</button>
         </div>
         <div class="progress-track">
           <div id="timerProgress" class="progress-fill" style="width: 0%"></div>
         </div>
       </div>
 
-      <div class="cue-block">
+      <div class="guide-card">
+        <div class="guide-badges">
+          <span id="crossExBadge" class="rule-pill ok">Cross-Ex: Allowed</span>
+          <span id="newArgsBadge" class="rule-pill ok">New Args: Allowed</span>
+          <span id="elapsedLabel" class="elapsed-tag">0:00 elapsed</span>
+        </div>
         <div id="specialAlertBanner" class="special-alert hidden"></div>
-        <div class="guideline-box">
-          <div class="guideline-header">
-            <span>⚖️ Live Guideline Reminder</span>
-            <span id="elapsedLabel" class="muted">Elapsed: 0:00</span>
-          </div>
-          <p id="ruleAlertText" class="rule-alert-text"></p>
+        <div class="cue-now">
+          <span id="activeCueLabel" class="cue-title">0:00–1:00 | Hook &amp; Problem</span>
+          <p id="activeCueText" class="cue-desc"></p>
         </div>
-        <div class="pacing-box">
-          <div class="pacing-label" id="activeCueLabel">0:00–1:00 | Hook &amp; Problem</div>
-          <p id="activeCueText" class="pacing-text"></p>
-        </div>
+        <p id="ruleAlertText" class="rule-tip"></p>
       </div>
     </div>
   </section>
 
-  <!-- MOBILE TAB BAR -->
-  <nav class="mobile-tabs" aria-label="Workspace sections">
-    <button class="mob-tab active" data-panel="panel-counter">1. Opponent &amp; Counter</button>
-    <button class="mob-tab" data-panel="panel-queue">2. Top 2 &amp; Notes</button>
-    <button class="mob-tab" data-panel="panel-cards">3. 3×5 Cards &amp; Q&amp;A</button>
+  <!-- MAIN NAVIGATION TABS -->
+  <nav class="main-nav" aria-label="Main sections">
+    <button class="nav-tab active" data-view="view-live">🎯 Live Counter-Prep &amp; Notes</button>
+    <button class="nav-tab" data-view="view-cards">🗂️ 3×5 Evidence Cards <span class="count-badge">17</span></button>
+    <button class="nav-tab" data-view="view-plan">⚡ Plan, Cross-Ex &amp; Closers</button>
   </nav>
 
-  <!-- MAIN 3-COLUMN WORKSPACE -->
-  <main class="workspace">
-    <!-- COLUMN 1: OPPONENT CLAIM LOGGER & COUNTER-ARGUMENT BUILDER -->
-    <section id="panel-counter" class="panel active-panel">
-      <div class="panel-header">
-        <h2>🎯 What Did Opponents Say?</h2>
-        <span class="hint">Log a claim to auto-match counters &amp; cards</span>
-      </div>
+  <!-- VIEW 1: LIVE ROUND & COUNTER-PREP (2 CLEAN COLUMNS) -->
+  <main class="container">
+    <section id="view-live" class="view active">
+      <div class="live-grid">
+        <!-- LEFT: WHAT DID OPPONENTS SAY? -->
+        <div class="card-surface">
+          <div class="section-head">
+            <h2>What did the opponents just say?</h2>
+            <span class="muted">Type or pick a claim to get your counter</span>
+          </div>
 
-      <div class="claim-input-card">
-        <textarea
-          id="opponentInput"
-          rows="2"
-          placeholder="Type what the other team just argued (e.g., 'They said regulation crushes startups' or 'They counter-proposed voluntary rules')..."
-        ></textarea>
+          <div class="input-box">
+            <textarea
+              id="opponentInput"
+              rows="2"
+              placeholder="e.g. 'Regulation crushes startups' or 'We counter-propose voluntary guidelines'..."
+            ></textarea>
+            <div class="input-actions">
+              <label class="checkbox-label" title="Check if opponent asked a Cross-Ex question that opened the door to a new argument in Final Rebuttal">
+                <input type="checkbox" id="doorOpenedCheck" />
+                <span>Cross-Ex "Opened the Door"</span>
+              </label>
+              <button id="btnLogClaim" class="primary-btn small">Save to Round Log</button>
+            </div>
+          </div>
 
-        <div class="claim-input-footer">
-          <label class="checkbox-label" title="Check if opponent asked a Cross-Ex question that opened the door to a new argument in Final Rebuttal">
-            <input type="checkbox" id="doorOpenedCheck" />
-            <span>Cross-Ex "Opened the Door"</span>
-          </label>
-          <button id="btnLogClaim" class="primary-btn small">Analyze &amp; Log</button>
+          <div class="quick-picks">
+            <span class="micro-label">Common opponent claims:</span>
+            <div id="quickClaimChips" class="chip-wrap"></div>
+          </div>
+
+          <div id="rebuttalGuardrail" class="rebuttal-warning hidden">
+            ⚠️ <strong>Final Rebuttal Rule:</strong> No NEW arguments unless the opponent asked a Cross-Ex question that "opened the door."
+          </div>
+
+          <div id="matchedCountersArea" class="matched-area">
+            <div class="empty-state">
+              Type or click a common claim above to see your best counter-argument, 3×5 card, and Cross-Ex trap question.
+            </div>
+          </div>
+
+          <div id="loggedClaimsWrap" class="logged-wrap hidden">
+            <div class="section-head compact">
+              <h3>Saved Opponent Claims (<span id="loggedCount">0</span>)</h3>
+              <button id="btnClearClaims" class="text-btn">Clear all</button>
+            </div>
+            <div id="loggedClaimsList" class="stack-list"></div>
+          </div>
         </div>
 
-        <div class="quick-claims">
-          <span class="quick-label">Quick-pick opponent claims:</span>
-          <div id="quickClaimChips" class="chip-wrap"></div>
-        </div>
-      </div>
+        <!-- RIGHT: TOP 2 POINTS & SILENT PARTNER NOTES -->
+        <div class="side-column">
+          <div class="card-surface">
+            <div class="section-head compact">
+              <h2>📌 Top 2 Points (Speech Queue)</h2>
+              <button id="btnClearQueue" class="text-btn">Clear</button>
+            </div>
+            <p class="micro-label">Pin your strongest counters or cards here during the 30s huddle.</p>
+            <div id="queueList" class="stack-list">
+              <div class="empty-state small">Nothing pinned yet. Click <strong>+ Pin</strong> on any counter or 3×5 card.</div>
+            </div>
+          </div>
 
-      <div id="rebuttalGuardrail" class="rebuttal-warning hidden">
-        ⚠️ <strong>Final Rebuttal Rule:</strong> No NEW arguments allowed unless the opponent asked a Cross-Ex question that "opened the door." Stick to clashes already raised!
-      </div>
-
-      <div id="matchedCountersArea" class="matched-area">
-        <div class="empty-state">
-          Type or click a quick-pick claim above to see your best counter-arguments, evidence cards, and Cross-Ex trap questions.
+          <div class="card-surface">
+            <div class="section-head compact">
+              <h2>🤫 Silent Partner Notes</h2>
+              <span class="pill-tag">Don't talk over speeches</span>
+            </div>
+            <div id="notesFeed" class="notes-feed"></div>
+            <form id="noteForm" class="note-form">
+              <input
+                type="text"
+                id="noteInput"
+                placeholder="Note to partner (e.g. 'Read Card A4 next')..."
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-btn small">Send</button>
+            </form>
+          </div>
         </div>
-      </div>
-
-      <div class="logged-claims-section">
-        <div class="sub-header">
-          <h3>📝 Logged Opponent Claims (<span id="loggedCount">0</span>)</h3>
-          <button id="btnClearClaims" class="text-btn">Clear</button>
-        </div>
-        <div id="loggedClaimsList" class="logged-list"></div>
       </div>
     </section>
 
-    <!-- COLUMN 2: TOP 2 VOTING ISSUES, PARTNER NOTES & PLAN -->
-    <section id="panel-queue" class="panel">
-      <div class="panel-header">
-        <h2>📌 Top 2 &amp; Partner Huddle</h2>
-        <span class="hint">Silent notes &amp; speech queue</span>
-      </div>
-
-      <!-- Official Plan / Closer Quick Card -->
-      <div class="plan-card">
-        <div class="plan-card-head">
-          <strong id="planCardTitle">📜 Official One-Sentence Affirmative Plan</strong>
-          <button id="btnTogglePlan" class="text-btn">Collapse</button>
+    <!-- VIEW 2: 3x5 EVIDENCE CARDS -->
+    <section id="view-cards" class="view">
+      <div class="cards-toolbar">
+        <input type="search" id="cardSearch" placeholder="Search 3×5 cards by topic, source, or ID (e.g. A4, China, startups)..." />
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="mine">My Side</button>
+          <button class="filter-pill" data-filter="opp">Opponent's</button>
+          <button class="filter-pill" data-filter="all">All (17)</button>
         </div>
-        <div id="planCardBody" class="plan-card-body">
-          <p class="plan-quote" id="officialPlanQuote"></p>
-          <div class="plan-details">
-            <div><strong>Who:</strong> <span id="planWho"></span></div>
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- VIEW 3: PLAN, CROSS-EX & CLOSERS -->
+    <section id="view-plan" class="view">
+      <div class="plan-layout">
+        <div class="card-surface">
+          <h2>📜 Official One-Sentence Affirmative Plan</h2>
+          <blockquote class="plan-quote" id="officialPlanQuote"></blockquote>
+          <div class="plan-meta">
+            <div><strong>Who enforces it:</strong> <span id="planWho"></span></div>
             <div><strong>Funding:</strong> <span id="planMoney"></span></div>
           </div>
           <div class="closer-box">
-            <strong id="closerLabel">🏁 Final Closing Statement:</strong>
+            <strong id="closerLabel">🏁 Final Closing Statement</strong>
             <p id="closerText"></p>
           </div>
         </div>
-      </div>
 
-      <!-- Speech / Rebuttal Queue -->
-      <div class="queue-section">
-        <div class="sub-header">
-          <h3>🗣️ Active Speech / Rebuttal Queue (<span id="queueCount">0</span>)</h3>
-          <button id="btnClearQueue" class="text-btn">Clear</button>
-        </div>
-        <p class="mini-note">Pick your top 2 points during the 30s huddle. Pin counters or cards from the other panels.</p>
-        <div id="queueList" class="queue-list">
-          <div class="empty-state small">No points pinned yet. Click "+ Pin to Queue" on any counter or 3×5 card.</div>
-        </div>
-      </div>
+        <div class="card-surface">
+          <h2>⚡ Sharp Cross-Ex Questions (<span id="crossExSideLabel">Affirmative</span>)</h2>
+          <p class="micro-label">Allowed up until the final rebuttal. Force a clear YES or NO answer.</p>
+          <div id="crossExQuestionsList" class="stack-list"></div>
 
-      <!-- Silent Partner Notes -->
-      <div class="notes-section">
-        <div class="sub-header">
-          <h3>🤫 Silent Partner Notes</h3>
-          <span class="mini-tag">Do not talk over speeches</span>
+          <h2 style="margin-top: 10px;">🛡️ Ready-Made Answers</h2>
+          <div id="readyAnswersList" class="stack-list"></div>
         </div>
-        <div id="notesFeed" class="notes-feed"></div>
-        <form id="noteForm" class="note-form">
-          <input
-            type="text"
-            id="noteInput"
-            placeholder="Send silent note to partner (e.g. 'Hit Card A4 next!')"
-            autocomplete="off"
-          />
-          <button type="submit" class="primary-btn small">Send</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- COLUMN 3: MASTER 3x5 EVIDENCE BANK & CROSS-EX -->
-    <section id="panel-cards" class="panel">
-      <div class="panel-header">
-        <h2>🗂️ 3×5 Evidence &amp; Cross-Ex</h2>
-        <div class="subtabs">
-          <button class="subtab-btn active" data-subtab="cards">Cards (17)</button>
-          <button class="subtab-btn" data-subtab="crossex">Cross-Ex Q&amp;A</button>
-        </div>
-      </div>
-
-      <div id="subtab-cards" class="subtab-content active">
-        <div class="card-filters">
-          <input type="search" id="cardSearch" placeholder="Search cards (e.g., China, startups, A4, watermarks)..." />
-          <div class="filter-pills">
-            <button class="filter-pill active" data-filter="mine">My Side</button>
-            <button class="filter-pill" data-filter="opp">Opponent's</button>
-            <button class="filter-pill" data-filter="all">All (17)</button>
-          </div>
-        </div>
-        <div id="cardsGrid" class="cards-grid"></div>
-      </div>
-
-      <div id="subtab-crossex" class="subtab-content">
-        <div class="crossex-reminder">
-          <strong>Cross-Ex Rule:</strong> Allowed throughout up until the final rebuttal. Ask short, sharp questions that force a clear <strong>YES</strong> or <strong>NO</strong> answer.
-        </div>
-        <h3>⚡ Sharp Questions to Ask (<span id="crossExSideLabel">Affirmative</span>)</h3>
-        <div id="crossExQuestionsList" class="qa-list"></div>
-
-        <h3>🛡️ Ready-Made Answers When They Question Your Plan</h3>
-        <div id="readyAnswersList" class="qa-list"></div>
       </div>
     </section>
   </main>
@@ -231,7 +208,7 @@
   <!-- CARD FOCUS MODAL (PODIUM READ-ALOUD VIEW) -->
   <div id="cardModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="cardModal"></div>
-    <div class="modal-content focus-card-modal">
+    <div class="modal-content">
       <div class="modal-head">
         <span id="modalCardId" class="card-id-badge">Card A1</span>
         <button class="icon-btn" data-close="cardModal">✕ Close</button>
@@ -242,7 +219,7 @@
       <p id="modalCardUsage" class="modal-usage"></p>
       <div class="modal-foot">
         <button id="modalMarkUsed" class="ghost-btn">✓ Mark Used</button>
-        <button id="modalPinCard" class="primary-btn">+ Pin to Top 2 Queue</button>
+        <button id="modalPinCard" class="primary-btn">+ Pin to Top 2</button>
       </div>
     </div>
   </div>
@@ -255,7 +232,7 @@
         <h2>📜 Debate Rules &amp; Round Structure</h2>
         <button class="icon-btn" data-close="rulesModal">✕ Close</button>
       </div>
-      <div id="rulesModalBody" class="rules-list"></div>
+      <div id="rulesModalBody" class="stack-list"></div>
     </div>
   </div>
 
@@ -264,18 +241,18 @@
     <div class="modal-backdrop" data-close="syncModal"></div>
     <div class="modal-content">
       <div class="modal-head">
-        <h2>🤝 Partner Live Sync (GitHub Pages Ready)</h2>
+        <h2>🤝 Partner Live Sync</h2>
         <button class="icon-btn" data-close="syncModal">✕ Close</button>
       </div>
-      <p class="sync-desc">
-        Sync silent notes, logged opponent claims, and your Top 2 Queue live with your partner's laptop—no server needed!
+      <p class="muted" style="font-size:0.88rem;">
+        Sync silent notes, saved claims, and your Top 2 Queue live between two laptops.
       </p>
 
       <div class="sync-box">
         <div class="sync-row">
           <div>
-            <strong>1. Host a Room</strong>
-            <p class="mini-note">Create a 4-letter code and share it with your partner.</p>
+            <strong>Host a Room</strong>
+            <p class="micro-label">Share the 4-letter code with your partner.</p>
           </div>
           <button id="btnHostRoom" class="primary-btn small">Create Room</button>
         </div>
@@ -286,24 +263,22 @@
 
         <hr class="divider" />
 
-        <div class="sync-row">
-          <div style="flex:1">
-            <strong>2. Join Partner's Room</strong>
-            <div class="join-row">
-              <input type="text" id="joinRoomInput" maxlength="6" placeholder="Enter code (e.g. AI42)" />
-              <button id="btnJoinRoom" class="primary-btn small">Join</button>
-            </div>
+        <div>
+          <strong>Join Partner's Room</strong>
+          <div class="join-row">
+            <input type="text" id="joinRoomInput" maxlength="6" placeholder="Enter code (e.g. AI42)" />
+            <button id="btnJoinRoom" class="primary-btn small">Join</button>
           </div>
         </div>
 
-        <div id="syncStatusText" class="sync-status">Status: Solo (saved locally in browser)</div>
+        <div id="syncStatusText" class="micro-label">Status: Solo (saved locally in browser)</div>
 
         <hr class="divider" />
 
-        <div class="sync-fallback">
-          <strong>Offline / School Wi-Fi Fallback:</strong>
+        <div>
+          <strong>Offline / School Wi-Fi Fallback</strong>
           <div class="join-row">
-            <button id="btnExportState" class="ghost-btn small">📋 Copy Session Snapshot</button>
+            <button id="btnExportState" class="ghost-btn small">📋 Copy Snapshot</button>
             <button id="btnImportState" class="ghost-btn small">📥 Paste Snapshot</button>
           </div>
         </div>

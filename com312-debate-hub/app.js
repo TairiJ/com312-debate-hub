@@ -13,20 +13,17 @@
     usedCards: [],
     loggedClaims: [], // { id, text, time, countered, doorOpened }
     queue: [], // { id, title, detail, cards: [] }
-    notes: [], // { id, text, from, time }
-    planCollapsed: false
+    notes: [] // { id, text, from, senderId, time }
   };
 
   let timerInterval = null;
   let lastTickTs = null;
   let audioCtx = null;
 
-  // PeerJS live sync state
   let peer = null;
   let conn = null;
   let isHost = false;
 
-  // --- DOM HELPERS ---
   const $ = (id) => document.getElementById(id);
 
   function escapeHtml(str) {
@@ -45,11 +42,9 @@
   }
 
   function nowClock() {
-    const d = new Date();
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
-  // --- AUDIO CHIMES (Web Audio API) ---
   function playChime(freq = 660, duration = 0.25) {
     if (!state.soundOn) return;
     try {
@@ -67,22 +62,23 @@
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
     } catch {
-      // Ignore audio errors if blocked by browser autoplay policy
+      // Ignore autoplay blocks
     }
   }
 
-  // --- PERSISTENCE & SYNC ---
   function saveState(broadcast = true) {
     try {
-      const persist = {
-        side: state.side,
-        roundIndex: state.roundIndex,
-        usedCards: state.usedCards,
-        loggedClaims: state.loggedClaims,
-        queue: state.queue,
-        notes: state.notes
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(persist));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          side: state.side,
+          roundIndex: state.roundIndex,
+          usedCards: state.usedCards,
+          loggedClaims: state.loggedClaims,
+          queue: state.queue,
+          notes: state.notes
+        })
+      );
     } catch {
       // Ignore storage quota errors
     }
@@ -114,11 +110,10 @@
       if (Array.isArray(parsed.queue)) state.queue = parsed.queue;
       if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
     } catch {
-      // Ignore corrupt localStorage
+      // Ignore corrupt storage
     }
   }
 
-  // --- SIDE SWITCHING ---
   function setSide(side) {
     state.side = side;
     document.body.classList.toggle("side-aff", side === "aff");
@@ -135,7 +130,6 @@
     saveState(false);
   }
 
-  // --- TIMER & ROUND ENGINE ---
   function selectRound(idx) {
     pauseTimer();
     state.roundIndex = idx;
@@ -203,13 +197,12 @@
     $("currentRoundBadge").textContent = r.name;
     $("timerDisplay").textContent = formatTime(state.remainingSec);
     $("timerProgress").style.width = `${pct}%`;
-    $("elapsedLabel").textContent = `Elapsed: ${formatTime(elapsed)}`;
+    $("elapsedLabel").textContent = `${formatTime(elapsed)} elapsed`;
 
     const digits = $("timerDisplay");
     digits.classList.toggle("warning", state.remainingSec <= 30 && state.remainingSec > 10);
     digits.classList.toggle("critical", state.remainingSec <= 10);
 
-    // Cross-Ex & New Args Badges
     const xexBadge = $("crossExBadge");
     xexBadge.textContent = r.allowCrossEx ? "Cross-Ex: Allowed" : "Cross-Ex: Locked";
     xexBadge.className = `rule-pill ${r.allowCrossEx ? "ok" : "locked"}`;
@@ -219,11 +212,8 @@
     argsBadge.className = `rule-pill ${r.allowNewArgs ? "ok" : "locked"}`;
 
     $("ruleAlertText").textContent = r.ruleAlert;
-
-    // Rebuttal guardrail in Counter panel
     $("rebuttalGuardrail").classList.toggle("hidden", r.allowNewArgs);
 
-    // Special Window (e.g. 1NC counter-propose)
     const specialBanner = $("specialAlertBanner");
     if (r.specialWindow && elapsed >= r.specialWindow.start && elapsed <= r.specialWindow.end) {
       specialBanner.textContent = `⚡ ${r.specialWindow.message}`;
@@ -232,7 +222,6 @@
       specialBanner.classList.add("hidden");
     }
 
-    // Active pacing cue
     const cue = r.cues.find((c) => elapsed >= c.start && elapsed <= c.end) || r.cues[r.cues.length - 1];
     if (cue) {
       $("activeCueLabel").textContent = cue.label;
@@ -240,15 +229,14 @@
     }
   }
 
-  // --- OPPONENT CLAIM LOGGER & COUNTER MATCHER ---
   function renderQuickClaims() {
-    const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side);
+    const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side).slice(0, 6);
     const wrap = $("quickClaimChips");
     wrap.innerHTML = playbooks
       .map(
         (p) =>
           `<button class="chip" data-claim="${escapeHtml(p.opponentClaim)}">${escapeHtml(
-            p.opponentClaim.length > 48 ? p.opponentClaim.slice(0, 45) + "…" : p.opponentClaim
+            p.opponentClaim.length > 40 ? p.opponentClaim.slice(0, 38) + "…" : p.opponentClaim
           )}</button>`
       )
       .join("");
@@ -267,25 +255,24 @@
     const tokens = q.split(/\W+/).filter((t) => t.length > 2);
     const sidePlaybooks = DATA.playbooks.filter((p) => p.forSide === state.side);
 
-    const scored = sidePlaybooks.map((pb) => {
-      let score = 0;
-      const claimLower = pb.opponentClaim.toLowerCase();
-      if (claimLower.includes(q) || q.includes(claimLower)) score += 10;
-      pb.keywords.forEach((kw) => {
-        if (q.includes(kw.toLowerCase())) score += 4;
-      });
-      tokens.forEach((tok) => {
-        if (claimLower.includes(tok) || pb.counterArgument.toLowerCase().includes(tok)) {
-          score += 1;
-        }
-      });
-      return { pb, score };
-    });
-
-    return scored
+    return sidePlaybooks
+      .map((pb) => {
+        let score = 0;
+        const claimLower = pb.opponentClaim.toLowerCase();
+        if (claimLower.includes(q) || q.includes(claimLower)) score += 10;
+        pb.keywords.forEach((kw) => {
+          if (q.includes(kw.toLowerCase())) score += 4;
+        });
+        tokens.forEach((tok) => {
+          if (claimLower.includes(tok) || pb.counterArgument.toLowerCase().includes(tok)) {
+            score += 1;
+          }
+        });
+        return { pb, score };
+      })
       .filter((s) => s.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
+      .slice(0, 2)
       .map((s) => s.pb);
   }
 
@@ -305,7 +292,7 @@
       })
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
+      .slice(0, 2)
       .map((x) => x.c);
   }
 
@@ -316,22 +303,22 @@
     const doorOpened = $("doorOpenedCheck").checked;
 
     if (!text) {
-      area.innerHTML = `<div class="empty-state">Type or click a quick-pick claim above to see your best counter-arguments, evidence cards, and Cross-Ex trap questions.</div>`;
+      area.innerHTML = `<div class="empty-state">Type or click a common claim above to see your best counter-argument, 3×5 card, and Cross-Ex trap question.</div>`;
       return;
     }
 
     const matches = matchPlaybooks(text);
     const rebuttalNote =
       !r.allowNewArgs && !doorOpened
-        ? `<div class="mini-tag" style="margin-bottom:4px;">⚠️ Rebuttal Check: Only use if this addresses an earlier clash</div>`
+        ? `<div class="pill-tag" style="align-self:flex-start;">⚠️ Rebuttal Check: Only use if responding to an earlier clash</div>`
         : !r.allowNewArgs && doorOpened
-        ? `<div class="rule-pill ok" style="margin-bottom:4px;">✓ Door Opened in Cross-Ex — Allowed in Rebuttal</div>`
+        ? `<div class="rule-pill ok" style="align-self:flex-start;">✓ Door Opened in Cross-Ex — Allowed in Rebuttal</div>`
         : "";
 
     if (matches.length === 0) {
       const cardFallbacks = matchCardsFallback(text);
       if (cardFallbacks.length === 0) {
-        area.innerHTML = `<div class="empty-state">No exact playbook match for "${escapeHtml(text)}". Check the 3×5 Card Bank on the right or log it below to track for your partner.</div>`;
+        area.innerHTML = `<div class="empty-state">No direct match for "${escapeHtml(text)}". Check the <strong>3×5 Evidence Cards</strong> tab or save it to your round log.</div>`;
         return;
       }
       area.innerHTML = cardFallbacks
@@ -339,13 +326,11 @@
           (c) => `
         <div class="match-card">
           ${rebuttalNote}
-          <div class="match-head">
-            <span class="match-title">Card ${c.id}: ${escapeHtml(c.title)}</span>
-          </div>
+          <div class="match-title">Card ${c.id}: ${escapeHtml(c.title)}</div>
           <p class="match-body">${escapeHtml(c.usage)}</p>
           <div class="match-actions">
             <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Read Card ${c.id}</button>
-            <button class="primary-btn small" onclick="window._app.pinItem('Card ${c.id}: ${escapeHtml(c.title).replace(/'/g, "\\'")}', '${escapeHtml(c.usage).replace(/'/g, "\\'")}', ['${c.id}'])">+ Pin to Queue</button>
+            <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
           </div>
         </div>`
         )
@@ -361,14 +346,12 @@
         return `
         <div class="match-card">
           ${rebuttalNote}
-          <div class="match-head">
-            <span class="match-title">Counter to: ${escapeHtml(pb.opponentClaim)}</span>
-          </div>
+          <div class="match-title">Counter to: ${escapeHtml(pb.opponentClaim)}</div>
           <p class="match-body">${escapeHtml(pb.counterArgument)}</p>
-          <div class="match-xex"><strong>⚡ Cross-Ex Trap:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
+          <div class="match-xex"><strong>⚡ Ask in Cross-Ex:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
           <div class="match-actions">
             ${cardBtns}
-            <button class="primary-btn small" data-pin-pb="${pb.id}">+ Pin Counter to Top 2</button>
+            <button class="primary-btn small" data-pin-pb="${pb.id}">+ Pin to Top 2</button>
           </div>
         </div>`;
       })
@@ -387,26 +370,23 @@
   function logOpponentClaim() {
     const text = $("opponentInput").value.trim();
     if (!text) return;
-    const claim = {
+    state.loggedClaims.unshift({
       id: "cl_" + Date.now(),
       text,
       time: nowClock(),
       countered: false,
       doorOpened: $("doorOpenedCheck").checked
-    };
-    state.loggedClaims.unshift(claim);
+    });
     renderLoggedClaims();
     saveState(true);
   }
 
   function renderLoggedClaims() {
+    const wrap = $("loggedClaimsWrap");
     $("loggedCount").textContent = state.loggedClaims.length;
-    const list = $("loggedClaimsList");
-    if (state.loggedClaims.length === 0) {
-      list.innerHTML = `<div class="empty-state small">No opponent claims logged yet.</div>`;
-      return;
-    }
-    list.innerHTML = state.loggedClaims
+    wrap.classList.toggle("hidden", state.loggedClaims.length === 0);
+
+    $("loggedClaimsList").innerHTML = state.loggedClaims
       .map(
         (c) => `
       <div class="logged-item ${c.countered ? "countered" : ""}">
@@ -415,7 +395,7 @@
         </div>
         <div class="item-actions">
           <button class="ghost-btn small" onclick="window._app.loadClaimToAnalyzer('${c.id}')">🔍 View Counter</button>
-          <button class="ghost-btn small" onclick="window._app.toggleClaimCountered('${c.id}')">${c.countered ? "↩ Reopen" : "✓ Countered"}</button>
+          <button class="ghost-btn small" onclick="window._app.toggleClaimCountered('${c.id}')">${c.countered ? "↩ Reopen" : "✓ Done"}</button>
           <button class="text-btn" onclick="window._app.deleteClaim('${c.id}')">Remove</button>
         </div>
       </div>`
@@ -423,7 +403,6 @@
       .join("");
   }
 
-  // --- QUEUE (TOP 2 VOTING ISSUES) ---
   function pinItem(title, detail, cards = []) {
     state.queue.push({
       id: "q_" + Date.now() + Math.random().toString(16).slice(2, 6),
@@ -436,10 +415,9 @@
   }
 
   function renderQueue() {
-    $("queueCount").textContent = state.queue.length;
     const list = $("queueList");
     if (state.queue.length === 0) {
-      list.innerHTML = `<div class="empty-state small">No points pinned yet. Click "+ Pin to Queue" on any counter or 3×5 card.</div>`;
+      list.innerHTML = `<div class="empty-state small">Nothing pinned yet. Click <strong>+ Pin</strong> on any counter or 3×5 card.</div>`;
       return;
     }
     list.innerHTML = state.queue
@@ -447,7 +425,7 @@
         (item, idx) => `
       <div class="queue-item">
         <div class="item-top">
-          <strong>#${idx + 1}: ${escapeHtml(item.title)}</strong>
+          <strong>#${idx + 1} · ${escapeHtml(item.title)}</strong>
           <button class="text-btn" onclick="window._app.removeQueue('${item.id}')">✕</button>
         </div>
         <p>${escapeHtml(item.detail)}</p>
@@ -463,11 +441,10 @@
       .join("");
   }
 
-  // --- SILENT PARTNER NOTES ---
   function renderNotes() {
     const feed = $("notesFeed");
     if (state.notes.length === 0) {
-      feed.innerHTML = `<div class="mini-note" style="text-align:center; padding: 18px 8px;">No silent notes yet. Send a quick note to your partner without distracting the judges.</div>`;
+      feed.innerHTML = `<div class="micro-label" style="text-align:center; padding: 24px 8px;">No silent notes yet. Pass notes here so you don't distract class judges.</div>`;
       return;
     }
     feed.innerHTML = state.notes
@@ -482,17 +459,15 @@
     feed.scrollTop = feed.scrollHeight;
   }
 
-  // --- PLAN & CLOSERS ---
   function renderPlanCard() {
     $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
     $("planWho").textContent = DATA.officialPlan.who;
     $("planMoney").textContent = DATA.officialPlan.money;
     $("closerLabel").textContent =
-      state.side === "aff" ? "🏁 Affirmative Final Closing Statement:" : "🏁 Negative Final Closing Statement:";
+      state.side === "aff" ? "🏁 Affirmative Final Closing Statement" : "🏁 Negative Final Closing Statement";
     $("closerText").textContent = DATA.closers[state.side];
   }
 
-  // --- 3x5 EVIDENCE CARDS & CROSS-EX ---
   function renderCards() {
     const q = state.cardSearch.toLowerCase().trim();
     const filtered = DATA.cards.filter((c) => {
@@ -516,15 +491,15 @@
         <article class="ev-card ${used ? "used" : ""}">
           <div class="ev-card-top">
             <span class="card-id-badge ${c.side}">Card ${c.id}</span>
-            <span class="ev-source">${used ? "✓ Used in Round" : c.side === "aff" ? "Affirmative" : "Negative"}</span>
+            <span class="ev-source">${used ? "✓ Used" : c.side === "aff" ? "Affirmative" : "Negative"}</span>
           </div>
           <div class="ev-title">${escapeHtml(c.title)}</div>
           <div class="ev-source">${escapeHtml(c.source)}</div>
           <div class="ev-quote">${escapeHtml(c.quote)}</div>
           <div class="ev-usage">💡 ${escapeHtml(c.usage)}</div>
           <div class="ev-actions">
-            <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus View</button>
-            <button class="ghost-btn small" onclick="window._app.toggleUsedCard('${c.id}')">${used ? "↩ Unmark" : "✓ Mark Used"}</button>
+            <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus</button>
+            <button class="ghost-btn small" onclick="window._app.toggleUsedCard('${c.id}')">${used ? "↩ Unmark" : "✓ Used"}</button>
             <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin</button>
           </div>
         </article>`;
@@ -534,13 +509,12 @@
 
   function renderCrossEx() {
     $("crossExSideLabel").textContent = state.side === "aff" ? "Affirmative" : "Negative";
-    const qs = DATA.crossEx[state.side];
-    $("crossExQuestionsList").innerHTML = qs
+    $("crossExQuestionsList").innerHTML = DATA.crossEx[state.side]
       .map(
         (item, i) => `
       <div class="qa-item">
         <strong>Q${i + 1}:</strong> “${escapeHtml(item.q)}”
-        <div style="margin-top:4px;">
+        <div style="margin-top:6px;">
           <button class="ghost-btn small" onclick="window._app.focusCard('${item.card}')">📄 Card ${item.card}</button>
         </div>
       </div>`
@@ -552,13 +526,12 @@
         (item) => `
       <div class="qa-item">
         <div><strong>If they ask:</strong> “${escapeHtml(item.q)}”</div>
-        <div style="margin-top:4px; color:#6ee7b7;"><strong>Answer:</strong> ${escapeHtml(item.a)}</div>
+        <div style="margin-top:5px; color:#6ee7b7;"><strong>Answer:</strong> ${escapeHtml(item.a)}</div>
       </div>`
       )
       .join("");
   }
 
-  // --- MODALS ---
   function focusCard(cardId) {
     const c = DATA.cards.find((x) => x.id === cardId);
     if (!c) return;
@@ -609,20 +582,27 @@
       .join("");
   }
 
-  // --- PEERJS LIVE PARTNER SYNC ---
+  // --- PARTNER SYNC ---
   function setSyncStatus(mode, text) {
     $("syncDot").className = `status-dot ${mode}`;
-    $("syncLabel").textContent = mode === "online" ? "Partner Sync: Live" : mode === "connecting" ? "Connecting…" : "Partner Sync: Solo";
+    $("syncLabel").textContent = mode === "online" ? "Synced" : mode === "connecting" ? "Connecting…" : "Solo";
     $("syncStatusText").textContent = text;
+  }
+
+  function getDeviceId() {
+    let id = sessionStorage.getItem("com312_dev_id");
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 8);
+      sessionStorage.setItem("com312_dev_id", id);
+    }
+    return id;
   }
 
   function wireConnection(connection) {
     conn = connection;
     conn.on("open", () => {
       setSyncStatus("online", "Connected live with partner!");
-      if (isHost) {
-        saveState(true);
-      }
+      if (isHost) saveState(true);
     });
     conn.on("data", (msg) => {
       if (msg && msg.type === "SYNC_STATE" && msg.payload) {
@@ -631,7 +611,6 @@
         if (Array.isArray(p.loggedClaims)) state.loggedClaims = p.loggedClaims;
         if (Array.isArray(p.queue)) state.queue = p.queue;
         if (Array.isArray(p.notes)) {
-          // Flip incoming notes from partner
           state.notes = p.notes.map((n) => ({
             ...n,
             from: n.senderId === getDeviceId() ? "me" : "partner"
@@ -644,45 +623,31 @@
         saveState(false);
       }
     });
-    conn.on("close", () => {
-      setSyncStatus("offline", "Partner disconnected (saved locally).");
-    });
-  }
-
-  function getDeviceId() {
-    let id = sessionStorage.getItem("com312_dev_id");
-    if (!id) {
-      id = Math.random().toString(36).slice(2, 8);
-      sessionStorage.setItem("com312_dev_id", id);
-    }
-    return id;
+    conn.on("close", () => setSyncStatus("offline", "Partner disconnected (saved locally)."));
   }
 
   function hostRoom() {
     if (typeof window.Peer === "undefined") {
-      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot below.");
+      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot.");
       return;
     }
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const peerId = `COM312-${code}`;
     isHost = true;
     setSyncStatus("connecting", `Creating room ${code}…`);
     if (peer) peer.destroy();
-    peer = new window.Peer(peerId);
+    peer = new window.Peer(`COM312-${code}`);
     peer.on("open", () => {
       $("hostRoomCode").textContent = code;
       $("hostRoomStatus").classList.remove("hidden");
-      setSyncStatus("connecting", `Room ${code} ready. Waiting for partner to join…`);
+      setSyncStatus("connecting", `Room ${code} ready. Waiting for partner…`);
     });
     peer.on("connection", (c) => wireConnection(c));
-    peer.on("error", (err) => {
-      setSyncStatus("offline", `Sync error (${err.type}). Use Snapshot fallback if blocked.`);
-    });
+    peer.on("error", (err) => setSyncStatus("offline", `Sync error (${err.type}).`));
   }
 
   function joinRoom() {
     if (typeof window.Peer === "undefined") {
-      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot below.");
+      setSyncStatus("offline", "PeerJS unavailable offline. Use Copy/Paste Snapshot.");
       return;
     }
     const code = $("joinRoomInput").value.trim().toUpperCase();
@@ -691,16 +656,10 @@
     setSyncStatus("connecting", `Joining room ${code}…`);
     if (peer) peer.destroy();
     peer = new window.Peer();
-    peer.on("open", () => {
-      const c = peer.connect(`COM312-${code}`);
-      wireConnection(c);
-    });
-    peer.on("error", (err) => {
-      setSyncStatus("offline", `Could not join ${code} (${err.type}).`);
-    });
+    peer.on("open", () => wireConnection(peer.connect(`COM312-${code}`)));
+    peer.on("error", (err) => setSyncStatus("offline", `Could not join ${code} (${err.type}).`));
   }
 
-  // --- GLOBAL HOOKS FOR INLINE HANDLERS ---
   window._app = {
     focusCard,
     toggleUsedCard,
@@ -731,7 +690,6 @@
     }
   };
 
-  // --- INIT & EVENT LISTENERS ---
   function init() {
     loadState();
     setSide(state.side);
@@ -745,10 +703,7 @@
     $("btnSideAff").addEventListener("click", () => setSide("aff"));
     $("btnSideNeg").addEventListener("click", () => setSide("neg"));
 
-    $("btnTimerToggle").addEventListener("click", () => {
-      if (state.running) pauseTimer();
-      else startTimer();
-    });
+    $("btnTimerToggle").addEventListener("click", () => (state.running ? pauseTimer() : startTimer()));
     $("btnTimerReset").addEventListener("click", () => {
       pauseTimer();
       state.remainingSec = DATA.rounds[state.roundIndex].duration;
@@ -758,17 +713,23 @@
       state.remainingSec += 30;
       renderTimerUI();
     });
-    $("btnNextRound").addEventListener("click", () => {
-      const next = (state.roundIndex + 1) % DATA.rounds.length;
-      selectRound(next);
-    });
+    $("btnNextRound").addEventListener("click", () => selectRound((state.roundIndex + 1) % DATA.rounds.length));
 
     $("btnSoundToggle").addEventListener("click", () => {
       state.soundOn = !state.soundOn;
-      $("btnSoundToggle").textContent = state.soundOn ? "🔔 Sound On" : "🔕 Muted";
+      $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕";
     });
 
-    // Opponent input & logging
+    // Main Navigation Tabs
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        tab.classList.add("active");
+        $(tab.dataset.view).classList.add("active");
+      });
+    });
+
     $("opponentInput").addEventListener("input", analyzeOpponentInput);
     $("doorOpenedCheck").addEventListener("change", analyzeOpponentInput);
     $("btnLogClaim").addEventListener("click", () => {
@@ -780,20 +741,12 @@
       renderLoggedClaims();
       saveState(true);
     });
-
-    // Queue & Plan
     $("btnClearQueue").addEventListener("click", () => {
       state.queue = [];
       renderQueue();
       saveState(true);
     });
-    $("btnTogglePlan").addEventListener("click", () => {
-      state.planCollapsed = !state.planCollapsed;
-      $("planCardBody").classList.toggle("hidden", state.planCollapsed);
-      $("btnTogglePlan").textContent = state.planCollapsed ? "Expand" : "Collapse";
-    });
 
-    // Silent Notes
     $("noteForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const text = $("noteInput").value.trim();
@@ -810,7 +763,6 @@
       saveState(true);
     });
 
-    // Card filters & subtabs
     $("cardSearch").addEventListener("input", (e) => {
       state.cardSearch = e.target.value;
       renderCards();
@@ -824,33 +776,12 @@
       });
     });
 
-    document.querySelectorAll(".subtab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".subtab-content").forEach((c) => c.classList.remove("active"));
-        btn.classList.add("active");
-        $(`subtab-${btn.dataset.subtab}`).classList.add("active");
-      });
-    });
-
-    // Mobile workspace tabs
-    document.querySelectorAll(".mob-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mob-tab").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active-panel"));
-        btn.classList.add("active");
-        $(btn.dataset.panel).classList.add("active-panel");
-      });
-    });
-
-    // Modals
     $("btnRulesModal").addEventListener("click", () => $("rulesModal").classList.remove("hidden"));
     $("btnSyncModal").addEventListener("click", () => $("syncModal").classList.remove("hidden"));
     document.querySelectorAll("[data-close]").forEach((el) => {
       el.addEventListener("click", () => $(el.dataset.close).classList.add("hidden"));
     });
 
-    // Sync controls
     $("btnHostRoom").addEventListener("click", hostRoom);
     $("btnJoinRoom").addEventListener("click", joinRoom);
     $("btnCopyRoom").addEventListener("click", () => {
@@ -867,7 +798,7 @@
         notes: state.notes
       });
       navigator.clipboard?.writeText(snap);
-      $("syncStatusText").textContent = "Snapshot copied! Paste it into your partner's browser.";
+      $("syncStatusText").textContent = "Snapshot copied!";
     });
 
     $("btnImportState").addEventListener("click", () => {
