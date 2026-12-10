@@ -1,5 +1,5 @@
 // COM312 Argumentation & Debate Portfolio — Artificial Intelligence Regulation
-// Rebuilt around user's Affirmative Plan, Negative Counter-Strategy, and Web-Scraped Evidence Base.
+// Rebuilt around user's Affirmative Plan, Negative 1AC-Adaptive Strategy, and Web-Scraped + Scholarly Evidence Base.
 
 window.DEBATE_DATA = {
   topic: "Artificial Intelligence Regulation",
@@ -72,10 +72,10 @@ window.DEBATE_DATA = {
       ruleAlert: "CRITICAL: If pitching a Counter-Proposal, you MUST say the exact words 'We counter-propose' in the final 2.5 to 3 minutes (after 2:00 elapsed).",
       specialWindow: { start: 120, end: 300, message: "Counter-Proposal Window Active: Say the exact words 'We counter-propose'!" },
       cues: [
-        { start: 0, end: 60, label: "0:00–1:00 | Poke Holes in Their Plan", text: "Attack feasibility immediately: Watermarks are easily stripped by scammers & open source (Card N1). A 30-day government wait hands the lead to China (Card N3)." },
-        { start: 60, end: 150, label: "1:00–2:30 | Contention 1: The $500M Innovation Cliff & Bureaucracy", text: "A $500M revenue cliff punishes growing firms, triggers mergers/accounting games (Card N2), and NIST/FTC rules create a legal Catch-22 (Card N5) while 3-day reporting distracts crisis teams (Card N4)." },
-        { start: 150, end: 210, label: "2:30–3:30 | Contention 2: Existing Law & Global Race", text: "Whistleblowers are already protected by SEC Rule 21F-17 & SOX (Card N6). Don't freeze U.S. releases for 30 days while foreign rivals sprint ahead." },
-        { start: 210, end: 300, label: "3:30–5:00 | Counter-Proposal (Max 2.5–3m)", text: "Say 'We counter-propose': Regulate conduct, not code (Card N7)—increase criminal penalties for AI fraud, deepfake impersonation, and hospital cyberattacks without 30-day pre-release freezes or $500M cliffs." }
+        { start: 0, end: 60, label: "0:00–1:00 | Poke Holes in Their 1AC", text: "Attack feasibility immediately: Watermarks are easily stripped (Card N1). A 30-day wait hands the lead to China (Card N3)." },
+        { start: 60, end: 150, label: "1:00–2:30 | Contention 1: Innovation Cliff & Bureaucracy", text: "A $500M revenue cliff punishes growing firms (Card N2), and NIST/FTC rules create a legal Catch-22 (Card N5) while 3-day reporting distracts crisis teams (Card N4)." },
+        { start: 150, end: 210, label: "2:30–3:30 | Contention 2: Existing Law & Scholarly Flaws", text: "Whistleblowers are already protected by SEC/SOX (Card N6). Pre-market FDA-style gatekeeping fails on continuously updating AI (Card N9)." },
+        { start: 210, end: 300, label: "3:30–5:00 | Counter-Proposal (Max 2.5–3m)", text: "Say 'We counter-propose': Regulate conduct, not code (Card N7) + ex-post strict liability & regulatory sandboxes (Card N11) without 30-day freezes or $500M cliffs." }
       ]
     },
     {
@@ -88,9 +88,7 @@ window.DEBATE_DATA = {
       allowCrossEx: false,
       allowNewArgs: true,
       ruleAlert: "30-Second Partner Huddle: Pick your TOP TWO points for 2nd Constructive. Use silent notes once speeches resume.",
-      cues: [
-        { start: 0, end: 30, label: "0:00–0:30 | Pick Top 2 Points", text: "Align on your 2 strongest responses to what the other side just argued." }
-      ]
+      cues: [{ start: 0, end: 30, label: "0:00–0:30 | Pick Top 2 Points", text: "Align on your 2 strongest responses to what the other side just argued." }]
     },
     {
       id: "2ac",
@@ -117,11 +115,11 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Answer cross-ex, defend your conduct-not-code approach, and poke holes in Affirmative's $500M threshold, 30-day wait, and watermarking mandate.",
+      ruleAlert: "Answer cross-ex, defend your conduct-not-code / ex-post liability approach, and poke holes in Affirmative's 1AC.",
       cues: [
-        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Press why punishing criminals works better than slowing down $500M+ American innovators." },
-        { start: 90, end: 240, label: "1:30–4:00 | Poke Holes in Affirmative Plan", text: "Hit Card N1 (watermarks stripped), Card N2 ($500M cliff), Card N3 (China/open-source lead), Card N6 (SEC/SOX already protect whistleblowers)." },
-        { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "Contrast fast U.S. innovation + targeted criminal enforcement vs. 30-day federal bottlenecks." }
+        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Press why punishing criminals & strict liability works better than 30-day freezes." },
+        { start: 90, end: 240, label: "1:30–4:00 | Poke Holes in Affirmative 1AC", text: "Hit your matched Negative cards against their 1AC contentions." },
+        { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "Contrast fast U.S. innovation + targeted accountability vs. rigid federal bottlenecks." }
       ]
     },
     {
@@ -134,9 +132,7 @@ window.DEBATE_DATA = {
       allowCrossEx: false,
       allowNewArgs: false,
       ruleAlert: "30-Second Partner Huddle: Lock in your TOP TWO VOTING ISSUES for Final Rebuttal. NO new arguments unless they opened the door!",
-      cues: [
-        { start: 0, end: 30, label: "0:00–0:30 | Lock Top 2 Voting Issues", text: "Choose the 2 biggest clashes already debated." }
-      ]
+      cues: [{ start: 0, end: 30, label: "0:00–0:30 | Lock Top 2 Voting Issues", text: "Choose the 2 biggest clashes already debated." }]
     },
     {
       id: "1ar",
@@ -150,7 +146,7 @@ window.DEBATE_DATA = {
       ruleAlert: "FINAL REBUTTAL RULES: No Cross-Ex. Summarize TOP TWO voting issues. NO NEW ARGUMENTS unless opponent's Cross-Ex question 'opened the door.'",
       cues: [
         { start: 0, end: 45, label: "0:00–0:45 | Frame the Choice", text: "Common-sense seatbelts on $500M+ AI giants before disaster vs. hoping voluntary promises stop hospital hacks and deepfake scams." },
-        { start: 45, end: 135, label: "0:45–2:15 | Top Two Clashes", text: "Repeat your 2 strongest clashes + exact web-scraped cards (e.g. A1/A2/A5/A6). Zero new arguments unless door opened." },
+        { start: 45, end: 135, label: "0:45–2:15 | Top Two Clashes", text: "Repeat your 2 strongest clashes + exact cards. Zero new arguments unless door opened." },
         { start: 135, end: 180, label: "2:15–3:00 | Final Closing Statement", text: "Read your Affirmative Closer clearly." }
       ]
     },
@@ -165,15 +161,15 @@ window.DEBATE_DATA = {
       allowNewArgs: false,
       ruleAlert: "FINAL REBUTTAL RULES: No Cross-Ex. Summarize TOP TWO voting issues. NO NEW ARGUMENTS unless opponent's Cross-Ex question 'opened the door.'",
       cues: [
-        { start: 0, end: 45, label: "0:00–0:45 | Frame the Choice", text: "Punishing bad conduct without handicapping U.S. AI vs. 30-day bottlenecks, broken watermarks, and a $500M innovation cliff." },
-        { start: 45, end: 135, label: "0:45–2:15 | Top Two Clashes", text: "Repeat your 2 strongest clashes + exact web-scraped cards (e.g. N1/N2/N3/N6). Zero new arguments unless door opened." },
+        { start: 0, end: 45, label: "0:00–0:45 | Frame the Choice", text: "Punishing bad conduct & ex-post liability without handicapping U.S. AI vs. 30-day bottlenecks, broken watermarks, and speculative red tape." },
+        { start: 45, end: 135, label: "0:45–2:15 | Top Two Clashes", text: "Repeat your 2 strongest clashes from their 1AC + exact Negative cards. Zero new arguments unless door opened." },
         { start: 135, end: 180, label: "2:15–3:00 | Final Closing Statement", text: "Read your Negative Closer clearly." }
       ]
     }
   ],
 
-  // WEB-SCRAPED 3x5 EVIDENCE BANK (AFFIRMATIVE A1-A8, NEGATIVE N1-N7)
   cards: [
+    // AFFIRMATIVE CARDS (A1-A12: Core Plan + Scholarly Frameworks)
     {
       id: "A1",
       side: "aff",
@@ -246,15 +242,51 @@ window.DEBATE_DATA = {
       usage: "Use to prove mandatory watermarking is feasible and already standard among major global powers.",
       tags: ["watermark", "watermarks", "eu", "china", "deepfake", "consumers", "real", "synthetic"]
     },
+    {
+      id: "A9",
+      side: "aff",
+      title: "Scholarly: Market Failure & Information Asymmetry",
+      source: "Florida International Univ. Law / AI Safety Economics Literature",
+      quote: "Scholars show AI markets suffer from 'radical information asymmetries' and a 'speed-over-safety' race: consumers cannot inspect black-box models, and firms underinvest in safety to capture market share—requiring mandatory standards and disclosures.",
+      usage: "Scholarly economic justification for why free markets alone fail to ensure AI safety.",
+      tags: ["market failure", "asymmetry", "economics", "black box", "scholarly", "incentives"]
+    },
+    {
+      id: "A10",
+      side: "aff",
+      title: "Scholarly: Negative Externalities Must Be Internalized",
+      source: "Brookings Institution & Welfare Economics Literature",
+      quote: "AI deployment imposes massive unpriced negative externalities—disinformation, cyber risk, and societal disruption—that private labs treat as external to their balance sheets until regulation forces them to internalize safety costs.",
+      usage: "Scholarly argument for percentage-based fees and mandatory safety clearances.",
+      tags: ["externalities", "brookings", "social cost", "tax", "scholarly", "welfare"]
+    },
+    {
+      id: "A11",
+      side: "aff",
+      title: "Scholarly: Precautionary Principle & 'FDA for Algorithms'",
+      source: "Andrew Tutt (Wake Forest Law Review) & AEI Precautionary Policy Analysis",
+      quote: "Legal scholars compare frontier AI to pharmaceuticals: society requires premarket safety testing (like the FDA) rather than 'buyer beware' when harms are severe and irreversible—the burden of proof belongs on the developer.",
+      usage: "Scholarly legal analogy defending pre-release testing before public deployment.",
+      tags: ["fda", "precautionary", "principle", "premarket", "tutt", "irreversible", "scholarly"]
+    },
+    {
+      id: "A12",
+      side: "aff",
+      title: "Scholarly: Algorithmic Bias & Civil Rights Accountability",
+      source: "Sociotechnical & Critical Legal Studies Literature",
+      quote: "Traditional antidiscrimination law requires proving individual intent, which fails against statistical, opaque machine-learning bias—requiring binding algorithmic impact assessments and pre-deployment audits.",
+      usage: "Scholarly civil-rights justification for mandatory pre-release audits.",
+      tags: ["bias", "discrimination", "civil rights", "audits", "impact assessment", "fairness", "scholarly"]
+    },
 
-    // NEGATIVE / AGAINST CARDS (N1 - N7)
+    // NEGATIVE / AGAINST CARDS (N1-N13: Plan Holes + Scholarly Counters)
     {
       id: "N1",
       side: "neg",
       title: "Watermarks Are Fragile & Easily Stripped by Bad Actors",
       source: "arXiv Technical Research on AI Watermarking & Open-Weight Models",
       quote: "Researchers show AI watermarks are 'symbolic compliance'—easily stripped by basic image cropping, re-encoding, paraphrasing, or forking open-source weights locally. Honest companies comply while scammers bypass them completely.",
-      usage: "Poke holes in Affirmative's watermarking mandate: scammers won't keep watermarks on their deepfakes.",
+      usage: "Poke holes in watermarking mandates: scammers won't keep watermarks on their deepfakes.",
       tags: ["watermark", "watermarks", "stripped", "scammers", "deepfakes", "open source", "bypass"]
     },
     {
@@ -263,8 +295,8 @@ window.DEBATE_DATA = {
       title: "The $500M Threshold Creates an 'Innovation Cliff Effect'",
       source: "Andreessen Horowitz (a16z), Kroll & Kovrr Regulatory Analysis",
       quote: "A rigid $500M annual revenue cutoff creates an 'innovation cliff': firms at $499M pay $0, while crossing $501M triggers 30-day freezes, percentage-based loan repayments, and FTC liability—pushing scaleups to cap growth, sell to Big Tech, or game subsidiaries.",
-      usage: "Poke holes in Affirmative's $500M+ revenue threshold and percentage-based loan repayment.",
-      tags: ["500 million", "500m", "revenue", "threshold", "cliff", "innovation", "startups", "loan", "percentage", "small"]
+      usage: "Poke holes in $500M+ revenue thresholds and startup-exemption cliffs.",
+      tags: ["500 million", "500m", "revenue", "threshold", "cliff", "innovation", "startups", "loan", "percentage", "monopoly"]
     },
     {
       id: "N3",
@@ -272,8 +304,8 @@ window.DEBATE_DATA = {
       title: "30-Day Pre-Release Delays Hand the Lead to China & Open Source",
       source: "Atlantic Council & Just Security",
       quote: "Subjecting major U.S. models to a 30-day government-overseen testing queue slows American releases while foreign rivals and open-source models overseas ship updates weekly with zero 30-day wait—weakening U.S. competitiveness.",
-      usage: "Poke holes in Affirmative's 30-day pre-release testing period.",
-      tags: ["30-day", "delay", "china", "foreign", "open source", "competitiveness", "slow", "testing"]
+      usage: "Poke holes in 30-day pre-release testing periods or deployment pauses.",
+      tags: ["30-day", "delay", "china", "foreign", "open source", "competitiveness", "slow", "testing", "pause"]
     },
     {
       id: "N4",
@@ -281,7 +313,7 @@ window.DEBATE_DATA = {
       title: "Rigid 3-Day (72-Hour) Reporting Burdens Crisis Response",
       source: "American Hospital Association (AHA) Comments on CIRCIA 72-Hour Rules",
       quote: "Hospital associations warned that rigid 72-hour (3-day) federal reporting mandates pull engineers and crisis staff away from active containment and remediation during the most chaotic hours of an attack.",
-      usage: "Poke holes in Affirmative's 3-day incident reporting mandate.",
+      usage: "Poke holes in 3-day incident reporting mandates.",
       tags: ["3-day", "72-hour", "reporting", "incident", "hospital", "crisis", "burden"]
     },
     {
@@ -299,7 +331,7 @@ window.DEBATE_DATA = {
       title: "Whistleblowers Are Already Protected by SEC & SOX",
       source: "Dodd-Frank Act (SEC Rule 21F-17(a)), Sarbanes-Oxley (SOX), & AP News",
       quote: "Federal law already voids restrictive NDAs under SEC Rule 21F-17(a) and Sarbanes-Oxley, and OpenAI already updated its departure/NDA policies under scrutiny—meaning we don't need 30-day release freezes just to protect whistleblowers.",
-      usage: "Poke holes in Affirmative's whistleblower argument (and respond to OpenAI NDA / Suchir Balaji points).",
+      usage: "Poke holes in whistleblower arguments (OpenAI NDAs / Suchir Balaji).",
       tags: ["whistleblower", "nda", "sec", "sox", "openai", "balaji", "suchir", "retaliation", "existing law"]
     },
     {
@@ -307,20 +339,56 @@ window.DEBATE_DATA = {
       side: "neg",
       title: "Regulate Conduct, Not Code",
       source: "Atlantic Council & Y Combinator Open-Source Coalition",
-      quote: "Lawmakers should punish harmful conduct—criminal fraud, deepfake scams, and hospital cyberattacks—under strict criminal law rather than gating model code for 30 days and penalizing $500M+ innovators.",
-      usage: "Use as your core Negative thesis & Counter-Proposal: target scammers' conduct, not model releases.",
+      quote: "Lawmakers should punish harmful conduct—criminal fraud, deepfake scams, and hospital cyberattacks—under strict criminal law rather than gating model code for 30 days and penalizing innovators.",
+      usage: "Core Negative thesis & Counter-Proposal: target scammers' conduct, not model releases.",
       tags: ["conduct", "code", "counter-proposal", "criminals", "scammers", "fraud", "innovation"]
+    },
+    {
+      id: "N8",
+      side: "neg",
+      title: "Scholarly Critique: Precautionary Principle = Type I Innovation Error",
+      source: "Information Technology & Innovation Foundation (ITIF) & RePEc Innovation Economics",
+      quote: "Innovation economists warn that rigid Precautionary Principle regimes commit a fatal Type I error: suppressing socially beneficial general-purpose technologies based on speculative fears while entrenching Big Tech monopolies that can afford compliance.",
+      usage: "Scholarly rebuttal if Affirmative invokes the Precautionary Principle or catastrophic/existential risk.",
+      tags: ["precautionary", "principle", "innovation", "type i", "catastrophic", "existential", "speculative", "scholarly", "monopoly"]
+    },
+    {
+      id: "N9",
+      side: "neg",
+      title: "Scholarly Critique: The 'FDA for AI' Analogy Fails Technically",
+      source: "Federalist Society & Administrative Law / NIH AI Governance Literature",
+      quote: "Legal scholars show the 'FDA for AI' analogy breaks down: drugs are static molecules reviewed in small batches, whereas AI models undergo continuous post-market learning and thousands of weekly updates—making pre-market stamps obsolete overnight.",
+      usage: "Scholarly rebuttal if Affirmative compares AI testing to FDA drug approval, FAA planes, or car crash tests.",
+      tags: ["fda", "analogy", "cars", "planes", "drugs", "static", "continuous", "obsolete", "bottleneck", "scholarly"]
+    },
+    {
+      id: "N10",
+      side: "neg",
+      title: "Scholarly Critique: Algorithmic Audits Devolve Into 'Ethics Washing'",
+      source: "Brookings Institution & Federalist Society Audit Literature",
+      quote: "Scholars expose deep flaws in mandatory algorithmic audits: private auditors face 'grade-shopping' conflicts of interest, lack standardized GAAP-like fairness metrics, and hit IP secrecy walls—turning audits into superficial compliance theater.",
+      usage: "Scholarly rebuttal if Affirmative argues for mandatory algorithmic audits or bias/impact assessments.",
+      tags: ["audit", "audits", "bias", "fairness", "ethics washing", "compliance theater", "impact assessment", "scholarly"]
+    },
+    {
+      id: "N11",
+      side: "neg",
+      title: "Scholarly Alternative: Ex-Post Liability & Regulatory Sandboxes",
+      source: "RePEc Institutional Economics & Adaptive Governance Literature",
+      quote: "Economists advocate ex-post strict liability and time-bound regulatory sandboxes over ex-ante gatekeeping: holding firms liable for verifiable harms forces internalization of externalities without freezing software velocity.",
+      usage: "Scholarly rebuttal to Market Failure / Externalities arguments and strong backing for Negative's Counter-Proposal.",
+      tags: ["liability", "sandbox", "sandboxes", "externalities", "market failure", "ex-post", "counter-proposal", "scholarly"]
     }
   ],
 
   playbooks: [
-    // AFFIRMATIVE PLAYBOOKS (When YOU are FOR)
+    // AFFIRMATIVE PLAYBOOKS
     {
       id: "aff-pb-innovation",
       forSide: "aff",
       opponentClaim: "Regulation stops innovation / hurts small startups",
       keywords: ["innovation", "startup", "startups", "small business", "university", "cliff", "500", "cost", "loan"],
-      counterArgument: "Our plan ONLY applies to U.S. companies making $500 million or more annually—startups, universities, and small businesses are 100% exempt and pay $0. Giant $500M+ firms have massive engineering teams and will keep innovating while repaying the startup loan on a fair percentage scale.",
+      counterArgument: "Our plan ONLY applies to U.S. companies making $500M+ annually—startups, universities, and small businesses are 100% exempt and pay $0. Giant $500M+ firms have massive resources and will keep innovating while repaying the startup loan on a fair percentage scale.",
       recommendedCards: ["A3", "A7"],
       crossExQuestion: "Under our plan, how much does a startup or university making under $500M a year pay in compliance fees? ($0!)"
     },
@@ -338,7 +406,7 @@ window.DEBATE_DATA = {
       forSide: "aff",
       opponentClaim: "30-day pre-release testing slows us down / China will beat us",
       keywords: ["30-day", "30 day", "delay", "slow", "china", "foreign", "race", "test", "testing"],
-      counterArgument: "A 30-day overseen check for cyberattack and bio/chem weapon risks is a basic seatbelt—even federal policy already moved toward a 30-day pre-deployment review (Card A3). You cannot undo a hospital hack (Card A2), and releasing unsafe models doesn't win any race.",
+      counterArgument: "A 30-day overseen check for cyberattack and bio/chem weapon risks is a basic seatbelt—even federal policy moved toward a 30-day pre-deployment review (Card A3). You cannot undo a hospital hack (Card A2).",
       recommendedCards: ["A3", "A2", "A7"],
       crossExQuestion: "Once an AI-accelerated ransomware attack shuts down a hospital, can you undo that harm in 30 days?"
     },
@@ -347,56 +415,92 @@ window.DEBATE_DATA = {
       forSide: "aff",
       opponentClaim: "Whistleblowers are already protected by existing laws / SEC",
       keywords: ["whistleblower", "nda", "sec", "sox", "balaji", "suchir", "openai", "retaliation"],
-      counterArgument: "Existing SEC rules didn't stop OpenAI from forcing staff into restrictive NDAs that required company permission before talking to regulators ('Right to Warn' & July 2024 SEC complaint, Card A5)—and Suchir Balaji's tragic death and wrongful death suit (Card A6) show why FTC-enforced whistleblower protections are vital.",
+      counterArgument: "Existing SEC rules didn't stop OpenAI from forcing staff into restrictive NDAs ('Right to Warn' & July 2024 SEC complaint, Card A5)—and Suchir Balaji's death and wrongful death suit (Card A6) show why FTC-enforced whistleblower protections are vital.",
       recommendedCards: ["A5", "A6"],
       crossExQuestion: "If existing laws were enough, why did OpenAI and DeepMind employees have to publish a 'Right to Warn' letter over restrictive NDAs?"
     },
 
-    // NEGATIVE PLAYBOOKS (When YOU are AGAINST — poking holes in Affirmative's plan)
+    // NEGATIVE PLAYBOOKS (Covering Plan Holes + Every Scholarly Affirmative Framework)
     {
       id: "neg-pb-watermarks",
       forSide: "neg",
-      opponentClaim: "Watermarks will stop deepfakes and help consumers tell what's real",
-      keywords: ["watermark", "watermarks", "guess", "real", "deepfake", "deepfakes", "scammer", "scammers"],
-      counterArgument: "Watermarks give a false sense of security. Technical research proves watermarks are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers will strip the watermark, while only honest companies comply.",
+      opponentClaim: "Watermarks / deepfakes / epistemic trust — consumers shouldn't guess what's real",
+      keywords: ["watermark", "watermarks", "guess", "real", "deepfake", "deepfakes", "scammer", "scammers", "epistemic", "trust", "synthetic"],
+      counterArgument: "Watermarks are 'symbolic compliance'—technical research proves they are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers strip them in seconds while only honest companies comply. Punish fraud conduct directly (Card N7).",
       recommendedCards: ["N1", "N7"],
-      crossExQuestion: "What stops a scammer from taking an open-source model or cropping an image to strip your watermark in 5 seconds?"
+      crossExQuestion: "What stops a scammer from cropping an image or using an open-source model to strip a watermark in 5 seconds?"
     },
     {
       id: "neg-pb-500m",
       forSide: "neg",
-      opponentClaim: "$500M+ threshold + percentage loan protects small businesses and keeps innovation going",
+      opponentClaim: "$500M+ threshold / percentage loan / startup exemption protects innovation",
       keywords: ["500", "million", "threshold", "startup", "exempt", "percentage", "loan", "innovation", "seatbelt"],
-      counterArgument: "A rigid $500M revenue cutoff creates an 'innovation cliff effect' (Card N2)—companies at $499M pay $0, while crossing $501M triggers 30-day freezes, loan repayments, and FTC liability. That encourages accounting games, growth caps, and early buyouts by Big Tech.",
+      counterArgument: "A rigid $500M revenue cutoff creates an 'innovation cliff effect' (Card N2)—firms at $499M pay $0, while crossing $501M triggers 30-day freezes, loan repayments, and FTC liability, incentivizing growth caps, accounting games, and Big Tech buyouts.",
       recommendedCards: ["N2", "N3"],
-      crossExQuestion: "If a growing AI company hits $499 million in revenue, doesn't your cliff penalize them for succeeding?"
+      crossExQuestion: "If a growing AI company hits $499 million in revenue, doesn't a $500M cliff penalize them for succeeding?"
     },
     {
       id: "neg-pb-30day",
       forSide: "neg",
-      opponentClaim: "30-day pre-release safety testing stops hospital hacks and bio/chem weapons",
-      keywords: ["30-day", "30 day", "testing", "hospital", "cyber", "cyberattack", "bio", "biological", "chemical", "undo"],
-      counterArgument: "A 30-day federal waiting period only delays U.S. $500M+ companies while foreign rivals in China and open-source developers overseas ship models weekly with zero delay (Card N3). Plus, NIST's framework was built to be voluntary because static tests can't keep up (Card N5). Punish criminal conduct directly instead (Card N7).",
+      opponentClaim: "30-day pre-release safety testing / bio-chem / cyber / hospital hacks",
+      keywords: ["30-day", "30 day", "testing", "hospital", "cyber", "cyberattack", "bio", "biological", "chemical", "undo", "pre-release", "pause"],
+      counterArgument: "A 30-day federal waiting period only delays U.S. companies while foreign rivals in China and open-source developers ship weekly with zero delay (Card N3). Plus, NIST's framework was built to be voluntary because static tests can't keep up (Card N5).",
       recommendedCards: ["N3", "N5", "N7"],
       crossExQuestion: "While American companies wait 30 days for government sign-off, what stops foreign rivals from releasing models tomorrow?"
     },
     {
       id: "neg-pb-3day",
       forSide: "neg",
-      opponentClaim: "Require reporting serious AI incidents within 3 days",
+      opponentClaim: "3-day (72-hour) federal incident reporting",
       keywords: ["3-day", "3 day", "72", "incident", "report", "reporting"],
-      counterArgument: "As the American Hospital Association warned about 72-hour CIRCIA rules (Card N4), rigid 3-day reporting deadlines pull engineers away from active containment and fixing the vulnerability during the most chaotic hours of a crisis.",
+      counterArgument: "As the American Hospital Association warned about 72-hour CIRCIA rules (Card N4), rigid 3-day reporting deadlines pull engineers away from active containment and remediation during the most chaotic hours of a crisis.",
       recommendedCards: ["N4", "N5"],
       crossExQuestion: "During an active cyberattack, should engineers be fixing the breach or writing federal paperwork on a 72-hour clock?"
     },
     {
       id: "neg-pb-whistleblower",
       forSide: "neg",
-      opponentClaim: "FTC whistleblower protections / OpenAI whistleblower Suchir Balaji",
+      opponentClaim: "Whistleblower protections / OpenAI NDAs / Suchir Balaji",
       keywords: ["whistleblower", "balaji", "suchir", "openai", "retaliation", "nda", "misconduct"],
-      counterArgument: "Whistleblowers are ALREADY protected under federal law (SEC Rule 21F-17 and Sarbanes-Oxley), and OpenAI already revised its NDA policies (Card N6). Using tragedy to justify a 30-day release freeze and a $500M revenue cliff doesn't solve workplace disputes—targeted enforcement of existing whistleblower laws does.",
+      counterArgument: "Whistleblowers are ALREADY protected under SEC Rule 21F-17(a) and Sarbanes-Oxley (SOX), and OpenAI already revised its NDA policies (Card N6). We don't need a 30-day release freeze or a $500M cliff just to enforce existing whistleblower law.",
       recommendedCards: ["N6", "N7"],
       crossExQuestion: "Since SEC Rule 21F-17 already voids restrictive NDAs, why do we need a 30-day model release freeze to protect whistleblowers?"
+    },
+    {
+      id: "neg-pb-precautionary",
+      forSide: "neg",
+      opponentClaim: "Scholarly: Precautionary Principle / catastrophic or existential risk",
+      keywords: ["precautionary", "catastrophic", "existential", "irreversible", "tail risk", "bostrom", "bengio", "better safe"],
+      counterArgument: "Innovation economists show the Precautionary Principle commits a fatal Type I error (Card N8): suppressing life-saving medical, scientific, and economic breakthroughs over speculative fears while entrenching Big Tech monopolies.",
+      recommendedCards: ["N8", "N11"],
+      crossExQuestion: "If we freeze AI breakthroughs under the Precautionary Principle, how do you measure the lives lost to delayed medical and scientific discovery?"
+    },
+    {
+      id: "neg-pb-fda",
+      forSide: "neg",
+      opponentClaim: "Scholarly: 'FDA for AI' analogy / pre-market approval like drugs, planes, or cars",
+      keywords: ["fda", "faa", "car", "cars", "crash test", "drug", "drugs", "medicine", "premarket", "pre-market", "analogy", "tutt"],
+      counterArgument: "Legal scholars show the 'FDA for AI' analogy fails technically (Card N9): drugs are static molecules reviewed in small batches, whereas AI models update continuously and undergo post-market drift—making pre-market stamps obsolete overnight.",
+      recommendedCards: ["N9", "N5"],
+      crossExQuestion: "Drugs stay chemically identical after FDA approval—how does pre-market testing work when AI software updates every week?"
+    },
+    {
+      id: "neg-pb-market",
+      forSide: "neg",
+      opponentClaim: "Scholarly: Market Failure, Information Asymmetry, or Negative Externalities",
+      keywords: ["market failure", "externalities", "externality", "asymmetry", "black box", "internalize", "social cost", "welfare"],
+      counterArgument: "Institutional economists show you internalize externalities better with ex-post strict liability and regulatory sandboxes than with slow ex-ante gatekeeping (Card N11)—holding firms financially liable for verifiable harm without bottlenecking innovation.",
+      recommendedCards: ["N11", "N7"],
+      crossExQuestion: "Why use slow pre-release bottlenecks to fix externalities when strict post-release liability forces companies to pay for actual harm?"
+    },
+    {
+      id: "neg-pb-bias",
+      forSide: "neg",
+      opponentClaim: "Scholarly: Algorithmic Bias, Civil Rights, & Mandatory Audits",
+      keywords: ["bias", "discrimination", "civil rights", "audit", "audits", "impact assessment", "fairness", "racial", "gender"],
+      counterArgument: "Scholarly research shows mandatory algorithmic audits often devolve into 'ethics washing' (Card N10): private auditors face grade-shopping conflicts of interest, lack GAAP-like fairness standards, and hit IP secrecy walls—plus FTC Section 5 creates a legal Catch-22 when steering outputs (Card N5).",
+      recommendedCards: ["N10", "N5"],
+      crossExQuestion: "Without standardized GAAP-like fairness metrics, what stops companies from shopping for an auditor who gives them a passing grade?"
     }
   ],
 
@@ -430,6 +534,6 @@ window.DEBATE_DATA = {
 
   closers: {
     aff: "“You can’t undo a hospital hack, a ruined life, or a silenced whistleblower. Our plan is targeted to $500M+ giants, self-funded by company size, protects startups, and puts common-sense seatbelts on AI before release. Vote Affirmative.”",
-    neg: "“You don’t stop scammers with watermarks they can strip in five seconds, and you don’t win the global AI race by freezing U.S. companies for 30 days at a $500M cliff. Punish criminal conduct directly—vote Negative.”"
+    neg: "“You don’t stop scammers with watermarks they can strip in five seconds, and you don’t win the global AI race by freezing U.S. companies for 30 days. Punish criminal conduct and enforce strict liability—vote Negative.”"
   }
 };

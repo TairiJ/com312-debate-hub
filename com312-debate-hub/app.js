@@ -15,7 +15,8 @@
     usedCards: [],
     loggedClaims: [],
     queue: [],
-    notes: []
+    notes: [],
+    opp1ACText: ""
   };
 
   let timerInterval = null;
@@ -75,7 +76,8 @@
           usedCards: state.usedCards,
           loggedClaims: state.loggedClaims,
           queue: state.queue,
-          notes: state.notes
+          notes: state.notes,
+          opp1ACText: state.opp1ACText
         })
       );
     } catch {
@@ -88,7 +90,8 @@
           usedCards: state.usedCards,
           loggedClaims: state.loggedClaims,
           queue: state.queue,
-          notes: state.notes
+          notes: state.notes,
+          opp1ACText: state.opp1ACText
         }
       });
     }
@@ -108,6 +111,7 @@
       if (Array.isArray(p.loggedClaims)) state.loggedClaims = p.loggedClaims;
       if (Array.isArray(p.queue)) state.queue = p.queue;
       if (Array.isArray(p.notes)) state.notes = p.notes;
+      if (typeof p.opp1ACText === "string") state.opp1ACText = p.opp1ACText;
     } catch {
       // Ignore corrupt storage
     }
@@ -225,6 +229,39 @@
     if (open) renderDrawer();
   }
 
+  // --- NEGATIVE 1AC INTAKE -> RESTRUCTURE ENTIRE DEBATE ---
+  function getNeg1ACAnalysis() {
+    const raw = (state.opp1ACText || "").trim();
+    if (!raw) return null;
+    const playbooks = matchPlaybooksForSide(raw, "neg", 5);
+    const cards = matchKnowledgeBaseCardsForSide(raw, "neg", 6);
+    return { raw, playbooks, cards };
+  }
+
+  function renderScholarly1ACChips() {
+    const chips = [
+      "Precautionary Principle",
+      "FDA for AI Analogy",
+      "Market Failure & Externalities",
+      "Algorithmic Bias & Audits",
+      "Mandatory Watermarks",
+      "30-Day Pre-Release Testing",
+      "$500M Threshold",
+      "Whistleblower Protections"
+    ];
+    const wrap = $("scholarly1ACChips");
+    if (!wrap) return;
+    wrap.innerHTML = chips
+      .map((label) => `<button type="button" class="chip" data-add-1ac="${escapeHtml(label)}">+ ${escapeHtml(label)}</button>`)
+      .join("");
+    wrap.querySelectorAll("[data-add-1ac]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = $("opp1ACInput").value.trim();
+        $("opp1ACInput").value = cur ? `${cur}, ${btn.dataset.add1ac}` : btn.dataset.add1ac;
+      });
+    });
+  }
+
   // --- PAGE 1: 1ST CONSTRUCTIVE ---
   function renderConstructive1() {
     const roundId = state.side === "aff" ? "1ac" : "1nc";
@@ -233,13 +270,64 @@
     $("c1RuleBanner").innerHTML = escapeHtml(r.ruleAlert);
     $("c1RuleBanner").className = `rule-callout ${state.side === "neg" ? "warn" : ""}`;
 
-    // Show Official Plan on 1AC; hide on 1NC (or keep concise)
+    const isNeg = state.side === "neg";
+    $("negIntakeCard").classList.toggle("hidden", !isNeg);
+    if (isNeg) {
+      $("opp1ACInput").value = state.opp1ACText || "";
+      renderScholarly1ACChips();
+    }
+
     $("c1PlanCard").classList.toggle("hidden", state.side !== "aff");
     $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
     $("planWho").textContent = DATA.officialPlan.who;
     $("planMoney").textContent = DATA.officialPlan.money;
 
-    $("c1Blueprint").innerHTML = r.cues
+    const analysis = isNeg ? getNeg1ACAnalysis() : null;
+    $("btnReset1AC").classList.toggle("hidden", !analysis);
+    if (analysis) {
+      $("intakeMatchSummary").textContent = `Matched ${analysis.playbooks.length} counter-playbooks & ${analysis.cards.length} Negative cards across your debate.`;
+    } else if ($("intakeMatchSummary")) {
+      $("intakeMatchSummary").textContent = "";
+    }
+
+    let cues = r.cues;
+    if (analysis && analysis.playbooks.length > 0) {
+      const p1 = analysis.playbooks[0];
+      const p2 = analysis.playbooks[1] || null;
+      const p3 = analysis.playbooks[2] || null;
+      cues = [
+        {
+          start: 0,
+          end: 60,
+          label: `0:00–1:00 | Poke Holes in Their 1AC (${p1.recommendedCards.join(", ")})`,
+          text: `Attack their lead claim ("${p1.opponentClaim}"): ${p1.counterArgument}`
+        },
+        {
+          start: 60,
+          end: 150,
+          label: `1:00–2:30 | Contention 1: Dismantle Their Core Framework`,
+          text: p2
+            ? `Refute "${p2.opponentClaim}" (${p2.recommendedCards.join(", ")}): ${p2.counterArgument}`
+            : `Press innovation & feasibility flaws using Cards ${analysis.cards.slice(0, 2).map((c) => c.id).join(", ")}.`
+        },
+        {
+          start: 150,
+          end: 210,
+          label: `2:30–3:30 | Contention 2: Additional Holes & Innovation Cost`,
+          text: p3
+            ? `Refute "${p3.opponentClaim}" (${p3.recommendedCards.join(", ")}): ${p3.counterArgument}`
+            : `Reinforce global competitiveness (Card N3) and existing legal tools (Card N6 / N11).`
+        },
+        {
+          start: 210,
+          end: 300,
+          label: `3:30–5:00 | Counter-Proposal (Say "We counter-propose")`,
+          text: `Say exact words "We counter-propose": Regulate criminal conduct, not code (Card N7), paired with ex-post strict liability & regulatory sandboxes (Card N11) instead of their 1AC plan.`
+        }
+      ];
+    }
+
+    $("c1Blueprint").innerHTML = cues
       .map(
         (c) => `
       <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
@@ -273,12 +361,12 @@
     analyzeOpponentInput();
   }
 
-  function matchPlaybooks(text) {
+  function matchPlaybooksForSide(text, side, limit = 3) {
     const q = text.toLowerCase().trim();
     if (!q) return [];
     const tokens = q.split(/\W+/).filter((t) => t.length > 2);
     return DATA.playbooks
-      .filter((p) => p.forSide === state.side)
+      .filter((p) => p.forSide === side)
       .map((pb) => {
         let score = 0;
         const claimLower = pb.opponentClaim.toLowerCase();
@@ -293,16 +381,20 @@
       })
       .filter((s) => s.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 2)
+      .slice(0, limit)
       .map((s) => s.pb);
   }
 
-  function matchKnowledgeBaseCards(text) {
+  function matchPlaybooks(text) {
+    return matchPlaybooksForSide(text, state.side, 2);
+  }
+
+  function matchKnowledgeBaseCardsForSide(text, side, limit = 3) {
     const q = text.toLowerCase().trim();
     if (!q) return [];
     const tokens = q.split(/\W+/).filter((t) => t.length > 2);
     return DATA.cards
-      .filter((c) => c.side === state.side)
+      .filter((c) => c.side === side)
       .map((c) => {
         let score = 0;
         const hay = `${c.title} ${c.quote} ${c.usage} ${c.source} ${c.tags.join(" ")}`.toLowerCase();
@@ -316,8 +408,12 @@
       })
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
+      .slice(0, limit)
       .map((x) => x.c);
+  }
+
+  function matchKnowledgeBaseCards(text) {
+    return matchKnowledgeBaseCardsForSide(text, state.side, 3);
   }
 
   function analyzeOpponentInput() {
@@ -417,11 +513,22 @@
     }
 
     $("crossExSideLabel").textContent = state.side === "aff" ? "Affirmative" : "Negative";
-    $("crossExQuestionsList").innerHTML = DATA.crossEx[state.side]
+    const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
+    let qs = DATA.crossEx[state.side];
+    if (analysis && analysis.playbooks.length > 0) {
+      const customQs = analysis.playbooks.map((pb) => ({
+        q: pb.crossExQuestion,
+        card: pb.recommendedCards[0] || "N7",
+        custom: true
+      }));
+      qs = [...customQs, ...qs].slice(0, 5);
+    }
+
+    $("crossExQuestionsList").innerHTML = qs
       .map(
         (item, i) => `
-      <div class="qa-item">
-        <div><strong>Q${i + 1}:</strong> “${escapeHtml(item.q)}”</div>
+      <div class="qa-item" ${item.custom ? 'style="border-color: var(--accent);"' : ""}>
+        <div><strong>${item.custom ? "🎯 1AC Trap " : ""}Q${i + 1}:</strong> “${escapeHtml(item.q)}”</div>
         <div><button class="ghost-btn small" onclick="window._app.focusCard('${item.card}')">📄 Card ${item.card}</button></div>
       </div>`
       )
@@ -501,7 +608,26 @@
     const roundId = state.side === "aff" ? "1ar" : "1nr";
     const r = DATA.rounds.find((x) => x.id === roundId);
     $("rebTitle").textContent = r.name;
-    $("rebBlueprint").innerHTML = r.cues
+
+    const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
+    let cues = r.cues;
+    if (analysis && analysis.playbooks.length > 0) {
+      const topTwo = analysis.playbooks.slice(0, 2);
+      cues = [
+        r.cues[0],
+        {
+          start: 45,
+          end: 135,
+          label: "0:45–2:15 | Top Two Clashes (From Their 1AC)",
+          text: topTwo
+            .map((pb, idx) => `Clash #${idx + 1} (${pb.recommendedCards.join(", ")}): ${pb.counterArgument}`)
+            .join(" • ")
+        },
+        r.cues[2]
+      ];
+    }
+
+    $("rebBlueprint").innerHTML = cues
       .map(
         (c) => `
       <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
@@ -581,9 +707,18 @@
     let html = "";
 
     if (page === "page-c1") {
-      $("drawerTitle").textContent = "1st Constructive Cards";
-      $("drawerSubtitle").textContent = state.side === "aff" ? "Cited in 1AC blueprint" : "Cited in 1NC blueprint";
-      cardIds = state.side === "aff" ? ["A1", "A2", "A3", "A4", "A5", "A6", "A8"] : ["N1", "N2", "N3", "N5", "N6", "N7"];
+      const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
+      $("drawerTitle").textContent = analysis ? "Matched 1NC Cards" : "1st Constructive Cards";
+      $("drawerSubtitle").textContent = analysis
+        ? "Tailored to Affirmative's 1AC"
+        : state.side === "aff"
+        ? "Cited in 1AC blueprint"
+        : "Cited in 1NC blueprint";
+      cardIds = analysis && analysis.cards.length
+        ? analysis.cards.map((c) => c.id)
+        : state.side === "aff"
+        ? ["A1", "A2", "A3", "A4", "A5", "A6", "A8"]
+        : ["N1", "N2", "N3", "N5", "N6", "N7"];
     } else if (page === "page-c2") {
       $("drawerTitle").textContent = "Rebuttal Cards & Saved Claims";
       $("drawerSubtitle").textContent = "Your counter cards + round log";
@@ -722,6 +857,12 @@
             from: n.senderId === getDeviceId() ? "me" : "partner"
           }));
         }
+        if (typeof p.opp1ACText === "string") {
+          state.opp1ACText = p.opp1ACText;
+          renderConstructive1();
+          renderCrossEx();
+          renderRebuttalPage();
+        }
         renderQueue();
         renderNotes();
         renderCards();
@@ -837,6 +978,29 @@
       btn.addEventListener("click", () => setDrawerOpen(!state.drawerOpen));
     });
     $("btnCloseDrawer").addEventListener("click", () => setDrawerOpen(false));
+
+    // Negative 1AC Intake -> Structure Entire Debate
+    $("btnBuildNegPlan").addEventListener("click", () => {
+      state.opp1ACText = $("opp1ACInput").value.trim();
+      renderConstructive1();
+      renderCrossEx();
+      renderRebuttalPage();
+      if (state.opp1ACText) {
+        $("opponentInput").value = state.opp1ACText;
+        analyzeOpponentInput();
+        setDrawerOpen(true);
+      }
+      saveState(true);
+    });
+    $("btnReset1AC").addEventListener("click", () => {
+      state.opp1ACText = "";
+      $("opp1ACInput").value = "";
+      renderConstructive1();
+      renderCrossEx();
+      renderRebuttalPage();
+      if (state.drawerOpen) renderDrawer();
+      saveState(true);
+    });
 
     $("opponentInput").addEventListener("input", analyzeOpponentInput);
     $("btnLogClaim").addEventListener("click", () => {

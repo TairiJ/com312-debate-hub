@@ -636,6 +636,10 @@ textarea:focus, input:focus, select:focus {
   background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%);
 }
 
+.intake-card {
+  border-color: var(--accent);
+}
+
 /* ALL CARDS GRID */
 .cards-toolbar {
   display: flex;
