@@ -210,7 +210,11 @@
       const matchRound = el.dataset.round === roundId;
       const s = Number(el.dataset.start);
       const e = Number(el.dataset.end);
-      el.classList.toggle("live-cue", matchRound && elapsed >= s && elapsed <= e);
+      const isLive = matchRound && elapsed >= s && elapsed <= e;
+      el.classList.toggle("live-cue", isLive);
+      if (isLive && state.running && el.tagName === "DETAILS") {
+        el.open = true;
+      }
     });
   }
 
@@ -792,6 +796,23 @@
 
   function renderDrawer() {
     const body = $("drawerBody");
+    const searchQ = ($("drawerCardSearch")?.value || "").toLowerCase().trim();
+    if (searchQ) {
+      $("drawerTitle").textContent = "Keyword Card Search";
+      $("drawerSubtitle").textContent = `Searching all ${DATA.cards.length} cards`;
+      const tokens = searchQ.split(/\W+/).filter(Boolean);
+      const hits = DATA.cards
+        .filter((c) => {
+          const hay = `${c.id} ${c.title} ${c.source} ${c.quote} ${c.usage} ${c.tags.join(" ")}`.toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        })
+        .sort((a, b) => (a.side === state.side ? -1 : 1) - (b.side === state.side ? -1 : 1));
+      body.innerHTML = hits.length
+        ? hits.map(renderDrawerCardHtml).join("")
+        : `<div class="empty-hint">No cards match "${escapeHtml(searchQ)}".</div>`;
+      return;
+    }
+
     const page = state.activePage;
     let cardIds = [];
     let html = "";
@@ -1083,16 +1104,23 @@
 
     // Opponent Speech Intake -> Structure Debate (Works for BOTH Aff & Neg)
     $("btnBuildDebatePlan").addEventListener("click", () => {
-      state.oppIntakeBySide[state.side] = $("oppIntakeInput").value.trim();
+      const val = $("oppIntakeInput").value.trim();
+      if (!val) {
+        $("oppIntakeInput").focus();
+        $("intakeMatchSummary").textContent = "Type or tap a topic above first.";
+        return;
+      }
+      state.oppIntakeBySide[state.side] = val;
       renderConstructive1();
       renderCrossEx();
       renderRebuttalPage();
-      if (state.oppIntakeBySide[state.side]) {
-        $("opponentInput").value = state.oppIntakeBySide[state.side];
-        analyzeOpponentInput();
-        setDrawerOpen(true);
-      }
+      $("opponentInput").value = val;
+      analyzeOpponentInput();
+      setDrawerOpen(true);
       saveState(true);
+      const btn = $("btnBuildDebatePlan");
+      btn.textContent = "✓ Debate Structured!";
+      setTimeout(() => (btn.textContent = "⚡ Structure Debate Around This"), 1500);
     });
     $("btnResetIntake").addEventListener("click", () => {
       state.oppIntakeBySide[state.side] = "";
@@ -1104,11 +1132,24 @@
       saveState(true);
     });
 
+    $("drawerCardSearch").addEventListener("input", () => {
+      if (!state.drawerOpen) setDrawerOpen(true);
+      else renderDrawer();
+    });
+
     $("opponentInput").addEventListener("input", analyzeOpponentInput);
     $("btnLogClaim").addEventListener("click", () => {
+      const val = $("opponentInput").value.trim();
+      if (!val) {
+        $("opponentInput").focus();
+        return;
+      }
       analyzeOpponentInput();
       logOpponentClaim();
       if (!state.drawerOpen) setDrawerOpen(true);
+      const btn = $("btnLogClaim");
+      btn.textContent = "✓ Saved!";
+      setTimeout(() => (btn.textContent = "Save Claim"), 1200);
     });
     $("btnClearQueue").addEventListener("click", () => {
       state.queue = [];
