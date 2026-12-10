@@ -259,23 +259,58 @@ window.DEBATE_DATA = {
     }
   ],
 
-  // PREPARED EXPANSIONS FOR 2ND SECTION (EXPOUNDING ON 1ST CONSTRUCTIVE — NOT REPEATING)
+  // PREPARED EXPANSIONS FOR 2ND SECTION (COMPREHENSIVE, EXPOUNDING ON 1AC & ATTACKING EVERY NEG COUNTERCLAIM)
   preparedReinforcements: {
     aff: [
       {
-        title: "New Layer 1: Anti-Shell Aggregation Defeats Corporate Splitting",
-        text: "If Negative claims giants will use shell companies or subsidiaries to stay under $500M, cite IRS IRC §1563 & EU group-turnover rules: the law aggregates the ultimate parent + all controlled entities worldwide and pierces passive shells.",
-        cards: ["A18"]
+        title: "1. Defeat 'Shell Companies & <$500M Subsidiaries' (Counters N15)",
+        text: "Build off 1AC's $500M+ rule: Negative claims giants will spin off shell companies or <$500M subsidiaries to dodge the threshold. That is already illegal under U.S. controlled-group tax law (IRS IRC § 1563 & § 448) and EU group-turnover rules—the law aggregates the ultimate parent and all 80%-owned/controlled subsidiaries worldwide and pierces passive shells lacking economic substance.",
+        cards: ["A18", "A13"]
       },
       {
-        title: "New Layer 2: Treasury Firewalls Prevent Regulatory Capture",
-        text: "If Negative asks how NIST/FTC stay independent when funded by AI giants, cite federal user-fee architecture: fees go into U.S. Treasury accounts via statutory formulas, separated from investigators by statutory firewalls & appropriation triggers.",
-        cards: ["A19"]
+        title: "2. Defeat 'Regulatory Capture & Super PACs' (Counters N16, N17)",
+        text: "Negative asks how NIST/FTC can stay independent when AI giants repay the $500M loan or fund Super PACs. Companies never write checks to inspectors: fees go into U.S. Treasury accounts under fixed statutory formulas (0.027%), career scientists are insulated by statutory firewalls, congressional maintenance-of-effort triggers protect baseline funding, and 3-day incident reports + no-cost whistleblowers expose any cover-up.",
+        cards: ["A19", "A4", "A5"]
       },
       {
-        title: "New Layer 3: Scholarly Market Failure & Externalities",
-        text: "Elevate beyond anecdotes: AI has 'radical information asymmetries' and unpriced negative externalities (cyber/disinfo costs) that private labs push onto society until regulation forces internalization.",
-        cards: ["A9", "A10"]
+        title: "3. Defeat '30-Day Testing Hurts Innovation & China 2030' (Counters N3, N12)",
+        text: "Expound on the 30-day shot-clock: if the test isn't finished in 30 days, the model is automatically released—so it never traps innovation. Plus, U.S. labs (OpenAI, Claude, Gemini) hold an ~8-month lead over China, AND China already enforces AI watermarks and agent rules—so passing smart U.S. guardrails does not put America behind.",
+        cards: ["A14", "A20", "A3"]
+      },
+      {
+        title: "4. Defeat 'Innovation Cliff & Financial Burden' (Counters N2, N18)",
+        text: "Reinforce with hard math: just 5 U.S. AI giants pull in $1.87 TRILLION in annual revenue and $404B+ in net profit. Repaying $500M is just 0.027% of revenue (0.07% of Microsoft's profit, 0.08% of Google's profit, and ~$268k for a $1B firm)—while startups and universities pay $0. And if giants try to dump degraded open-source weights to dodge oversight, 3-day incident reporting and platform watermarking still catch downstream harm.",
+        cards: ["A13", "A17"]
+      },
+      {
+        title: "5. Defeat 'NY & California Already Have Rules / State-by-State' (Counters State Patchwork)",
+        text: "Negative says let states handle it because NY and California passed AI laws. Remind judges: Tesla is based in Texas, completely outside NY and California mandates! California gives 15 days to report incidents (way too slow when a hack spreads), NY gives 72 hours, and most states do nothing. Our plan creates 1 clear national rule instead of 50 conflicting or empty ones.",
+        cards: ["A15"]
+      },
+      {
+        title: "6. Defeat 'Watermarks Are Easily Stripped' (Counters N1)",
+        text: "Locks on doors don't stop every burglar, yet we still require them. Nearly 30% of consumer scams originate on social media via deepfake ads—forcing $500M+ platforms and model providers to embed and verify watermarks (as the EU and China already mandate) protects everyday people from having to guess what's real.",
+        cards: ["A8", "A1"]
+      },
+      {
+        title: "7. Defeat '3-Day Reporting Distracts Crisis Teams' (Counters N4)",
+        text: "We already require defense contractors, power grids, hospitals, banks, and pipelines to report serious hacks within 3 days (72 hours) under CIRCIA. Why should a $400B AI company have fewer reporting duties than a local hospital? 15 days is way too late when an autonomous agent breakout like Hugging Face happens in hours.",
+        cards: ["A4", "A17"]
+      },
+      {
+        title: "8. Defeat 'Whistleblowers Already Protected by SEC/SOX' (Counters N6)",
+        text: "Existing SEC rules did not stop OpenAI from forcing employees into gag NDAs ('Right to Warn' & July 2024 SEC complaint), and whistleblower Suchir Balaji's tragic death and wrongful death suit show the stakes. Our plan gives FTC retaliation protection at NO cost, backed by a bipartisan congressional bill and 70%+ of Americans.",
+        cards: ["A5", "A6", "A20"]
+      },
+      {
+        title: "9. Defeat Scholarly Critiques: 'Type I Error, FDA Analogy, Audits & Ex-Post Liability' (Counters N8–N11)",
+        text: "Answer their academic arguments directly: (a) Unlike FDA drug approvals that take years, our 30-day shot-clock auto-releases models at Day 30; (b) Ex-post lawsuits fail when hospital ransomware and bio/chem risks are irreversible ('you can't undo a hospital hack'); and (c) AI suffers from radical information asymmetry and unpriced negative externalities that only ex-ante seatbelts force companies to internalize.",
+        cards: ["A2", "A9", "A10", "A11"]
+      },
+      {
+        title: "10. Defeat 'Agency Catch-22, Copyright & Energy Red Tape' (Counters N5, N13, N14)",
+        text: "Clarify scope: our plan uses existing agencies (NIST + FTC)—no brand-new bureaucracy—and strictly targets TEST · TELL · PROTECT (30-day cyber/bio tests, watermarks, 3-day reports, whistleblowers). It does NOT impose blanket copyright royalties or data-center energy moratoriums, keeping compliance focused and narrow.",
+        cards: ["A7", "A20"]
       }
     ],
     neg: [
@@ -419,20 +454,20 @@ window.DEBATE_DATA = {
     {
       id: "A14",
       side: "aff",
-      title: "China's 2030 Plan & RUI / Global AI Governance Already Include Rules",
+      title: "China Already Has These Rules—So Implementing Them Won't Lose the Race",
       source: "Brookings Institution, China Briefing, CMS Law & AI 2030 Initiative",
-      quote: "Even as Beijing pursues its 2030 Next Generation AI Development Plan and 'AI Plus' industrial push, China already enforces behavioral/agent governance, export controls on model weights, and watermarking—while global initiatives like AI 2030 emphasize safe adoption. The U.S. maintains compute dominance while putting basic seatbelts on $500M+ firms.",
-      usage: "Counter Negative's 'China 2030 / RUI' argument: China itself regulates AI agents and watermarks; U.S. safety checks protect our infrastructure without losing our compute lead.",
-      tags: ["rui", "2030", "2030 plan", "china", "ai plus", "beijing", "global", "competition"]
+      quote: "China already enforces AI agent rules, model restrictions, and mandatory watermarking—so if anything, Beijing is regulating too, which means passing U.S. safety rules won't put America behind. Combined with America's ~8-month lead (OpenAI, Claude, Gemini) and our 30-day shot-clock, we keep our lead while protecting hospitals and consumers.",
+      usage: "Use whenever Negative says China's 2030 plan will beat us or claims China's rules put them behind.",
+      tags: ["rui", "2030", "2030 plan", "china", "ai plus", "beijing", "global", "competition", "race", "behind"]
     },
     {
       id: "A15",
       side: "aff",
-      title: "State Patchwork vs. One Clear Federal Standard",
+      title: "State Patchwork Fails: Tesla Is in Texas, Not NY or California",
       source: "Lawfare & Higher Ground Institute (2025–2026)",
-      quote: "A chaotic patchwork of 50 different state AI laws forces developers and startups to navigate conflicting rules—one clear NIST/FTC federal baseline for $500M+ giants gives everyone certainty while exempting small businesses.",
-      usage: "Use if opponents mention state laws or regulatory chaos.",
-      tags: ["state", "states", "patchwork", "federal", "preemption", "50"]
+      quote: "California gives 15 days to report incidents, New York gives 72 hours, and most states do nothing at all. Leaving AI to state-by-state laws lets major AI companies headquarter in states with zero rules—for example, Tesla (and major AI/tech operations) is based in Texas, completely outside NY and California state mandates. Only 1 clear NIST/FTC federal rule closes state-shopping loopholes while exempting small firms.",
+      usage: "Use whenever opponents say NY/California already have rules or that states should handle AI state-by-state.",
+      tags: ["state", "states", "patchwork", "federal", "preemption", "50", "texas", "tesla", "california", "cali", "ny", "new york"]
     },
     {
       id: "A16",
@@ -677,11 +712,11 @@ window.DEBATE_DATA = {
     {
       id: "aff-pb-rui-2030",
       forSide: "aff",
-      opponentClaim: "RUI / China's 2030 Plan means U.S. regulation will make us lose the AI race",
-      keywords: ["rui", "2030", "china", "ai plus", "beijing", "race", "lose", "action plan"],
-      counterArgument: "Even China's 2030 AI Plan and 'AI Plus' framework already enforce AI agent rules, watermarks, and model export controls (Card A14). Meanwhile, U.S. safety testing only costs $500M+ giants 0.027% of revenue (Card A13)—we don't win a race toward 2030 by letting cyberattacks crash our own hospitals and power grids (Card A2).",
-      recommendedCards: ["A14", "A2", "A13"],
-      crossExQuestion: "If China itself already enforces watermarking and AI agent rules under its 2030 push, why should the U.S. have zero safety seatbelts?"
+      opponentClaim: "China / 2030 Plan will beat us—or China is behind because they regulate",
+      keywords: ["rui", "2030", "china", "ai plus", "beijing", "race", "lose", "action plan", "behind"],
+      counterArgument: "If China already has AI rules and watermarks implemented (Card A14), then implementing smart U.S. rules doesn't put us behind them—both sides have guardrails! Plus, America's OpenAI, Claude, and Gemini already hold an ~8-month lead (Card A20), and our 30-day shot-clock auto-releases models at Day 30 so we never lose the race while protecting our hospitals and grids (Card A2).",
+      recommendedCards: ["A14", "A20", "A2"],
+      crossExQuestion: "If China already enforces AI watermarks and agent rules—and still trails OpenAI, Claude, and Gemini by ~8 months—how does a 30-day U.S. shot-clock lose the race?"
     },
     {
       id: "aff-pb-innovation",
@@ -722,11 +757,11 @@ window.DEBATE_DATA = {
     {
       id: "aff-pb-states",
       forSide: "aff",
-      opponentClaim: "Let states handle AI laws instead of federal rules",
-      keywords: ["state", "states", "patchwork", "50", "local"],
-      counterArgument: "A chaotic patchwork of 50 different state AI laws hurts small businesses—one clear NIST/FTC federal baseline for $500M+ giants is cleaner and exempts small firms (Card A15).",
+      opponentClaim: "NY & California already have AI rules / Let states handle it state-by-state",
+      keywords: ["state", "states", "patchwork", "50", "local", "ny", "new york", "cali", "california", "texas", "tesla"],
+      counterArgument: "State-by-state laws don't cover the country—Tesla is based in Texas, not New York or California, and most states do nothing at all! California gives 15 days to report incidents (way too slow), NY gives 72 hours, and companies can simply operate out of states with zero rules. We need 1 clear national NIST/FTC standard instead of 50 conflicting or missing rulebooks (Card A15).",
       recommendedCards: ["A15"],
-      crossExQuestion: "Would a small startup rather follow zero federal fees or 50 conflicting state AI rulebooks?"
+      crossExQuestion: "Since Tesla is based in Texas—and most states have zero AI reporting laws—how do NY or California rules stop an AI company headquartered in Texas?"
     },
 
     // NEGATIVE PLAYBOOKS (Plan Holes + Scholarly Frameworks + New Topics)

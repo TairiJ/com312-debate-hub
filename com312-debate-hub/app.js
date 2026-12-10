@@ -421,26 +421,54 @@
     renderBlueprintTimeline("c1Blueprint", r.id, cues);
   }
 
+  function renderPreparedList() {
+    const preps = DATA.preparedReinforcements[state.side] || [];
+    const q = ($("prepSearch")?.value || "").toLowerCase().trim();
+    const filtered = q
+      ? preps.filter((item) => `${item.title} ${item.text} ${item.cards.join(" ")}`.toLowerCase().includes(q))
+      : preps;
+
+    const list = $("preparedReinforcementsList");
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-hint">No prepared points match "${escapeHtml(q)}".</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered
+      .map(
+        (item, idx) => `
+      <details class="prep-item" ${idx === 0 || q ? "open" : ""}>
+        <summary class="bubble-summary">
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="summary-chevron">▾</span>
+        </summary>
+        <div class="bubble-body">
+          <div>${escapeHtml(item.text)}</div>
+          <div class="match-actions">
+            ${item.cards
+              .map((cid) => `<button type="button" class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
+              .join("")}
+            <button type="button" class="primary-btn small" data-pin-prep="${escapeHtml(item.title)}">+ Pin to Top 2</button>
+          </div>
+        </div>
+      </details>`
+      )
+      .join("");
+
+    list.querySelectorAll("[data-pin-prep]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = preps.find((p) => p.title === btn.dataset.pinPrep);
+        if (item) pinItem(item.title, item.text, item.cards);
+      });
+    });
+  }
+
   // --- PAGE 2: 2ND CONSTRUCTIVE & COUNTER-PREP ---
   function renderConstructive2() {
     $("c2Title").textContent = state.side === "aff" ? "2nd Affirmative Constructive" : "2nd Negative Constructive";
 
-    // Section A: Prepared Reinforcements (Always visible)
-    const preps = DATA.preparedReinforcements[state.side] || [];
-    $("preparedReinforcementsList").innerHTML = preps
-      .map(
-        (item) => `
-      <div class="prep-item">
-        <strong>${escapeHtml(item.title)}</strong>
-        <div>${escapeHtml(item.text)}</div>
-        <div class="match-actions">
-          ${item.cards
-            .map((cid) => `<button type="button" class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
-            .join("")}
-        </div>
-      </div>`
-      )
-      .join("");
+    // Section A: Prepared Reinforcements (Collapsible & searchable)
+    renderPreparedList();
 
     // Section B: Live Typed Chips (Expanded & working for both sides)
     const playbooks = DATA.playbooks.filter((p) => p.forSide === state.side);
@@ -1113,6 +1141,14 @@
     $("drawerCardSearch").addEventListener("input", () => {
       if (!state.drawerOpen) setDrawerOpen(true);
       else renderDrawer();
+    });
+
+    $("prepSearch").addEventListener("input", renderPreparedList);
+    $("btnToggleAllPrep").addEventListener("click", () => {
+      const items = [...$("preparedReinforcementsList").querySelectorAll("details.prep-item")];
+      const anyClosed = items.some((d) => !d.open);
+      items.forEach((d) => (d.open = anyClosed));
+      $("btnToggleAllPrep").textContent = anyClosed ? "Collapse All" : "Expand All";
     });
 
     $("opponentInput").addEventListener("input", analyzeOpponentInput);

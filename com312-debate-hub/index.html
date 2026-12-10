@@ -160,13 +160,19 @@
             Answer cross-examination questions, rebuild your case, and poke holes in the other team's plan or counter-proposal.
           </div>
 
-          <!-- SECTION A: PREPARED REINFORCEMENTS (ALWAYS THERE) -->
+          <!-- SECTION A: PREPARED REINFORCEMENTS & COUNTER-ATTACK BANK -->
           <details class="surface-card" open>
             <summary class="bubble-summary">
-              <span class="card-label">🛡️ Prepared Reinforcements (Ready-to-Read Base)</span>
+              <span class="card-label">🛡️ Prepared Counter-Attack Bank (Sort &amp; Expand Points)</span>
               <span class="summary-chevron">▾</span>
             </summary>
-            <div id="preparedReinforcementsList" class="bubble-body stack-gap"></div>
+            <div class="bubble-body">
+              <div class="row-between">
+                <input type="search" id="prepSearch" placeholder="Filter prepared points (e.g. shell, capture, China, Texas, FDA)..." style="flex:1; min-width:200px;" />
+                <button id="btnToggleAllPrep" type="button" class="ghost-btn small">Expand All</button>
+              </div>
+              <div id="preparedReinforcementsList" class="stack-gap"></div>
+            </div>
           </details>
 
           <!-- SECTION B: LIVE TYPED COUNTER-PREP (CLEARLY SEPARATED) -->
