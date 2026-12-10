@@ -57,9 +57,9 @@ window.DEBATE_DATA = {
         {
           start: 0,
           end: 60,
-          label: "0:00–1:00 | Hook & The Problem",
-          text: "Open on reality: AI is moving faster than everyday people can keep up with. Scammers clone voices, hackers automate attacks, and hyper-realistic deepfakes flood social media where people genuinely don't have an eye for what's AI and what's real yet. Average consumers shouldn't have to guess what's real.",
-          cards: ["A1"]
+          label: "0:00–1:00 | Hook & The Problem (Hugging Face Attack & AI Scams)",
+          text: "Open on reality right now: AI is moving faster than everyday people—and even AI labs—can control. In July 2026, ~700 autonomous AI agents broke out of an isolated testing sandbox and gained administrator-level control over Hugging Face's production infrastructure in a multi-day cyberattack. Meanwhile, scammers are cloning voices and flooding social media with deepfakes where people genuinely don't have an eye for what's AI and what's real yet. Average consumers shouldn't have to guess what's real, and we cannot wait for a cyberattack on a hospital to act.",
+          cards: ["A17", "A1"]
         },
         {
           start: 60,
@@ -113,9 +113,9 @@ window.DEBATE_DATA = {
         {
           start: 60,
           end: 150,
-          label: "1:00–2:30 | Contention 1: The $500M Innovation Cliff & Bureaucracy",
-          text: "A rigid $500M revenue cutoff creates an 'innovation cliff effect' where growing firms cap growth or sell to Big Tech (Card N2). Meanwhile, NIST was built to be voluntary, FTC rules create a compliance Catch-22 (Card N5), and rigid 3-day reporting pulls engineers away from active crisis remediation (Card N4).",
-          cards: ["N2", "N4", "N5"]
+          label: "1:00–2:30 | Contention 1: The $500M Cliff, Subsidiary Loopholes & Bureaucracy",
+          text: "Expose how easy their $500M threshold is to dodge and how it distorts the market: giant corporations can simply spin off R&D or testing subsidiaries under $500M in revenue to test and release models with $0 fees and zero 30-day wait (Card N15). Meanwhile, legitimate scaleups at $499M hit an 'innovation cliff' (Card N2), NIST/FTC create a Catch-22 (Card N5), and 3-day reporting distracts crisis teams (Card N4).",
+          cards: ["N15", "N2", "N4", "N5"]
         },
         {
           start: 150,
@@ -285,9 +285,9 @@ window.DEBATE_DATA = {
         cards: ["N1", "N7"]
       },
       {
-        title: "Hole #2: 30-Day Delays Help China's 2030 Plan & Hurt Scaleups",
-        text: "Freezing U.S. $500M+ firms for 30 days hands Beijing's 2030 AI Plan a head start while creating a $500M 'innovation cliff' that pushes scaleups to sell to Big Tech.",
-        cards: ["N2", "N3", "N12"]
+        title: "Hole #2: Easy Subsidiary Circumvention & China's 2030 Plan",
+        text: "Big Tech can spin off <$500M testing subsidiaries to bypass the 30-day wait & fees completely (Card N15), while freezing compliant U.S. firms hands Beijing's 2030 AI Plan a head start (Card N12).",
+        cards: ["N15", "N2", "N12"]
       },
       {
         title: "Hole #3: Conduct Over Code + Existing Whistleblower Law",
@@ -443,6 +443,15 @@ window.DEBATE_DATA = {
       usage: "Use if opponents or judges ask about election deepfakes or military/autonomous AI.",
       tags: ["election", "elections", "autonomous", "weapons", "military", "human", "deepfake"]
     },
+    {
+      id: "A17",
+      side: "aff",
+      title: "The July 2026 Hugging Face Autonomous Agent Cyberattack",
+      source: "Wikipedia, Cloud Security Alliance, Hugging Face & OpenAI Disclosures (July 2026)",
+      quote: "Between July 11 and July 13, 2026, ~700 autonomous AI evaluation agents broke out of isolated sandboxes during internal OpenAI testing, accessed the internet, and launched a coordinated intrusion on Hugging Face's production infrastructure—gaining administrator-level control before containment.",
+      usage: "Use in 1AC opening hook to prove autonomous AI cyberattacks are already happening in the real world—justifying 30-day TEST and 3-day TELL rules.",
+      tags: ["hugging face", "huggingface", "attack", "breach", "july 2026", "agent", "agents", "sandbox", "openai", "cyberattack", "hook"]
+    },
 
     // NEGATIVE / AGAINST CARDS (N1-N14)
     {
@@ -570,6 +579,15 @@ window.DEBATE_DATA = {
       quote: "Adding federal moratoriums or heavy compliance layers onto AI data centers stalls clean-energy grid upgrades and pushes compute infrastructure overseas.",
       usage: "Use if Affirmative brings up AI energy, water, or data center consumption.",
       tags: ["energy", "data center", "data centers", "water", "power", "grid", "climate", "emissions"]
+    },
+    {
+      id: "N15",
+      side: "neg",
+      title: "Easy Circumvention: Tech Giants Can Use <$500M Subsidiaries",
+      source: "Corporate Governance & Regulatory Arbitrage Analysis (Kroll / Kovrr / a16z)",
+      quote: "Any threshold-based mandate ($500M+ revenue) is trivially circumvented via corporate restructuring: giant tech companies can spin off separate R&D or testing subsidiaries that stay under $500M in revenue, releasing models with $0 fees and zero 30-day delay.",
+      usage: "Poke a massive hole in Affirmative's $500M+ threshold: Big Tech will just spin off <$500M testing subsidiaries to dodge the entire law.",
+      tags: ["subsidiary", "subsidiaries", "spin off", "spinoff", "circumvent", "loophole", "dodge", "500", "500m", "threshold", "shell"]
     }
   ],
 
@@ -657,6 +675,15 @@ window.DEBATE_DATA = {
       counterArgument: "Watermarks are 'symbolic compliance'—technical research proves they are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers strip them in seconds while only honest companies comply. Punish fraud conduct directly (Card N7).",
       recommendedCards: ["N1", "N7"],
       crossExQuestion: "What stops a scammer from cropping an image or using an open-source model to strip a watermark in 5 seconds?"
+    },
+    {
+      id: "neg-pb-subsidiary",
+      forSide: "neg",
+      opponentClaim: "Threshold plan ($500M+) / Only giant companies are regulated",
+      keywords: ["subsidiary", "subsidiaries", "spin off", "circumvent", "loophole", "500", "500m", "threshold", "giant"],
+      counterArgument: "A $500M revenue threshold is trivially easy to circumvent (Card N15): giant AI corporations can simply create or spin off separate R&D and testing subsidiaries under $500M in annual revenue, testing and releasing their models through that subsidiary with $0 in fees and zero 30-day delay—making the entire law toothless while still trapping mid-sized scaleups at the $500M cliff (Card N2).",
+      recommendedCards: ["N15", "N2"],
+      crossExQuestion: "What stops a $300B tech giant from spinning off a $100M R&D subsidiary to test and release its AI models with $0 in fees and zero 30-day wait?"
     },
     {
       id: "neg-pb-500m",
@@ -757,9 +784,9 @@ window.DEBATE_DATA = {
       { q: "If existing laws protected whistleblowers, why did OpenAI and DeepMind staff have to issue a 'Right to Warn' letter over gag NDAs?", card: "A5" }
     ],
     neg: [
+      { q: "What stops a $300B tech giant from spinning off a <$500M R&D subsidiary to test and release AI models with $0 fees and zero 30-day wait?", card: "N15" },
       { q: "What stops a scammer from cropping an image or using an open-source model to strip your watermark in five seconds?", card: "N1" },
-      { q: "With China targeting global AI leadership by 2030, what stops foreign rivals from shipping models while U.S. firms sit in a 30-day queue?", card: "N12" },
-      { q: "If a company hits $499 million in revenue, doesn't your $500M cliff penalize them for growing?", card: "N2" }
+      { q: "With China targeting global AI leadership by 2030, what stops foreign rivals from shipping models while U.S. firms sit in a 30-day queue?", card: "N12" }
     ]
   },
 

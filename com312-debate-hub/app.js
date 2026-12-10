@@ -258,6 +258,7 @@
             "Mandatory Watermarks",
             "30-Day Pre-Release Testing",
             "$500M Threshold",
+            "Subsidiary Loophole ($500M)",
             "Whistleblower Protections",
             "RUI / China 2030 Plan",
             "Copyright & Training Data",
