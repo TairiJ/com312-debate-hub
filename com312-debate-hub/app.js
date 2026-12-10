@@ -266,6 +266,8 @@
             "3-Day Incident Reporting"
           ]
         : [
+            "Shell companies pretend under $500M",
+            "How ensure safety if AI funds regulators?",
             "Where does $500M come from?",
             "RUI / China 2030 Plan",
             "Stops innovation / hurts startups",
@@ -518,19 +520,18 @@
     const text = $("opponentInput").value.trim();
     const area = $("matchedCountersArea");
     if (!text) {
-      area.innerHTML = `<div class="empty-hint">Type what the opponents are saying to search your web-scraped knowledge base for counter-arguments, quotes, and Cross-Ex traps.</div>`;
+      area.innerHTML = `<div class="empty-hint">Type the full sentence or argument they just said—this matches the meaning of what they argued (use the Side Drawer or All 3×5 Cards for keyword search).</div>`;
       return;
     }
 
     const matches = matchPlaybooks(text);
-    const kbCards = matchKnowledgeBaseCards(text);
 
-    if (matches.length === 0 && kbCards.length === 0) {
-      area.innerHTML = `<div class="empty-hint">No direct match in the knowledge base for "${escapeHtml(text)}". Try keywords like <em>watermarks, 30-day, 500M, whistleblower, hospital, China, 3-day</em>.</div>`;
+    if (matches.length === 0) {
+      area.innerHTML = `<div class="empty-hint">No exact argument match for "${escapeHtml(text)}". Try describing their full argument (e.g., <em>shell companies, regulatory capture, watermarks, 30-day delay, $500M, China 2030</em>), or use the <strong>🔍 Keyword Card Search</strong> in the Side Drawer.</div>`;
       return;
     }
 
-    let html = matches
+    const html = matches
       .map((pb) => {
         const cardBtns = pb.recommendedCards
           .map((cid) => `<button type="button" class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
@@ -550,32 +551,6 @@
         </div>`;
       })
       .join("");
-
-    const alreadyShown = new Set(matches.flatMap((m) => m.recommendedCards));
-    const extraCards = kbCards.filter((c) => !alreadyShown.has(c.id));
-
-    if (extraCards.length > 0) {
-      html += `<div class="card-label" style="margin-top:4px;">🌐 Matching Web-Scraped Evidence (${state.side === "aff" ? "Affirmative" : "Negative / Against"})</div>`;
-      html += extraCards
-        .map(
-          (c) => `
-        <div class="match-card from-typed">
-          <div class="row-between">
-            <span class="card-id-badge ${c.side}">Card ${c.id}</span>
-            <span class="live-badge">FROM WHAT YOU TYPED</span>
-          </div>
-          <div class="match-title" style="color:var(--text);">${escapeHtml(c.title)}</div>
-          <div class="muted-sm">${escapeHtml(c.source)}</div>
-          <p class="match-body">${escapeHtml(c.quote)}</p>
-          <div class="ev-usage">💡 ${escapeHtml(c.usage)}</div>
-          <div class="match-actions">
-            <button type="button" class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus</button>
-            <button type="button" class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
-          </div>
-        </div>`
-        )
-        .join("");
-    }
 
     area.innerHTML = html;
 

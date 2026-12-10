@@ -154,11 +154,11 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Reinforce TEST · TELL · PROTECT, answer cross-ex, and use Live Typed Matches for anything new Negative just brought up.",
+      ruleAlert: "EXPOUND, DON'T REPEAT: Answer Cross-Ex and bring NEW deeper layers—IRC §1563/EU Parent Aggregation (A18), Treasury Fee Firewalls (A19), and Scholarly Market Failure (A9/A10).",
       cues: [
-        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Clarify $500M+ threshold, show the 0.027% revenue math (Card A13), and prove voluntary rules fail (Card A7).", cards: ["A13", "A7"] },
-        { start: 90, end: 240, label: "1:30–4:00 | Attack Negative Claims", text: "Defend watermarks, 30-day cyber/bio testing, and whistleblower protections.", cards: ["A3", "A5", "A8"] },
-        { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "You can't undo hospital hacks or lost whistleblower lives—prevention beats cleanup.", cards: ["A2", "A6"] }
+        { start: 0, end: 90, label: "0:00–1:30 | Deeper Defense: Anti-Shell Aggregation & Capture Firewalls", text: "Don't just repeat 1AC—expound! If they claim companies will use shell companies to dodge $500M, cite IRS IRC §1563 & EU group-turnover aggregation (Card A18). If they claim industry funding causes regulatory capture, cite Treasury pooling, statutory firewalls & appropriation triggers (Card A19).", cards: ["A18", "A19"] },
+        { start: 90, end: 240, label: "1:30–4:00 | Scholarly Framing & Global Precedent", text: "Elevate the debate with scholarly economics: AI has 'radical information asymmetries' (Card A9) and unpriced negative externalities (Card A10) that free markets cannot fix, and China's 2030 plan already includes agent/watermark rules (Card A14).", cards: ["A9", "A10", "A14"] },
+        { start: 240, end: 300, label: "4:00–5:00 | Weigh Impacts", text: "Weigh irreversible harms (hospital hacks, Hugging Face agent breakouts, whistleblowers) against a 0.027% revenue cost.", cards: ["A2", "A13", "A17"] }
       ]
     },
     {
@@ -170,11 +170,11 @@ window.DEBATE_DATA = {
       type: "constructive",
       allowCrossEx: true,
       allowNewArgs: true,
-      ruleAlert: "Reinforce conduct-not-code, press your China 2030 & $500M cliff attacks, and answer new Affirmative points.",
+      ruleAlert: "EXPOUND, DON'T REPEAT: Press NEW deeper holes—Regulatory Capture (N16), Scholarly FDA/Precautionary Flaws (N8/N9), and Ex-Post Liability (N11).",
       cues: [
-        { start: 0, end: 90, label: "0:00–1:30 | Answer Cross-Ex & Rebuild", text: "Press why punishing criminals & strict liability works better than 30-day freezes.", cards: ["N7", "N11"] },
-        { start: 90, end: 240, label: "1:30–4:00 | Poke Holes in Affirmative 1AC", text: "Hit watermarks stripped (N1), $500M cliff (N2), China 2030 race (N3/N12), SEC/SOX (N6).", cards: ["N1", "N2", "N3", "N12"] },
-        { start: 240, end: 300, label: "4:00–5:00 | Crystallize", text: "Contrast fast U.S. innovation + targeted accountability vs. rigid federal bottlenecks.", cards: ["N8", "N9"] }
+        { start: 0, end: 90, label: "0:00–1:30 | Deeper Attack: Regulatory Capture & Shell Arbitrage", text: "Go beyond 1NC: even if they collect fees from AI giants, NRC/FDA user-fee history proves industry-funded agencies risk regulatory capture (Card N16)—while corporate shell splitting still creates enforcement chaos (Card N15).", cards: ["N16", "N15"] },
+        { start: 90, end: 240, label: "1:30–4:00 | Scholarly Dismantling", text: "Attack their underlying theory: the Precautionary Principle commits a Type I innovation error (Card N8), the 'FDA for AI' analogy fails on continuously updating software (Card N9), and audits become 'ethics washing' (Card N10).", cards: ["N8", "N9", "N10"] },
+        { start: 240, end: 300, label: "4:00–5:00 | Crystallize Counter-Proposal", text: "Compare rigid 30-day gatekeeping vs. ex-post strict liability & regulatory sandboxes (Card N11).", cards: ["N11", "N7"] }
       ]
     },
     {
@@ -259,40 +259,40 @@ window.DEBATE_DATA = {
     }
   ],
 
-  // PREPARED REINFORCEMENTS FOR 2ND SECTION (ALWAYS VISIBLE BEFORE TYPING ANYTHING)
+  // PREPARED EXPANSIONS FOR 2ND SECTION (EXPOUNDING ON 1ST CONSTRUCTIVE — NOT REPEATING)
   preparedReinforcements: {
     aff: [
       {
-        title: "Reinforce TEST (30-Day Cyber & Bio/Chem Check)",
-        text: "You cannot undo a hospital hack or a bio/chem weapon leak. A 30-day overseen NIST/FTC test for $500M+ models is a basic seatbelt before release.",
-        cards: ["A2", "A3"]
+        title: "New Layer 1: Anti-Shell Aggregation Defeats Corporate Splitting",
+        text: "If Negative claims giants will use shell companies or subsidiaries to stay under $500M, cite IRS IRC §1563 & EU group-turnover rules: the law aggregates the ultimate parent + all controlled entities worldwide and pierces passive shells.",
+        cards: ["A18"]
       },
       {
-        title: "Reinforce TELL (Watermarks + 3-Day Incident Reporting)",
-        text: "Consumers shouldn't guess what's real when FBI IC3 logged $893M in AI losses, and 72-hour (3-day) reporting already works under federal CIRCIA law.",
-        cards: ["A1", "A4", "A8"]
+        title: "New Layer 2: Treasury Firewalls Prevent Regulatory Capture",
+        text: "If Negative asks how NIST/FTC stay independent when funded by AI giants, cite federal user-fee architecture: fees go into U.S. Treasury accounts via statutory formulas, separated from investigators by statutory firewalls & appropriation triggers.",
+        cards: ["A19"]
       },
       {
-        title: "Reinforce PROTECT (Whistleblowers + $0 for Small Firms)",
-        text: "OpenAI's gag NDAs ('Right to Warn') and Suchir Balaji's case prove whistleblowers need FTC protection—and the $500M loan is just 0.027% of the top 5 giants' revenue.",
-        cards: ["A5", "A6", "A13"]
+        title: "New Layer 3: Scholarly Market Failure & Externalities",
+        text: "Elevate beyond anecdotes: AI has 'radical information asymmetries' and unpriced negative externalities (cyber/disinfo costs) that private labs push onto society until regulation forces internalization.",
+        cards: ["A9", "A10"]
       }
     ],
     neg: [
       {
-        title: "Hole #1: Watermarks Are Stripped in 5 Seconds",
-        text: "Technical research proves AI watermarks are 'symbolic compliance'—cropped or bypassed via open-source models by scammers while only honest firms comply.",
-        cards: ["N1", "N7"]
+        title: "New Layer 1: Regulatory Capture (NRC / FDA / SEC User-Fee Risk)",
+        text: "Expound on funding: when regulated AI giants pay for their own oversight, agencies risk treating Big Tech as 'customers' rather than subjects—just like critics warn of the NRC (90% user-fee funded) and FDA PDUFA timelines.",
+        cards: ["N16"]
       },
       {
-        title: "Hole #2: Easy Subsidiary Circumvention & China's 2030 Plan",
-        text: "Big Tech can spin off <$500M testing subsidiaries to bypass the 30-day wait & fees completely (Card N15), while freezing compliant U.S. firms hands Beijing's 2030 AI Plan a head start (Card N12).",
-        cards: ["N15", "N2", "N12"]
+        title: "New Layer 2: Shell Companies & Subsidiary Arbitrage",
+        text: "Big Tech can spin off <$500M R&D subsidiaries or complex shell structures to dodge the 30-day freeze & fees, while legitimate scaleups hit the $500M innovation cliff.",
+        cards: ["N15", "N2"]
       },
       {
-        title: "Hole #3: Conduct Over Code + Existing Whistleblower Law",
-        text: "SEC Rule 21F-17 & SOX already void restrictive NDAs. Punish criminal conduct and use ex-post strict liability instead of NIST/FTC release bottlenecks.",
-        cards: ["N5", "N6", "N11"]
+        title: "New Layer 3: Scholarly Type I Error & FDA Analogy Failure",
+        text: "Pre-market FDA-style testing fails on continuously updating AI (Card N9), and the Precautionary Principle commits a Type I error (Card N8). Use ex-post strict liability & sandboxes instead (Card N11).",
+        cards: ["N8", "N9", "N11"]
       }
     ]
   },
@@ -452,6 +452,24 @@ window.DEBATE_DATA = {
       usage: "Use in 1AC opening hook to prove autonomous AI cyberattacks are already happening in the real world—justifying 30-day TEST and 3-day TELL rules.",
       tags: ["hugging face", "huggingface", "attack", "breach", "july 2026", "agent", "agents", "sandbox", "openai", "cyberattack", "hook"]
     },
+    {
+      id: "A18",
+      side: "aff",
+      title: "Anti-Shell & Parent-Group Aggregation Defeats Tax/Threshold Splitting",
+      source: "IRS IRC § 1563 & § 448(c)/(d)(2), EU Digital Services Act & Anti-Tax Avoidance Directive (ATAD)",
+      quote: "U.S. controlled-group law (IRC § 1563) and EU group-turnover rules aggregate the ultimate parent company and all 80%-owned or controlled subsidiaries worldwide. Under substance-over-form and constructive ownership rules, passive shell companies without economic substance are pierced and lumped straight back into the parent's $500M+ total.",
+      usage: "Use in 2AC to crush Negative's argument that Big Tech can use shell companies or subsidiaries to pretend they aren't a big company.",
+      tags: ["shell", "shell company", "shell companies", "subsidiary", "subsidiaries", "tax", "avoid", "irc 1563", "aggregation", "parent", "loophole"]
+    },
+    {
+      id: "A19",
+      side: "aff",
+      title: "Treasury Pooling & Statutory Firewalls Prevent Regulatory Capture",
+      source: "Administrative Law Review, FDA PDUFA & Federal Appropriations Trigger Statutes",
+      quote: "Federal user-fee agencies avoid corporate buyouts through three statutory firewalls: (1) fees are paid into U.S. Treasury accounts under fixed statutory formulas—never directly to inspectors; (2) career scientists and enforcement attorneys are legally insulated from fee collection; and (3) congressional 'maintenance-of-effort' triggers shut off fee authority if baseline public funding drops.",
+      usage: "Use in 2AC if Negative asks how NIST/FTC can ensure safety when AI companies fund the startup loan.",
+      tags: ["capture", "regulatory capture", "funding", "treasury", "firewall", "independent", "independence", "fda", "sec", "nrc", "user fee"]
+    },
 
     // NEGATIVE / AGAINST CARDS (N1-N14)
     {
@@ -583,16 +601,43 @@ window.DEBATE_DATA = {
     {
       id: "N15",
       side: "neg",
-      title: "Easy Circumvention: Tech Giants Can Use <$500M Subsidiaries",
+      title: "Easy Circumvention: Tech Giants Can Use <$500M Subsidiaries & Shells",
       source: "Corporate Governance & Regulatory Arbitrage Analysis (Kroll / Kovrr / a16z)",
-      quote: "Any threshold-based mandate ($500M+ revenue) is trivially circumvented via corporate restructuring: giant tech companies can spin off separate R&D or testing subsidiaries that stay under $500M in revenue, releasing models with $0 fees and zero 30-day delay.",
-      usage: "Poke a massive hole in Affirmative's $500M+ threshold: Big Tech will just spin off <$500M testing subsidiaries to dodge the entire law.",
-      tags: ["subsidiary", "subsidiaries", "spin off", "spinoff", "circumvent", "loophole", "dodge", "500", "500m", "threshold", "shell"]
+      quote: "Any threshold-based mandate ($500M+ revenue) invites regulatory arbitrage: giant tech companies can spin off separate R&D or testing subsidiaries and multi-tier entities under $500M in revenue, releasing models with $0 fees and zero 30-day delay.",
+      usage: "Poke a massive hole in Affirmative's $500M+ threshold: Big Tech will use <$500M testing subsidiaries or shell structures to dodge the law.",
+      tags: ["subsidiary", "subsidiaries", "shell", "shell company", "spin off", "spinoff", "circumvent", "loophole", "dodge", "500", "500m", "threshold"]
+    },
+    {
+      id: "N16",
+      side: "neg",
+      title: "Regulatory Capture: Industry-Funded Agencies Treat Giants as Customers",
+      source: "Administrative Law Review & Critiques of NRC (90% Fee-Funded) & FDA PDUFA",
+      quote: "When regulated corporations fund the agency policing them—like the Nuclear Regulatory Commission (90% funded by industry fees) or FDA PDUFA goal letters—critics warn of structural regulatory capture, where agencies treat fee-paying giants as 'customers' and soften enforcement.",
+      usage: "Attack Affirmative's industry-repaid startup loan: how can NIST/FTC ensure safety when AI giants are footing the bill?",
+      tags: ["capture", "regulatory capture", "funding", "fund", "nrc", "fda", "pdufa", "customer", "bias", "conflict", "bribe"]
     }
   ],
 
   playbooks: [
     // AFFIRMATIVE PLAYBOOKS
+    {
+      id: "aff-pb-shell-companies",
+      forSide: "aff",
+      opponentClaim: "Companies will use shell companies or subsidiaries to pretend they aren't big and avoid paying",
+      keywords: ["shell", "shell company", "shell companies", "subsidiary", "subsidiaries", "pretend", "avoid", "tax", "split", "splitting", "dodge"],
+      counterArgument: "U.S. and EU law already solved shell-company splitting decades ago (Card A18): under IRS IRC § 1563 controlled-group aggregation and EU group-turnover doctrines, the law aggregates the ultimate parent and all 80%-owned or controlled subsidiaries worldwide. Passive shell companies without real staff or economic substance are pierced and lumped straight back into the parent's $500M+ revenue.",
+      recommendedCards: ["A18", "A13"],
+      crossExQuestion: "Under IRS Section 1563 controlled-group rules, passive shell companies are aggregated right back into the parent company—how could Amazon or Microsoft pretend to be a startup?"
+    },
+    {
+      id: "aff-pb-regulatory-capture",
+      forSide: "aff",
+      opponentClaim: "How can we ensure safety if AI companies are funding what regulates them (regulatory capture)?",
+      keywords: ["capture", "regulatory capture", "ensure safety", "funding", "fund", "paying", "pay", "bribe", "bought", "conflict", "independent"],
+      counterArgument: "Companies never write checks to NIST or FTC inspectors (Card A19): just like the SEC and FDA, fees are collected under fixed statutory formulas into U.S. Treasury accounts, separated from career scientists and enforcement attorneys by statutory firewalls and congressional 'maintenance-of-effort' triggers. Plus, mandatory 3-day incident reports and protected whistleblowers (Cards A4, A5) keep enforcement transparent.",
+      recommendedCards: ["A19", "A4", "A5"],
+      crossExQuestion: "Since fees go into U.S. Treasury accounts under fixed statutory formulas—never directly to NIST scientists—how does a company 'buy off' an inspector?"
+    },
     {
       id: "aff-pb-500m-funding",
       forSide: "aff",
@@ -675,6 +720,15 @@ window.DEBATE_DATA = {
       counterArgument: "Watermarks are 'symbolic compliance'—technical research proves they are easily stripped by cropping, re-encoding, or using open-source weights (Card N1). Scammers strip them in seconds while only honest companies comply. Punish fraud conduct directly (Card N7).",
       recommendedCards: ["N1", "N7"],
       crossExQuestion: "What stops a scammer from cropping an image or using an open-source model to strip a watermark in 5 seconds?"
+    },
+    {
+      id: "neg-pb-capture",
+      forSide: "neg",
+      opponentClaim: "Startup loan repaid by AI giants / NIST & FTC funded by the industry they regulate",
+      keywords: ["capture", "regulatory capture", "funding", "loan", "repaid", "ensure safety", "pay", "user fee"],
+      counterArgument: "Look at the NRC (90% funded by nuclear fees) and FDA PDUFA agreements (Card N16): when an agency's budget depends on the corporations it polices, structural regulatory capture follows—regulators begin treating $300B AI giants as 'customers' rather than subjects. You can't guarantee safety when the fox is funding the henhouse guard.",
+      recommendedCards: ["N16", "N5"],
+      crossExQuestion: "Look at the NRC and FDA user-fee critiques—how can we trust an agency to shut down a $300B company's launch when that company is paying the agency's bills?"
     },
     {
       id: "neg-pb-subsidiary",
