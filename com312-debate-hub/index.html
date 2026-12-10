@@ -79,7 +79,7 @@
         <div class="menu-divider"></div>
         <div class="menu-group-label">Reference</div>
         <button class="menu-item" data-page="page-cards">
-          <span class="menu-num">23</span>
+          <span class="menu-num">24</span>
           <span class="menu-text">All 3×5 Cards</span>
         </button>
       </aside>
@@ -100,24 +100,24 @@
 
           <div id="c1RuleBanner" class="rule-callout"></div>
 
-          <!-- NEGATIVE ONLY: OPPONENT 1AC INTAKE TO STRUCTURE ENTIRE DEBATE -->
-          <div id="negIntakeCard" class="surface-card intake-card hidden">
+          <!-- OPPONENT SPEECH INTAKE (WORKS FOR BOTH AFF & NEG) -->
+          <div id="oppIntakeCard" class="surface-card intake-card">
             <div class="row-between">
-              <div class="card-label">🎙️ What Did Affirmative Say in Their 1AC?</div>
-              <button id="btnReset1AC" class="text-btn hidden">Reset Custom Plan</button>
+              <div class="card-label" id="intakeTitle">🎙️ What Did Opponents Say? (Structure Your Debate)</div>
+              <button id="btnResetIntake" class="text-btn hidden">Reset Custom Plan</button>
             </div>
-            <p class="muted-sm">
-              Type or paste their 1st Affirmative Speech below—your <strong>1NC Blueprint, Cross-Ex Questions, 2NC Counters, and Final Rebuttal</strong> will automatically restructure around what they said.
+            <p class="muted-sm" id="intakeDesc">
+              Type or paste what the other team argued—your <strong>2nd Constructive, Cross-Ex, and Final Rebuttal</strong> will automatically structure around it.
             </p>
             <textarea
-              id="opp1ACInput"
+              id="oppIntakeInput"
               rows="3"
-              placeholder="e.g., 'They proposed an FDA-style AI agency, mandatory watermarks, 30-day testing, and argued the Precautionary Principle + algorithmic bias audits...'"
+              placeholder="Type what they said..."
             ></textarea>
-            <div class="chip-wrap" id="scholarly1ACChips"></div>
+            <div class="chip-wrap" id="intakeChips"></div>
             <div class="row-between">
               <span id="intakeMatchSummary" class="muted-sm"></span>
-              <button id="btnBuildNegPlan" class="primary-btn small">⚡ Structure Entire Debate Around This</button>
+              <button id="btnBuildDebatePlan" class="primary-btn small">⚡ Structure Debate Around This</button>
             </div>
           </div>
 
@@ -280,7 +280,7 @@
             <div class="filter-pills">
               <button class="filter-pill active" data-filter="mine">My Side</button>
               <button class="filter-pill" data-filter="opp">Opponent's</button>
-              <button class="filter-pill" data-filter="all">All (23)</button>
+              <button class="filter-pill" data-filter="all">All (24)</button>
             </div>
           </div>
 

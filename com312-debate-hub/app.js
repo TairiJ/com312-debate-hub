@@ -16,7 +16,7 @@
     loggedClaims: [],
     queue: [],
     notes: [],
-    opp1ACText: ""
+    oppIntakeBySide: { aff: "", neg: "" }
   };
 
   let timerInterval = null;
@@ -77,7 +77,7 @@
           loggedClaims: state.loggedClaims,
           queue: state.queue,
           notes: state.notes,
-          opp1ACText: state.opp1ACText
+          oppIntakeBySide: state.oppIntakeBySide
         })
       );
     } catch {
@@ -91,7 +91,7 @@
           loggedClaims: state.loggedClaims,
           queue: state.queue,
           notes: state.notes,
-          opp1ACText: state.opp1ACText
+          oppIntakeBySide: state.oppIntakeBySide
         }
       });
     }
@@ -111,7 +111,12 @@
       if (Array.isArray(p.loggedClaims)) state.loggedClaims = p.loggedClaims;
       if (Array.isArray(p.queue)) state.queue = p.queue;
       if (Array.isArray(p.notes)) state.notes = p.notes;
-      if (typeof p.opp1ACText === "string") state.opp1ACText = p.opp1ACText;
+      if (p.oppIntakeBySide && typeof p.oppIntakeBySide === "object") {
+        state.oppIntakeBySide = {
+          aff: String(p.oppIntakeBySide.aff || ""),
+          neg: String(p.oppIntakeBySide.neg || "")
+        };
+      }
     } catch {
       // Ignore corrupt storage
     }
@@ -229,37 +234,91 @@
     if (open) renderDrawer();
   }
 
-  // --- NEGATIVE 1AC INTAKE -> RESTRUCTURE ENTIRE DEBATE ---
-  function getNeg1ACAnalysis() {
-    const raw = (state.opp1ACText || "").trim();
+  // --- OPPONENT SPEECH INTAKE (WORKS FOR BOTH AFF & NEG) ---
+  function getIntakeAnalysis() {
+    const raw = ((state.oppIntakeBySide && state.oppIntakeBySide[state.side]) || "").trim();
     if (!raw) return null;
-    const playbooks = matchPlaybooksForSide(raw, "neg", 5);
-    const cards = matchKnowledgeBaseCardsForSide(raw, "neg", 6);
+    const playbooks = matchPlaybooksForSide(raw, state.side, 5);
+    const cards = matchKnowledgeBaseCardsForSide(raw, state.side, 6);
     return { raw, playbooks, cards };
   }
 
-  function renderScholarly1ACChips() {
-    const chips = [
-      "Precautionary Principle",
-      "FDA for AI Analogy",
-      "Market Failure & Externalities",
-      "Algorithmic Bias & Audits",
-      "Mandatory Watermarks",
-      "30-Day Pre-Release Testing",
-      "$500M Threshold",
-      "Whistleblower Protections"
-    ];
-    const wrap = $("scholarly1ACChips");
+  function renderIntakeChips() {
+    const chips =
+      state.side === "neg"
+        ? [
+            "Precautionary Principle",
+            "FDA for AI Analogy",
+            "Market Failure & Externalities",
+            "Algorithmic Bias & Audits",
+            "Mandatory Watermarks",
+            "30-Day Pre-Release Testing",
+            "$500M Threshold",
+            "Whistleblower Protections"
+          ]
+        : [
+            "Where does $500M come from?",
+            "Stops innovation / hurts startups",
+            "Watermarks can be stripped",
+            "30-day delay / China will beat us",
+            "Whistleblowers already protected",
+            "Voluntary industry rules are enough"
+          ];
+
+    const wrap = $("intakeChips");
     if (!wrap) return;
     wrap.innerHTML = chips
-      .map((label) => `<button type="button" class="chip" data-add-1ac="${escapeHtml(label)}">+ ${escapeHtml(label)}</button>`)
+      .map((label) => `<button type="button" class="chip" data-add-intake="${escapeHtml(label)}">+ ${escapeHtml(label)}</button>`)
       .join("");
-    wrap.querySelectorAll("[data-add-1ac]").forEach((btn) => {
+    wrap.querySelectorAll("[data-add-intake]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cur = $("opp1ACInput").value.trim();
-        $("opp1ACInput").value = cur ? `${cur}, ${btn.dataset.add1ac}` : btn.dataset.add1ac;
+        const cur = $("oppIntakeInput").value.trim();
+        $("oppIntakeInput").value = cur ? `${cur}, ${btn.dataset.addIntake}` : btn.dataset.addIntake;
       });
     });
+  }
+
+  function renderBlueprintTimeline(containerId, roundId, cues) {
+    $(containerId).innerHTML = cues
+      .map((c) => {
+        const cardObjs = (c.cards || [])
+          .map((cid) => DATA.cards.find((x) => x.id === cid))
+          .filter(Boolean);
+
+        const cardsHtml =
+          cardObjs.length > 0
+            ? `<div class="cue-cards-sub">
+                <div class="cue-cards-label">Referenced Evidence Cards (${cardObjs.length})</div>
+                ${cardObjs
+                  .map(
+                    (card) => `
+                  <div class="cue-card-mini">
+                    <div class="cue-card-mini-head">
+                      <div>
+                        <span class="card-id-badge ${card.side}">Card ${card.id}</span>
+                        <strong style="margin-left:6px;">${escapeHtml(card.title)}</strong>
+                      </div>
+                      <div class="match-actions">
+                        <button class="ghost-btn small" onclick="window._app.focusCard('${card.id}')">👁️ Focus</button>
+                        <button class="primary-btn small" onclick="window._app.pinCard('${card.id}')">+ Pin</button>
+                      </div>
+                    </div>
+                    <div class="cue-card-mini-source">Source: ${escapeHtml(card.source)}</div>
+                    <div class="cue-card-mini-quote">${escapeHtml(card.quote)}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>`
+            : "";
+
+        return `
+        <div class="timeline-item" data-round="${roundId}" data-start="${c.start}" data-end="${c.end}">
+          <div class="timeline-time">${escapeHtml(c.label)}</div>
+          <div class="timeline-text">${escapeHtml(c.text)}</div>
+          ${cardsHtml}
+        </div>`;
+      })
+      .join("");
   }
 
   // --- PAGE 1: 1ST CONSTRUCTIVE ---
@@ -271,27 +330,34 @@
     $("c1RuleBanner").className = `rule-callout ${state.side === "neg" ? "warn" : ""}`;
 
     const isNeg = state.side === "neg";
-    $("negIntakeCard").classList.toggle("hidden", !isNeg);
-    if (isNeg) {
-      $("opp1ACInput").value = state.opp1ACText || "";
-      renderScholarly1ACChips();
-    }
+    $("intakeTitle").textContent = isNeg
+      ? "🎙️ What Did Affirmative Say in Their 1AC?"
+      : "🎙️ What Did Negative Say? (Structure 2AC, Cross-Ex & Rebuttal)";
+    $("intakeDesc").innerHTML = isNeg
+      ? `Type or paste their 1st Affirmative Speech—your <strong>1NC Blueprint, Cross-Ex Questions, 2NC Counters, and Final Rebuttal</strong> will automatically restructure around it.`
+      : `Type or paste what the Negative team attacked or counter-proposed—your <strong>2AC Counters, Cross-Ex Questions, and Final Rebuttal</strong> will automatically structure around it.`;
+    $("oppIntakeInput").placeholder = isNeg
+      ? "e.g., 'They proposed an FDA-style AI agency, mandatory watermarks, 30-day testing, and argued the Precautionary Principle...'"
+      : "e.g., 'They asked where the $500M comes from, said regulation kills innovation, and said watermarks can be stripped...'";
+
+    $("oppIntakeInput").value = (state.oppIntakeBySide && state.oppIntakeBySide[state.side]) || "";
+    renderIntakeChips();
 
     $("c1PlanCard").classList.toggle("hidden", state.side !== "aff");
     $("officialPlanQuote").textContent = `“${DATA.officialPlan.statement}”`;
     $("planWho").textContent = DATA.officialPlan.who;
     $("planMoney").textContent = DATA.officialPlan.money;
 
-    const analysis = isNeg ? getNeg1ACAnalysis() : null;
-    $("btnReset1AC").classList.toggle("hidden", !analysis);
+    const analysis = getIntakeAnalysis();
+    $("btnResetIntake").classList.toggle("hidden", !analysis);
     if (analysis) {
-      $("intakeMatchSummary").textContent = `Matched ${analysis.playbooks.length} counter-playbooks & ${analysis.cards.length} Negative cards across your debate.`;
-    } else if ($("intakeMatchSummary")) {
+      $("intakeMatchSummary").textContent = `Matched ${analysis.playbooks.length} playbooks & ${analysis.cards.length} cards across your debate.`;
+    } else {
       $("intakeMatchSummary").textContent = "";
     }
 
     let cues = r.cues;
-    if (analysis && analysis.playbooks.length > 0) {
+    if (isNeg && analysis && analysis.playbooks.length > 0) {
       const p1 = analysis.playbooks[0];
       const p2 = analysis.playbooks[1] || null;
       const p3 = analysis.playbooks[2] || null;
@@ -299,43 +365,39 @@
         {
           start: 0,
           end: 60,
-          label: `0:00–1:00 | Poke Holes in Their 1AC (${p1.recommendedCards.join(", ")})`,
-          text: `Attack their lead claim ("${p1.opponentClaim}"): ${p1.counterArgument}`
+          label: `0:00–1:00 | Poke Holes in Their 1AC`,
+          text: `Attack their lead claim ("${p1.opponentClaim}"): ${p1.counterArgument}`,
+          cards: p1.recommendedCards
         },
         {
           start: 60,
           end: 150,
           label: `1:00–2:30 | Contention 1: Dismantle Their Core Framework`,
           text: p2
-            ? `Refute "${p2.opponentClaim}" (${p2.recommendedCards.join(", ")}): ${p2.counterArgument}`
-            : `Press innovation & feasibility flaws using Cards ${analysis.cards.slice(0, 2).map((c) => c.id).join(", ")}.`
+            ? `Refute "${p2.opponentClaim}": ${p2.counterArgument}`
+            : `Press innovation & feasibility flaws in their plan.`,
+          cards: p2 ? p2.recommendedCards : analysis.cards.slice(0, 2).map((c) => c.id)
         },
         {
           start: 150,
           end: 210,
           label: `2:30–3:30 | Contention 2: Additional Holes & Innovation Cost`,
           text: p3
-            ? `Refute "${p3.opponentClaim}" (${p3.recommendedCards.join(", ")}): ${p3.counterArgument}`
-            : `Reinforce global competitiveness (Card N3) and existing legal tools (Card N6 / N11).`
+            ? `Refute "${p3.opponentClaim}": ${p3.counterArgument}`
+            : `Reinforce global competitiveness (Card N3) and existing legal tools (Card N6 / N11).`,
+          cards: p3 ? p3.recommendedCards : ["N3", "N6"]
         },
         {
           start: 210,
           end: 300,
           label: `3:30–5:00 | Counter-Proposal (Say "We counter-propose")`,
-          text: `Say exact words "We counter-propose": Regulate criminal conduct, not code (Card N7), paired with ex-post strict liability & regulatory sandboxes (Card N11) instead of their 1AC plan.`
+          text: `Say exact words "We counter-propose": Regulate criminal conduct, not code (Card N7), paired with ex-post strict liability & regulatory sandboxes (Card N11) instead of their 1AC plan.`,
+          cards: ["N7", "N11"]
         }
       ];
     }
 
-    $("c1Blueprint").innerHTML = cues
-      .map(
-        (c) => `
-      <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
-        <div class="timeline-time">${escapeHtml(c.label)}</div>
-        <div class="timeline-text">${escapeHtml(c.text)}</div>
-      </div>`
-      )
-      .join("");
+    renderBlueprintTimeline("c1Blueprint", r.id, cues);
   }
 
   // --- PAGE 2: 2ND CONSTRUCTIVE & COUNTER-PREP ---
@@ -513,12 +575,12 @@
     }
 
     $("crossExSideLabel").textContent = state.side === "aff" ? "Affirmative" : "Negative";
-    const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
+    const analysis = getIntakeAnalysis();
     let qs = DATA.crossEx[state.side];
     if (analysis && analysis.playbooks.length > 0) {
       const customQs = analysis.playbooks.map((pb) => ({
         q: pb.crossExQuestion,
-        card: pb.recommendedCards[0] || "N7",
+        card: pb.recommendedCards[0] || (state.side === "aff" ? "A13" : "N7"),
         custom: true
       }));
       qs = [...customQs, ...qs].slice(0, 5);
@@ -528,7 +590,7 @@
       .map(
         (item, i) => `
       <div class="qa-item" ${item.custom ? 'style="border-color: var(--accent);"' : ""}>
-        <div><strong>${item.custom ? "🎯 1AC Trap " : ""}Q${i + 1}:</strong> “${escapeHtml(item.q)}”</div>
+        <div><strong>${item.custom ? "🎯 Targeted Trap " : ""}Q${i + 1}:</strong> “${escapeHtml(item.q)}”</div>
         <div><button class="ghost-btn small" onclick="window._app.focusCard('${item.card}')">📄 Card ${item.card}</button></div>
       </div>`
       )
@@ -609,33 +671,27 @@
     const r = DATA.rounds.find((x) => x.id === roundId);
     $("rebTitle").textContent = r.name;
 
-    const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
+    const analysis = getIntakeAnalysis();
     let cues = r.cues;
     if (analysis && analysis.playbooks.length > 0) {
       const topTwo = analysis.playbooks.slice(0, 2);
+      const topCardIds = [...new Set(topTwo.flatMap((pb) => pb.recommendedCards))];
       cues = [
         r.cues[0],
         {
           start: 45,
           end: 135,
-          label: "0:45–2:15 | Top Two Clashes (From Their 1AC)",
+          label: "0:45–2:15 | Top Two Clashes (Tailored to Their Speech)",
           text: topTwo
-            .map((pb, idx) => `Clash #${idx + 1} (${pb.recommendedCards.join(", ")}): ${pb.counterArgument}`)
-            .join(" • ")
+            .map((pb, idx) => `Clash #${idx + 1} (${pb.opponentClaim}): ${pb.counterArgument}`)
+            .join("  •  "),
+          cards: topCardIds
         },
         r.cues[2]
       ];
     }
 
-    $("rebBlueprint").innerHTML = cues
-      .map(
-        (c) => `
-      <div class="timeline-item" data-round="${r.id}" data-start="${c.start}" data-end="${c.end}">
-        <div class="timeline-time">${escapeHtml(c.label)}</div>
-        <div class="timeline-text">${escapeHtml(c.text)}</div>
-      </div>`
-      )
-      .join("");
+    renderBlueprintTimeline("rebBlueprint", r.id, cues);
 
     $("closerLabel").textContent =
       state.side === "aff" ? "Affirmative Final Closing Statement" : "Negative Final Closing Statement";
@@ -707,17 +763,17 @@
     let html = "";
 
     if (page === "page-c1") {
-      const analysis = state.side === "neg" ? getNeg1ACAnalysis() : null;
-      $("drawerTitle").textContent = analysis ? "Matched 1NC Cards" : "1st Constructive Cards";
+      const analysis = getIntakeAnalysis();
+      $("drawerTitle").textContent = analysis ? "Matched Strategy Cards" : "1st Constructive Cards";
       $("drawerSubtitle").textContent = analysis
-        ? "Tailored to Affirmative's 1AC"
+        ? "Tailored to opponent's speech"
         : state.side === "aff"
         ? "Cited in 1AC blueprint"
         : "Cited in 1NC blueprint";
       cardIds = analysis && analysis.cards.length
         ? analysis.cards.map((c) => c.id)
         : state.side === "aff"
-        ? ["A1", "A2", "A3", "A4", "A5", "A6", "A8"]
+        ? ["A1", "A2", "A3", "A4", "A5", "A6", "A8", "A13"]
         : ["N1", "N2", "N3", "N5", "N6", "N7"];
     } else if (page === "page-c2") {
       $("drawerTitle").textContent = "Rebuttal Cards & Saved Claims";
@@ -857,8 +913,11 @@
             from: n.senderId === getDeviceId() ? "me" : "partner"
           }));
         }
-        if (typeof p.opp1ACText === "string") {
-          state.opp1ACText = p.opp1ACText;
+        if (p.oppIntakeBySide && typeof p.oppIntakeBySide === "object") {
+          state.oppIntakeBySide = {
+            aff: String(p.oppIntakeBySide.aff || ""),
+            neg: String(p.oppIntakeBySide.neg || "")
+          };
           renderConstructive1();
           renderCrossEx();
           renderRebuttalPage();
@@ -979,22 +1038,22 @@
     });
     $("btnCloseDrawer").addEventListener("click", () => setDrawerOpen(false));
 
-    // Negative 1AC Intake -> Structure Entire Debate
-    $("btnBuildNegPlan").addEventListener("click", () => {
-      state.opp1ACText = $("opp1ACInput").value.trim();
+    // Opponent Speech Intake -> Structure Debate (Works for BOTH Aff & Neg)
+    $("btnBuildDebatePlan").addEventListener("click", () => {
+      state.oppIntakeBySide[state.side] = $("oppIntakeInput").value.trim();
       renderConstructive1();
       renderCrossEx();
       renderRebuttalPage();
-      if (state.opp1ACText) {
-        $("opponentInput").value = state.opp1ACText;
+      if (state.oppIntakeBySide[state.side]) {
+        $("opponentInput").value = state.oppIntakeBySide[state.side];
         analyzeOpponentInput();
         setDrawerOpen(true);
       }
       saveState(true);
     });
-    $("btnReset1AC").addEventListener("click", () => {
-      state.opp1ACText = "";
-      $("opp1ACInput").value = "";
+    $("btnResetIntake").addEventListener("click", () => {
+      state.oppIntakeBySide[state.side] = "";
+      $("oppIntakeInput").value = "";
       renderConstructive1();
       renderCrossEx();
       renderRebuttalPage();
