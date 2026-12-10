@@ -297,28 +297,53 @@
       .map((s) => s.pb);
   }
 
+  function matchKnowledgeBaseCards(text) {
+    const q = text.toLowerCase().trim();
+    if (!q) return [];
+    const tokens = q.split(/\W+/).filter((t) => t.length > 2);
+    return DATA.cards
+      .filter((c) => c.side === state.side)
+      .map((c) => {
+        let score = 0;
+        const hay = `${c.title} ${c.quote} ${c.usage} ${c.source} ${c.tags.join(" ")}`.toLowerCase();
+        c.tags.forEach((tag) => {
+          if (q.includes(tag.toLowerCase())) score += 4;
+        });
+        tokens.forEach((tok) => {
+          if (hay.includes(tok)) score += 1;
+        });
+        return { c, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((x) => x.c);
+  }
+
   function analyzeOpponentInput() {
     const text = $("opponentInput").value.trim();
     const area = $("matchedCountersArea");
     if (!text) {
-      area.innerHTML = `<div class="empty-hint">Type or click a common opponent claim above to see your exact counter-argument and Cross-Ex trap.</div>`;
+      area.innerHTML = `<div class="empty-hint">Type what the opponents are saying to search your web-scraped knowledge base for counter-arguments, quotes, and Cross-Ex traps.</div>`;
       return;
     }
 
     const matches = matchPlaybooks(text);
-    if (matches.length === 0) {
-      area.innerHTML = `<div class="empty-hint">No direct playbook match for "${escapeHtml(text)}". Expand <strong>Relevant Cards</strong> on the right or check <strong>All 3×5 Cards</strong>.</div>`;
+    const kbCards = matchKnowledgeBaseCards(text);
+
+    if (matches.length === 0 && kbCards.length === 0) {
+      area.innerHTML = `<div class="empty-hint">No direct match in the knowledge base for "${escapeHtml(text)}". Try keywords like <em>watermarks, 30-day, 500M, whistleblower, hospital, China, 3-day</em>.</div>`;
       return;
     }
 
-    area.innerHTML = matches
+    let html = matches
       .map((pb) => {
         const cardBtns = pb.recommendedCards
           .map((cid) => `<button class="ghost-btn small" onclick="window._app.focusCard('${cid}')">📄 Card ${cid}</button>`)
           .join("");
         return `
         <div class="match-card">
-          <div class="match-title">Counter to: ${escapeHtml(pb.opponentClaim)}</div>
+          <div class="match-title">🎯 ${state.side === "neg" ? "Poke Hole in" : "Counter to"}: ${escapeHtml(pb.opponentClaim)}</div>
           <p class="match-body">${escapeHtml(pb.counterArgument)}</p>
           <div class="match-xex"><strong>⚡ Cross-Ex Trap:</strong> "${escapeHtml(pb.crossExQuestion)}"</div>
           <div class="match-actions">
@@ -328,6 +353,34 @@
         </div>`;
       })
       .join("");
+
+    // Also surface direct web-scraped evidence cards not already highlighted in top playbook
+    const alreadyShown = new Set(matches.flatMap((m) => m.recommendedCards));
+    const extraCards = kbCards.filter((c) => !alreadyShown.has(c.id));
+
+    if (extraCards.length > 0) {
+      html += `<div class="card-label" style="margin-top:4px;">🌐 Matching Web-Scraped Evidence (${state.side === "aff" ? "Affirmative" : "Negative / Against"})</div>`;
+      html += extraCards
+        .map(
+          (c) => `
+        <div class="match-card" style="border-color: var(--border-strong);">
+          <div class="row-between">
+            <span class="card-id-badge ${c.side}">Card ${c.id}</span>
+            <span class="muted-sm">${escapeHtml(c.source)}</span>
+          </div>
+          <div class="match-title" style="color:var(--text);">${escapeHtml(c.title)}</div>
+          <p class="match-body">${escapeHtml(c.quote)}</p>
+          <div class="ev-usage">💡 ${escapeHtml(c.usage)}</div>
+          <div class="match-actions">
+            <button class="ghost-btn small" onclick="window._app.focusCard('${c.id}')">👁️ Focus</button>
+            <button class="primary-btn small" onclick="window._app.pinCard('${c.id}')">+ Pin to Top 2</button>
+          </div>
+        </div>`
+        )
+        .join("");
+    }
+
+    area.innerHTML = html;
 
     area.querySelectorAll("[data-pin-pb]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -530,11 +583,11 @@
     if (page === "page-c1") {
       $("drawerTitle").textContent = "1st Constructive Cards";
       $("drawerSubtitle").textContent = state.side === "aff" ? "Cited in 1AC blueprint" : "Cited in 1NC blueprint";
-      cardIds = state.side === "aff" ? ["A1", "A2", "A3", "A5", "A6", "A8"] : ["N1", "N2", "N3"];
+      cardIds = state.side === "aff" ? ["A1", "A2", "A3", "A4", "A5", "A6", "A8"] : ["N1", "N2", "N3", "N5", "N6", "N7"];
     } else if (page === "page-c2") {
       $("drawerTitle").textContent = "Rebuttal Cards & Saved Claims";
       $("drawerSubtitle").textContent = "Your counter cards + round log";
-      cardIds = state.side === "aff" ? ["A4", "A5", "A7", "N5"] : ["N4", "N5", "N6", "N7", "N8", "N9"];
+      cardIds = state.side === "aff" ? ["A2", "A3", "A5", "A6", "A7", "A8"] : ["N1", "N2", "N3", "N4", "N5", "N6", "N7"];
       if (state.loggedClaims.length > 0) {
         html += `<div class="card-label">Saved Opponent Claims (${state.loggedClaims.length})</div>`;
         html += state.loggedClaims
@@ -555,7 +608,7 @@
     } else if (page === "page-xex") {
       $("drawerTitle").textContent = "Cross-Ex Backing Cards";
       $("drawerSubtitle").textContent = "Evidence behind your sharp questions";
-      cardIds = state.side === "aff" ? ["A3", "A4", "A5"] : ["N1", "N2", "N3"];
+      cardIds = state.side === "aff" ? ["A2", "A3", "A5", "A6"] : ["N1", "N2", "N3", "N6"];
     } else if (page === "page-huddle") {
       $("drawerTitle").textContent = "Your Evidence Deck";
       $("drawerSubtitle").textContent = "Quick-pin cards for Top 2";
